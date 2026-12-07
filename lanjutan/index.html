@@ -687,6 +687,42 @@ details.case>div{padding:8px 0 0 1.6em;display:flex;flex-direction:column;gap:6p
 code{font-family:var(--f-mono);font-size:.85em;background:var(--code-bg);border-radius:5px;padding:1px 5px}
 
 @media (max-width:520px){.gname{display:none}.g2top{font-size:.82rem}.vcc{font-size:.7rem;padding:3px 8px;max-width:92%}}
+/* kursus mini */
+.mc{display:grid;grid-template-columns:1fr;gap:16px;border:1px solid var(--ink);border-radius:var(--r);background:var(--sheet);padding:16px;margin-top:14px;font-family:var(--f-ui)}
+@media (min-width:880px){.mc{grid-template-columns:16rem 1fr;padding:22px}}
+.mc-side{display:flex;flex-direction:column;gap:8px}
+.mc-prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.mc-prog i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.mc-it{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;padding:9px 10px;font:inherit;font-size:.92rem;color:inherit;cursor:pointer}
+.mc-it b{width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--code-bg);font-size:.8rem;flex:none}
+.mc-it.dn b{background:#4E8A3A;color:#fff}.mc-it.on{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--accent)}.mc-it.lk{opacity:.5;cursor:not-allowed}
+.mc-badge{background:#F2C14E;border-radius:10px;padding:10px;font-weight:700;text-align:center}
+.mc-main{display:flex;flex-direction:column;gap:10px;min-width:0}.mc-main h4{font-family:var(--f-display);font-weight:400;font-size:1.6rem}
+.mc-vis{background:#FFF6E4;border-radius:10px;padding:8px;max-width:420px}.mc-vis svg{width:100%;height:auto;display:block}
+.mc-q{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.mc-q .btn.ok{background:#9AD6A8;border-color:#2F5D35;color:#1C1B18}.mc-q .btn.no{background:#F2C3BB;border-color:#B5473A;color:#1C1B18}
+.mc-fb{min-height:1.2em}
+/* meteran jatah */
+.gauge{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px;font-family:var(--f-ui)}
+@media (min-width:880px){.gauge{grid-template-columns:1.3fr 1fr;align-items:start}}
+.g-opts{display:flex;flex-wrap:wrap;gap:8px}
+.g-op{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;color:inherit;cursor:pointer;display:flex;gap:6px;align-items:center;text-align:left}
+.g-op[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper,#F6F1E6)}
+.g-out{border:1px solid var(--ink);border-radius:var(--r);padding:16px;background:var(--sheet);display:flex;flex-direction:column;gap:8px}
+.g-bar{height:18px;border-radius:99px;background:var(--line);overflow:hidden}.g-bar i{display:block;height:100%;width:0;transition:width .4s,background .4s}
+/* ingatan percakapan */
+.mem{display:flex;flex-direction:column;gap:10px;font-family:var(--f-ui);margin-top:6px}
+.mem-chat{display:flex;flex-direction:column;gap:5px;min-height:13rem;border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--sheet)}
+.mem-chat span{align-self:flex-start;background:var(--code-bg);border-radius:10px;padding:4px 10px;font-size:.85rem;transition:opacity .3s}
+.mem-chat span:nth-child(even){align-self:flex-end}
+.mem input[type=range]{width:100%}
+/* menu konektor di simulasi */
+.cmenu{position:absolute;left:12px;bottom:62px;background:#fff;border:1px solid #CFCABD;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;z-index:5;font-size:12.5px;min-width:200px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.cmenu .ci{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px;border-radius:8px}
+.cmenu .tg{width:30px;height:17px;border-radius:99px;background:#CFCABD;position:relative;transition:background .2s}
+.cmenu .tg::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+.cmenu .tg.on{background:#4E8A3A}.cmenu .tg.on::after{left:15px}
+.toolrun{font-size:11.5px;color:#6B675E;background:#F3EFE6;border-radius:8px;padding:5px 9px;align-self:flex-start}
+.mem-chat em{align-self:center;font-size:.78rem;color:var(--ink-2);font-style:normal}
 </style>
 </head>
 <body>
@@ -699,7 +735,7 @@ code{font-family:var(--f-mono);font-size:.85em;background:var(--code-bg);border-
   </div>
   <div class="prog" id="prog"></div>
 </header>
-<nav class="toc" id="toc" hidden aria-label="Daftar isi"><div class="toc-in"><div class="row" style="justify-content:space-between"><h2>Daftar isi</h2><button class="tbtn" id="tocClose">Tutup</button></div><div id="tocList"></div><button class="btn o" type="button" id="tocQr" style="margin-top:14px">Tampilkan QR modul ini</button></div></nav>
+<nav class="toc" id="toc" hidden aria-label="Daftar isi"><div class="toc-in"><div class="row" style="justify-content:space-between"><h2>Daftar isi</h2><button class="tbtn" id="tocClose">Tutup</button></div><div id="tocList"></div></div></nav>
 
 <main id="main">
 
@@ -713,7 +749,7 @@ code{font-family:var(--f-mono);font-size:.85em;background:var(--code-bg);border-
       <p class="kick" style="font-family:var(--f-display);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;max-width:24ch;opacity:1">Bikin video, game, dan absen yang bikin murid betah.</p>
       <p class="kick">Modul ini buat Bapak/Ibu yang sudah bisa ngobrol sama AI dan sekarang pengin hasilnya kelihatan profesional. Fokusnya satu: gimana caranya hasil AI itu bagus beneran, bukan sekadar jadi.</p>
     </div>
-    <div class="meta-row"><span><b>Modul lanjutan</b></span><span>10 bab</span><span>8 simulasi + video, game, absen yang bisa dicoba</span></div>
+    <div class="meta-row"><span><b>Modul lanjutan</b></span><span>13 bab</span><span>9 simulasi + video, game, absen yang bisa dicoba</span></div>
   </div>
 </section>
 
@@ -806,7 +842,7 @@ code{font-family:var(--f-mono);font-size:.85em;background:var(--code-bg);border-
       <div class="callout"><span class="sub">Ingat</span><p class="ui small">Lisensi tiap situs beda-beda dan bisa berubah. Kalau mau dipakai langsung (bukan cuma referensi), baca dulu aturan lisensinya di situs itu.</p></div>
     </div>
     <div class="blk span rv">
-      <h3>Bikin kartu gaya kelas Anda</h3>
+      <h3>Bikin kartu gaya kelas sendiri</h3>
       <p class="prose">Kartu gaya itu “KTP visual” untuk satu proyek. Sekali jadi, tempel di setiap prompt: gambar, video, game, absen. Hasilnya otomatis senada.</p>
       <div class="cols" style="gap:20px 40px">
         <div class="panel">
@@ -826,8 +862,8 @@ code{font-family:var(--f-mono);font-size:.85em;background:var(--code-bg);border-
   </div>
 </section>
 
-<section class="cover c-nila" id="bab-3" data-nav="3 · Ajari AI selera Anda">
-  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf3)" d="M190 60 c90 -10 170 50 160 120 c-6 40 -60 30 -70 60 c-10 35 -60 60 -120 40 c-80 -25 -100 -120 -40 -180 z"/><circle class="dot" cx="230" cy="110" r="14"/><circle class="dot" cx="290" cy="130" r="14"/><circle class="dot" cx="200" cy="170" r="14"/><path class="br" pathLength="1" d="M40 280 C90 250 120 260 160 230"/><path class="br" pathLength="1" d="M60 90 h50 M60 120 h70"/></svg><div><span class="pill">Bab 3</span><h2>Ajari AI selera Anda</h2><p class="kick">Unggah referensi, minta AI membedah gayanya, lalu kunci gaya itu supaya semua hasil berikutnya konsisten.</p></div></div>
+<section class="cover c-nila" id="bab-3" data-nav="3 · Ajari AI selera kita">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf3)" d="M190 60 c90 -10 170 50 160 120 c-6 40 -60 30 -70 60 c-10 35 -60 60 -120 40 c-80 -25 -100 -120 -40 -180 z"/><circle class="dot" cx="230" cy="110" r="14"/><circle class="dot" cx="290" cy="130" r="14"/><circle class="dot" cx="200" cy="170" r="14"/><path class="br" pathLength="1" d="M40 280 C90 250 120 260 160 230"/><path class="br" pathLength="1" d="M60 90 h50 M60 120 h70"/></svg><div><span class="pill">Bab 3</span><h2>Ajari AI selera kita</h2><p class="kick">Unggah referensi, minta AI membedah gayanya, lalu kunci gaya itu supaya semua hasil berikutnya konsisten.</p></div></div>
 </section>
 <section class="page wrap">
   <div class="cols">
@@ -999,7 +1035,7 @@ Buatkan lembar karakter untuk maskot kelas bernama [Si Padi], [anak petani umur 
       </div>
     </div>
     <div class="blk span rv">
-      <h3>Rakit resep game Anda</h3>
+      <h3>Rakit resep game</h3>
       <p class="prose">Pilih mekanik permainannya, isi sisanya, lalu salin. Prompt ini disusun supaya AI bikin game yang langsung bisa dimainkan di HP.</p>
       <div class="mek" id="mek"></div>
       <div class="cols" style="gap:16px 40px;margin-top:14px">
@@ -1176,15 +1212,190 @@ Sebutkan 3 kelemahan terbesar. Jangan memuji dulu. Lalu tunggu, aku yang pilih m
   </div>
 </section>
 
-<section class="cover c-tembaga" id="bab-10" data-nav="10 · Tantangan studio">
-  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf11" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf11)" d="M200 30 l38 78 l86 12 l-62 60 l15 86 l-77 -40 l-77 40 l15 -86 l-62 -60 l86 -12 z"/><path class="br" pathLength="1" d="M50 300 C110 270 150 300 210 280"/><circle class="dot" cx="340" cy="40" r="12"/></svg><div><span class="pill">Bab 10</span><h2>Tantangan studio</h2><p class="kick">Saatnya praktik. Pilih satu, kerjakan pakai alur studio, lalu nilai sendiri dengan rubrik.</p></div></div>
+<section class="cover c-langit" id="bab-10" data-nav="10 · Kursus mini">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf12" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="12"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf12)" d="M60 290 h80 v-60 h80 v-60 h80 v-60 h70 v180 z"/><path class="br" pathLength="1" d="M70 220 C120 150 200 120 330 60"/><circle class="dot" cx="330" cy="60" r="13"/><path class="br" pathLength="1" d="M300 30 l8 16 l18 3 l-13 12 l3 18 l-16 -9 l-16 9 l3 -18 l-13 -12 l18 -3 z"/></svg><div><span class="pill">Bab 10</span><h2>Kursus mini</h2><p class="kick">Bahan yang sudah jadi jangan cuma diputar sekali. Rangkai jadi kursus kecil yang bisa dikerjakan murid sendiri, pelan-pelan, di HP.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Kursus mini itu apa sih?</h3>
+      <p class="prose">Bayangkan satu topik dipecah jadi 4 sampai 6 potongan kecil. Tiap potongan cukup 3–5 menit: tonton atau baca sebentar, coba sendiri, lalu jawab dua soal. Kalau benar, baru boleh lanjut. Di akhir ada tugas kecil dan lencana.</p>
+      <p class="prose">Cocok buat remedial, pengayaan buat murid yang cepat, PR saat libur, atau bahkan buat melatih rekan guru di sekolah.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Rangkanya</h3>
+      <div class="tl">
+        <div class="lv"><b>1</b><div><h4>Satu tujuan</h4><p>Tulis dalam satu kalimat: setelah selesai, murid bisa apa. Kalau butuh dua kalimat, itu dua kursus.</p></div></div>
+        <div class="lv"><b>2</b><div><h4>Potongan kecil berurutan</h4><p>Tiap potongan satu ide saja. Mulai dari yang paling gampang.</p></div></div>
+        <div class="lv top"><b>3</b><div><h4>Cek tiap potongan</h4><p>Dua soal pendek. Kalau salah, kasih petunjuk, bukan langsung jawabannya.</p></div></div>
+        <div class="lv"><b>4</b><div><h4>Tugas penutup</h4><p>Sesuatu yang dibuat murid: foto hasil, rekaman suara, atau gambar.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:40px"><span class="sub">Coba sendiri</span><h3>Contoh kursus mini: Pecahan senilai</h3><p class="prose">Ini contoh jadi. Kerjakan seperti murid: potongan berikutnya baru terbuka setelah soal dijawab benar.</p></div>
+  <div class="mc rv" id="mc"></div>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk span rv">
+      <h3>Rakit resep kursus mini</h3>
+      <p class="prose">Isi sedikit, salin, tempel ke AI. Kalau mau hasil lebih tajam, minta AI mengubahnya ke bahasa Inggris dulu (Modul 1, Bab 4).</p>
+      <div class="cols" style="gap:16px 40px;margin-top:6px">
+        <div class="panel">
+          <div class="g2">
+            <label class="f" for="cTopik">Topik<input type="text" id="cTopik" value="pecahan senilai"></label>
+            <label class="f" for="cKelas">Kelas<input type="text" id="cKelas" value="kelas 4 SD"></label>
+            <label class="f" for="cJml">Jumlah potongan<select id="cJml"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+            <label class="f" for="cGaya">Gaya visual<select id="cGaya"></select></label>
+          </div>
+          <label class="f" for="cBentuk">Bentuk jadinya<select id="cBentuk"><option value="html">Satu file HTML, bisa dibuka di HP tanpa login</option><option value="kelas">Bahan untuk Google Classroom, satu topik per potongan</option><option value="form">Google Form berbagian, satu bagian per potongan</option></select></label>
+        </div>
+        <div class="blk"><pre class="prompt" id="cOut"></pre><div class="row"><button class="btn" type="button" data-copy="#cOut">Salin resep kursus</button></div></div>
+      </div>
+    </div>
+    <div class="blk rv">
+      <h3>Biar beneran dikerjakan murid</h3>
+      <ul class="b">
+        <li><b>Pendek menang.</b> Lebih baik 4 potongan 3 menit daripada 1 video 12 menit.</li>
+        <li><b>Pakai bahan yang sudah ada.</b> Video dari Bab 4 dan game dari Bab 5 tinggal ditempel jadi potongan.</li>
+        <li><b>Kasih tenggat yang santai</b>, misalnya satu potongan sehari.</li>
+        <li><b>Umumkan yang selesai</b>, bukan yang nilainya paling tinggi.</li>
+      </ul>
+    </div>
+    <div class="blk rv">
+      <h3>Taruh di mana?</h3>
+      <ul class="b">
+        <li><b>File HTML</b>: kirim lewat WA atau unggah ke hosting gratis (Bab 7). Kemajuan murid tersimpan di HP masing-masing saja.</li>
+        <li><b>Google Classroom</b>: tiap potongan jadi satu materi, guru bisa lihat siapa yang sudah mengumpulkan.</li>
+        <li><b>Google Form berbagian</b>: paling gampang direkap, nilai langsung masuk Sheets.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-teh" id="bab-11" data-nav="11 · Plugin & konektor">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf13" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><rect class="cutfill" filter="url(#rf13)" x="70" y="110" width="120" height="110" rx="18"/><rect class="cutfill" filter="url(#rf13)" x="230" y="90" width="110" height="150" rx="14"/><path class="br" pathLength="1" d="M100 110 v-50 M160 110 v-50 M190 165 C210 165 215 165 230 165"/><path class="br" pathLength="1" d="M130 220 C130 280 220 290 290 260"/><circle class="dot" cx="285" cy="165" r="14"/></svg><div><span class="pill">Bab 11</span><h2>Plugin dan konektor</h2><p class="kick">AI yang tadinya cuma bisa ngobrol, kita kasih kunci ke Gmail, Drive, dan kalender. Plus paket keahlian yang bisa dipakai ulang.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Bedanya apa?</h3>
+      <p class="prose">Anggap AI itu pegawai baru yang pintar, tapi belum pegang kunci apa-apa. Ia cuma tahu apa yang Bapak/Ibu ketik.</p>
+      <p class="prose"><b>Konektor</b> itu kuncinya. Sekali disambungkan, AI bisa membaca email, mencari file di Drive, atau menaruh acara di kalender, tentu dengan izin kita.</p>
+      <p class="prose"><b>Plugin</b> itu paket keahlian. Isinya instruksi tetap, konektor, dan perintah siap pakai untuk satu jenis pekerjaan. Dipasang sekali, dipakai terus.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Contoh yang langsung kepakai</h3>
+      <ul class="b">
+        <li>“Cek email minggu ini dari dinas. Mana yang butuh tindakan, dan kapan tenggatnya?”</li>
+        <li>“Cari file RPP pecahan di Drive-ku, lalu bikin versi untuk kelas 5.”</li>
+        <li>“Masukkan jadwal ulangan ini ke kalender, kasih pengingat H-1.”</li>
+        <li>“Rekap nilai dari Sheets ini, siapa yang perlu remedial?”</li>
+      </ul>
+      <p class="ui small muted">Ini juga yang jadi bahan bakar “Tim AI” di Modul 1, Bab 8.</p>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 9</span><h3>Sambungkan Gmail, lalu minta AI merangkum dan menjadwalkan</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="konektor"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:44px">
+    <div class="blk span rv">
+      <h3>Di aplikasi mana ada apa</h3>
+      <div class="tl" id="plugTools"></div>
+      <p class="ui small muted" style="margin-top:8px">Dicek 7 Desember 2026. Nama menu dan siapa yang dapat fitur ini sering berubah, jadi cek lagi sehari sebelum pelatihan.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Racik “plugin” sendiri tanpa coding</h3>
+      <p class="prose">Semua aplikasi besar punya tempat menyimpan instruksi tetap: <b>Gems</b> di Gemini, <b>GPT</b> atau proyek di ChatGPT, <b>Proyek</b> dan <b>Skill</b> di Claude. Isi sekali, tiap kali dipakai AI sudah tahu aturan mainnya.</p>
+      <pre class="prompt" id="pGem">Kamu adalah Asisten Modul Ajar untuk guru SD [nama sekolah].
+
+SETIAP KALI aku kirim topik, buatkan modul ajar dengan format sekolah kami:
+1. Identitas (mapel, kelas, alokasi waktu)
+2. Tujuan pembelajaran, maksimal 3
+3. Kegiatan: pembuka 10 menit, inti, penutup 10 menit
+4. Asesmen: 5 soal + kunci
+5. Diferensiasi: 1 ide untuk yang cepat, 1 untuk yang perlu bantuan
+
+ATURAN
+- Bahasa santai tapi sopan, cocok dibaca kepala sekolah.
+- Contoh dari kehidupan desa: sawah, pasar, kebun, sungai.
+- Kalau info kurang, tanya dulu maksimal 2 pertanyaan.
+- Jangan mengarang nomor KD atau kode CP. Kalau perlu, tulis [isi sendiri].</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pGem">Salin instruksi</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Aturan aman sebelum menyambung akun</h3>
+      <ul class="b">
+        <li><b>Baca layar izinnya.</b> Kalau AI minta akses “kirim dan hapus email”, pikir dua kali.</li>
+        <li><b>Minta AI selalu tanya dulu</b> sebelum mengirim, mengubah, atau menghapus apa pun.</li>
+        <li><b>Data murid jangan ikut.</b> Nilai, alamat, dan foto murid sebaiknya nggak ada di akun yang disambungkan.</li>
+        <li><b>Plugin cuma dari sumber resmi</b> atau yang dibuat orang yang Bapak/Ibu kenal.</li>
+        <li><b>Bisa dicabut kapan saja</b> dari menu pengaturan aplikasi AI atau dari pengaturan akun Google.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-bata" id="bab-12" data-nav="12 · Batas pemakaian">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf14" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="14"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf14)" d="M60 240 A140 140 0 0 1 340 240 Z"/><path class="br" pathLength="1" d="M200 240 L290 150"/><circle class="dot" cx="200" cy="240" r="14"/><path class="br" pathLength="1" d="M80 285 h240"/><circle class="dot" cx="96" cy="200" r="8"/><circle class="dot" cx="304" cy="200" r="8"/></svg><div><span class="pill">Bab 12</span><h2>Batas pemakaian</h2><p class="kick">Lagi seru-serunya bikin, tiba-tiba “Anda telah mencapai batas”. Kenali kuotanya, biar kerja nggak mandek di tengah jalan.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Semua AI gratis ada jatahnya</h3>
+      <p class="prose">Jatahnya bisa berupa jumlah pesan, jumlah gambar, menit video, atau ukuran file. Biasanya terisi lagi setelah beberapa jam, besok, atau bulan depan.</p>
+      <p class="prose">Angka pastinya sengaja nggak kami tulis di sini, karena sering berubah dan beda tiap aplikasi. Cara paling jujur: lihat sendiri di menu pengaturan atau halaman harga aplikasinya.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Yang paling cepat menghabiskan jatah</h3>
+      <div class="tl">
+        <div class="lv top"><b>1</b><div><h4>Bikin video</h4><p>Paling mahal. Satu menit video bisa setara banyak sekali gambar.</p></div></div>
+        <div class="lv"><b>2</b><div><h4>Bikin gambar</h4><p>Apalagi kalau diulang-ulang karena prompt-nya kurang jelas.</p></div></div>
+        <div class="lv"><b>3</b><div><h4>File besar dan percakapan panjang</h4><p>Buku PDF tebal dan obrolan ratusan pesan bikin AI kerja lebih berat.</p></div></div>
+        <div class="lv"><b>4</b><div><h4>Tanya jawab pendek</h4><p>Paling hemat.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:40px"><span class="sub">Coba sendiri</span><h3>Meteran jatah sehari</h3><p class="prose">Ketuk kegiatan yang mau dikerjakan hari ini. Angkanya cuma ilustrasi untuk membandingkan, bukan angka resmi aplikasi mana pun.</p></div>
+  <div class="gauge rv" id="gauge"></div>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk rv">
+      <h3>AI juga bisa “lupa”</h3>
+      <p class="prose">Tiap percakapan punya batas ingatan. Kalau obrolannya sudah panjang sekali, detail di awal (misalnya kartu gaya atau nama kelas) mulai kabur. Tandanya: gaya gambar berubah sendiri, atau AI menanyakan hal yang sudah dijawab.</p>
+      <div class="mem" id="mem"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Pindah ke percakapan baru tanpa mulai dari nol</h3>
+      <p class="prose">Sebelum ganti percakapan, minta catatan serah-terima. Tempel catatan itu di pesan pertama percakapan baru.</p>
+      <pre class="prompt" id="pSerah">Percakapan kita sudah panjang. Bikinkan catatan serah-terima supaya aku bisa lanjut di percakapan baru:
+1. Tujuan proyek dan untuk kelas berapa
+2. Kalimat gaya / kartu gaya yang kita pakai, lengkap
+3. Keputusan yang sudah disepakati
+4. Yang sudah selesai dan yang belum
+5. Langkah berikutnya
+
+Tulis ringkas, maksimal 200 kata.</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pSerah">Salin</button></div>
+    </div>
+    <div class="blk span rv">
+      <h3>Jurus hemat jatah</h3>
+      <div class="deck" data-deck><div class="track">
+        <article class="card"><span class="sub">1</span><h4>Matangkan di AI teks</h4><p class="ui small">Naskah, storyboard, dan prompt dibereskan dulu di chat biasa. Baru ke alat video atau gambar kalau sudah yakin.</p></article>
+        <article class="card"><span class="sub">2</span><h4>Satu pesan, semua revisi</h4><p class="ui small">Kumpulkan 3–4 perbaikan dalam satu pesan, jangan dicicil satu-satu.</p></article>
+        <article class="card"><span class="sub">3</span><h4>Kirim yang perlu saja</h4><p class="ui small">Daripada buku 200 halaman, potong bab yang dibahas. Lebih hemat, jawabannya juga lebih tepat.</p></article>
+        <article class="card"><span class="sub">4</span><h4>Gilir alat</h4><p class="ui small">Jatah satu aplikasi habis? Bawa kartu gaya dan catatan serah-terima ke aplikasi lain, lanjut di sana.</p></article>
+        <article class="card"><span class="sub">5</span><h4>Kerja berat di awal hari</h4><p class="ui small">Bikin video dan gambar pagi hari. Kalau jatah habis, sorenya masih bisa dipakai untuk teks.</p></article>
+        <article class="card"><span class="sub">6</span><h4>Coba gratis dulu</h4><p class="ui small">Sebelum langganan, pakai versi gratis dua minggu. Catat seberapa sering kena batas. Baru putuskan perlu bayar atau nggak.</p></article>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-tembaga" id="bab-13" data-nav="13 · Tantangan studio">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf15" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="15"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf15)" d="M200 30 l38 78 l86 12 l-62 60 l15 86 l-77 -40 l-77 40 l15 -86 l-62 -60 l86 -12 z"/><path class="br" pathLength="1" d="M50 300 C110 270 150 300 210 280"/><circle class="dot" cx="340" cy="40" r="12"/></svg><div><span class="pill">Bab 13</span><h2>Tantangan studio</h2><p class="kick">Saatnya praktik. Pilih satu, kerjakan pakai alur studio, lalu nilai sendiri dengan rubrik.</p></div></div>
 </section>
 <section class="page wrap">
   <div class="cols">
     <div class="blk rv">
       <h3>Pilih satu tantangan</h3>
       <div class="deck" data-deck><div class="track">
-        <article class="card"><span class="sub">Tantangan A</span><h4>Video 2 menit</h4><p class="ui small">Satu konsep dari mapel Anda. Wajib: pola naskah 6 bagian, teks, satu jeda bertanya, gaya sesuai kartu gaya.</p></article>
+        <article class="card"><span class="sub">Tantangan A</span><h4>Video 2 menit</h4><p class="ui small">Satu konsep dari mapel yang diajar. Wajib: pola naskah 6 bagian, teks, satu jeda bertanya, gaya sesuai kartu gaya.</p></article>
         <article class="card"><span class="sub">Tantangan B</span><h4>Game 3 level</h4><p class="ui small">Pakai resep game di Bab 5, minimal dua kali poles tampilan pakai referensi. Bagikan ke teman satu kelompok untuk dicoba.</p></article>
         <article class="card"><span class="sub">Tantangan C</span><h4>Absen satu semester</h4><p class="ui small">Halaman absen + 20 pertanyaan pemanasan + QR yang siap dicetak. Uji coba dengan teman sebagai “murid”.</p></article>
       </div></div>
@@ -1207,23 +1418,10 @@ Sebutkan 3 kelemahan terbesar. Jangan memuji dulu. Lalu tunggu, aku yang pilih m
   </div>
 </section>
 
-<!-- ===================== PENUTUP + BAGIKAN ===================== -->
-<section class="page wrap" id="bagikan" data-nav="Bagikan dua modul">
-  <div class="phead rv"><span class="pill">Penutup</span><h2>Dua modul, dua QR</h2><p class="lede">Modul 1 untuk dasar-dasarnya, modul 2 untuk naik kelas. Simpan dua-duanya, bagikan ke rekan guru.</p></div>
-  <div class="qr2 rv">
-    <div class="qrc c-lumut">
-      <span class="sub" style="color:#1C1B18">Modul 1 · Dasar</span><h4>Kelas Melek AI</h4>
-      <div class="qr" id="qr1"></div>
-      <p class="link" id="link1"></p>
-      <div class="row"><a class="btn" id="open1" href="../" target="_blank" rel="noopener">Buka modul 1</a><button class="btn o" type="button" data-qrbig="1">QR layar penuh</button><button class="btn o" type="button" data-qrpng="1">Simpan QR</button></div>
-    </div>
-    <div class="qrc c-kunyit">
-      <span class="sub" style="color:#1C1B18">Modul 2 · Lanjutan (halaman ini)</span><h4>Studio Guru</h4>
-      <div class="qr" id="qr2"></div>
-      <p class="link" id="link2"></p>
-      <div class="row"><button class="btn" type="button" data-copy="#link2">Salin tautan</button><button class="btn o" type="button" data-qrbig="2">QR layar penuh</button><button class="btn o" type="button" data-qrpng="2">Simpan QR</button></div>
-    </div>
-  </div>
+<!-- ===================== PENUTUP ===================== -->
+<section class="page wrap" id="penutup" data-nav="Penutup">
+  <div class="phead rv"><span class="pill">Penutup</span><h2>Dari sini, tinggal jalan</h2><p class="lede">Modul 1 untuk dasar-dasarnya, modul 2 untuk naik kelas. Kalau lupa caranya, buka lagi halaman ini kapan saja.</p></div>
+  <div class="row rv"><a class="btn o" href="../">Buka lagi modul 1</a><a class="btn o" href="#sampul">Kembali ke atas</a></div>
   <div class="cols" style="margin-top:40px">
     <div class="blk rv">
       <h3>Pesan terakhir</h3>
@@ -1231,13 +1429,12 @@ Sebutkan 3 kelemahan terbesar. Jangan memuji dulu. Lalu tunggu, aku yang pilih m
     </div>
     <div class="blk rv">
       <h3>Langkah minggu ini</h3>
-      <ul class="b"><li>Bikin satu papan Pinterest untuk mapel Anda.</li><li>Bikin satu kartu gaya dan simpan di catatan HP.</li><li>Selesaikan satu tantangan dari Bab 10, pamerkan di grup WhatsApp pelatihan.</li></ul>
+      <ul class="b"><li>Bikin satu papan Pinterest untuk mapel yang diajar.</li><li>Bikin satu kartu gaya dan simpan di catatan HP.</li><li>Selesaikan satu tantangan dari Bab 13, pamerkan di grup WhatsApp pelatihan.</li></ul>
     </div>
   </div>
 </section>
-<footer class="wrap endnote">Studio Guru · Modul lanjutan Kelas Melek AI, Desember 2026. Simulasi aplikasi di halaman ini adalah ilustrasi, bukan tampilan resmi aplikasi mana pun. Nama alat disebut sebagai contoh, bukan iklan. Paket gratis dan harga alat AI bisa berubah sewaktu-waktu. Isian Anda hanya tersimpan di perangkat ini.</footer>
+<footer class="wrap endnote">Studio Guru · Modul lanjutan Kelas Melek AI, Desember 2026. Simulasi aplikasi di halaman ini adalah ilustrasi, bukan tampilan resmi aplikasi mana pun. Nama alat disebut sebagai contoh, bukan iklan. Paket gratis dan harga alat AI bisa berubah sewaktu-waktu. Isian Bapak/Ibu cuma tersimpan di perangkat ini.</footer>
 </main>
-<div class="qrbig" id="qrBig" hidden role="dialog" aria-label="Kode QR"><div class="qb"></div><p class="qu"></p><p class="qt">Arahkan kamera HP ke kode ini</p><button class="btn" type="button">Tutup</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3620,7 +3817,7 @@ function diagram(ox,oy,s){return '<g transform="translate('+ox+' '+oy+') scale('
 
 /* ---------- Pengantar: alur studio ---------- */
 var FLOW=[["Referensi","Cari 3–5 contoh gaya di Pinterest, Behance, atau templat Canva/Powtoon. Kumpulkan di satu folder.","bab-2"],
- ["Kartu gaya","Ringkas selera Anda jadi kartu gaya: gaya, palet warna, suasana, penonton. Ini yang ditempel ke setiap prompt.","bab-2"],
+ ["Kartu gaya","Ringkas selera Bapak/Ibu jadi kartu gaya: gaya, palet warna, suasana, penonton. Ini yang ditempel ke setiap prompt.","bab-2"],
  ["Produksi","Bikin naskah, gambar, video, game, atau absen. Selalu sedikit demi sedikit dan di percakapan yang sama.","bab-4"],
  ["Kritik & revisi","Minta AI jadi kritikus yang galak, lalu perbaiki dua hal terpenting. Cek isi materinya sendiri.","bab-9"],
  ["Ekspor","Simpan dengan format yang pas untuk tujuannya: WhatsApp, YouTube, proyektor, atau cetak.","bab-7"],
@@ -3947,24 +4144,78 @@ cards("#pro",[
   h.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.r;sc[i]=+b.dataset.n;store.set("rub",sc);pressGroup($$('button[data-r="'+i+'"]',h),sc[i]-1);u()});u()})();
 
 /* =================================================================
-   QR: dua modul
+   Bab 10: kursus mini (pemutar contoh + perakit)
    ================================================================= */
 (function(){
-  /* Kalau sudah punya bit.ly, isi di sini, misalnya "https://bit.ly/StudioGuru-9Des" */
-  var SHARE1="", SHARE2="";
-  var MOD1="https://ashraffikri80-web.github.io/melek-ai/", MOD2=MOD1+"lanjutan/";
-  var u1=SHARE1||MOD1, u2=SHARE2||(/^https?:$/.test(location.protocol)&&!/localhost|127\.0\.0\.1/.test(location.hostname)?location.href.split("#")[0]:MOD2);
-  function matrix(u){var q=qrcode(0,"M");q.addData(u);q.make();var n=q.getModuleCount(),m=[];for(var r=0;r<n;r++){m.push([]);for(var c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
-  function svg(m){var n=m.length,b=2,d="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m[r][c])d+="M"+(c+b)+" "+(r+b)+"h1v1h-1z";return '<svg viewBox="0 0 '+(n+2*b)+' '+(n+2*b)+'" role="img" aria-label="Kode QR" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#1C1B18"/></svg>'}
-  function png(m){var n=m.length,b=4,s=24,cv=document.createElement("canvas");cv.width=cv.height=(n+2*b)*s;var x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#1C1B18";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m[r][c])x.fillRect((c+b)*s,(r+b)*s,s,s);return cv.toDataURL("image/png")}
-  var M={1:matrix(u1),2:matrix(u2)},U={1:u1,2:u2};
-  $("#qr1").innerHTML=svg(M[1]);$("#qr2").innerHTML=svg(M[2]);$("#link1").textContent=u1;$("#link2").textContent=u2;$("#open1").href=u1;
-  var ov=$("#qrBig");
-  function big(k){ov.querySelector(".qb").innerHTML=svg(M[k]);ov.querySelector(".qu").textContent=U[k].replace(/^https?:\/\//,"");ov.querySelector(".qt").textContent=k==2?"Modul 2 · Studio Guru":"Modul 1 · Kelas Melek AI";ov.hidden=false;ov.querySelector("button").focus()}
-  document.addEventListener("click",function(e){var b=e.target.closest("[data-qrbig]");if(b)big(b.dataset.qrbig);var p=e.target.closest("[data-qrpng]");if(p){var k=p.dataset.qrpng,a=document.createElement("a");a.href=png(M[k]);a.download=k==2?"qr-studio-guru.png":"qr-kelas-melek-ai.png";document.body.appendChild(a);a.click();a.remove()}});
-  $("#tocQr").addEventListener("click",function(){$("#toc").hidden=true;big(2)});
-  ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest("button"))ov.hidden=true});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")ov.hidden=true});
+  var box=$("#mc");if(!box)return;
+  function bar(a,b,n){var s="";for(var i=0;i<n;i++)s+='<rect x="'+(10+i*(220/n))+'" y="20" width="'+(220/n-4)+'" height="44" rx="4" fill="'+(i<a?"#F2C14E":"#FFF6E4")+'" stroke="#1C1B18" stroke-width="2"/>';return s}
+  function pie(n,k){var s='<svg viewBox="0 0 240 84" aria-hidden="true">'+bar(k,0,n)+'</svg>';return s}
+  var L=[
+    {t:"Kue yang dibagi",v:'<svg viewBox="0 0 240 84" aria-hidden="true">'+bar(1,0,2)+'</svg>',x:"Satu kue dibagi 2 sama besar. Ambil 1 bagian, itu artinya 1/2. Angka bawah = berapa potong semuanya, angka atas = berapa yang diambil.",q:[["Kue dibagi 4 sama besar, diambil 1. Pecahannya…",["1/4","4/1","1/3"],0],["Angka bawah pada pecahan menunjukkan…",["yang diambil","banyak potongan semuanya","sisa kue"],1]]},
+    {t:"Potong lagi, tetap sama",v:'<svg viewBox="0 0 240 84" aria-hidden="true">'+bar(2,0,4)+'</svg>',x:"Kue 1/2 tadi kalau tiap potongnya dibelah dua, jadi 2 potong dari 4. Banyaknya kue yang dimakan tetap sama. Jadi 1/2 = 2/4. Inilah pecahan senilai.",q:[["1/2 senilai dengan…",["2/4","2/3","1/4"],0],["Kalau potongannya dibelah lagi, banyak kuenya…",["bertambah","berkurang","tetap sama"],2]]},
+    {t:"Jurus kali sama",v:pie(6,2),x:"Cara cepat: kalikan angka atas dan bawah dengan angka yang sama. 1/3 × 2/2 = 2/6. Mau dibagi dengan angka yang sama juga boleh.",q:[["1/3 senilai dengan…",["2/6","2/3","3/6"],0],["3/6 kalau disederhanakan jadi…",["1/3","1/2","3/2"],1]]},
+    {t:"Tantangan kecil",v:pie(8,6),x:"Lihat gambar: 6 dari 8 potong diwarnai. Coba cari pecahan senilai yang paling sederhana.",q:[["6/8 paling sederhana adalah…",["3/4","2/3","6/4"],0],["Mana yang BUKAN senilai dengan 3/4?",["6/8","9/12","4/5"],2]]}
+  ];
+  var done=JSON.parse(localStorage.getItem("mc_done")||"0"),cur=Math.min(done,L.length-1);
+  function render(){
+    var l=L[cur];
+    box.innerHTML='<div class="mc-side"><div class="mc-prog"><i style="width:'+(done/L.length*100)+'%"></i></div><span class="ui small muted">'+done+' dari '+L.length+' selesai</span>'+
+      L.map(function(x,i){var st=i<done?"dn":(i===done?"op":"lk");return '<button type="button" class="mc-it '+st+(i===cur?" on":"")+'" data-i="'+i+'"'+(st==="lk"?" disabled":"")+'><b>'+(i<done?"✓":(st==="lk"?"🔒":i+1))+'</b><span>'+esc(x.t)+'</span></button>'}).join("")+
+      (done>=L.length?'<div class="mc-badge">🏅 Lencana Pecahan Senilai</div>':'')+'<button type="button" class="btn o s" data-mcreset>Ulang dari awal</button></div>'+
+      '<div class="mc-main"><span class="sub">Potongan '+(cur+1)+'</span><h4>'+esc(l.t)+'</h4><div class="mc-vis">'+l.v+'</div><p>'+esc(l.x)+'</p>'+
+      l.q.map(function(q,qi){return '<div class="mc-q" data-q="'+qi+'"><p><b>'+(qi+1)+'.</b> '+esc(q[0])+'</p><div class="row">'+q[1].map(function(o,oi){return '<button type="button" class="btn o s" data-o="'+oi+'">'+esc(o)+'</button>'}).join("")+'</div><p class="mc-fb ui small"></p></div>'}).join("")+'</div>';
+  }
+  box.addEventListener("click",function(e){
+    var it=e.target.closest(".mc-it");if(it&&!it.disabled){cur=+it.dataset.i;render();return}
+    if(e.target.closest("[data-mcreset]")){done=0;cur=0;localStorage.setItem("mc_done","0");render();return}
+    var o=e.target.closest("[data-o]");if(!o)return;var qd=o.closest(".mc-q"),q=L[cur].q[+qd.dataset.q],ok=+o.dataset.o===q[2],fb=$(".mc-fb",qd);
+    $$("[data-o]",qd).forEach(function(b){b.classList.remove("ok","no")});o.classList.add(ok?"ok":"no");qd.dataset.ok=ok?"1":"";
+    fb.textContent=ok?"Betul!":"Belum tepat. Lihat lagi gambarnya, lalu coba pilihan lain.";
+    if($$(".mc-q",box).every(function(x){return x.dataset.ok==="1"})&&cur===done){done++;localStorage.setItem("mc_done",String(done));
+      setTimeout(function(){if(done<L.length)cur=done;render();if(done>=L.length)toast("Kursus selesai, lencana didapat!")},900)}
+  });
+  render();
+  fillGaya("#cGaya");
+  function u(){var b=$("#cBentuk").value,n=$("#cJml").value,t=$("#cTopik").value.trim(),k=$("#cKelas").value.trim();
+    var bentuk={html:"SATU file HTML yang enak dibuka di HP tanpa login dan tanpa internet setelah terbuka. Potongan berikutnya terkunci sampai 2 soal di potongan sebelumnya dijawab benar. Kemajuan disimpan di perangkat (localStorage). Di akhir muncul lencana dengan nama panggilan murid.",
+      kelas:"Bahan untuk Google Classroom: tiap potongan jadi satu Materi (judul, teks pengantar, tautan video yang perlu aku cari atau buat sendiri) plus satu Tugas Kuis berisi 2 soal. Tulis juga pengumuman pembuka untuk murid.",
+      form:"Google Form berbagian: satu bagian per potongan, berisi penjelasan singkat dan 2 soal pilihan ganda dengan kunci dan nilai. Aktifkan mode kuis. Jelaskan langkah membuatnya pelan-pelan."}[b];
+    $("#cOut").textContent="Kamu perancang kursus mini untuk anak-anak. Aku guru "+k+". Bikinkan kursus mini tentang \""+t+"\".\n\nSTRUKTUR\n- Satu tujuan dalam satu kalimat: setelah selesai, murid bisa apa\n- "+n+" potongan, masing-masing 3–5 menit, urut dari yang paling gampang\n- Tiap potongan: penjelasan pendek dengan contoh dari kehidupan desa, satu gambar atau ilustrasi, lalu 2 soal cek pemahaman\n- Kalau murid salah, kasih petunjuk, bukan langsung jawabannya\n- Tugas penutup: sesuatu yang dibuat murid sendiri\n\nBENTUK\n"+bentuk+"\n\nTAMPILAN\n"+gayaDari($("#cGaya").value)+"\nTulisan besar, tombol besar, enak dipakai anak.\n\nSebelum mulai, tanya dulu maksimal 2 hal yang masih kurang jelas."}
+  ["#cTopik","#cKelas","#cJml","#cGaya","#cBentuk"].forEach(function(s){$(s).addEventListener("input",u);$(s).addEventListener("change",u)});document.addEventListener("kg",u);u();
+})();
+
+/* =================================================================
+   Bab 11: plugin & konektor per aplikasi
+   ================================================================= */
+cards("#plugTools",[
+  ["Claude",[["Konektor","Gmail, Google Calendar, dan Drive bisa disambungkan, termasuk di akun gratis."],["Plugin","Paket skill, konektor, dan perintah. Dipasang dari menu Customize › Plugins. Direktori plugin untuk paket berbayar (cek ulang)."],["Instruksi tetap","Proyek dan Skill."]]],
+  ["Gemini",[["Konektor","Aplikasi terhubung Google: Gmail, Drive, Kalender, YouTube, Maps. Ketik @ lalu pilih aplikasinya (cek ulang ketersediaan di akun pribadi)."],["Jadwal","Tindakan terjadwal untuk pengingat rutin."],["Instruksi tetap","Gems."]]],
+  ["ChatGPT",[["Konektor","Disebut Apps. Gmail dan Google Calendar tersedia, tapi awalnya untuk paket berbayar. Cek ulang untuk akun gratis."],["Jadwal","Tugas terjadwal, sudah dibuka untuk akun gratis sejak Agustus 2026."],["Instruksi tetap","GPT dan Proyek."]]],
+  ["Meta AI",[["Konektor","Belum ada sambungan ke Gmail atau Drive."],["Kekuatan","Langsung di WhatsApp, cocok untuk tanya cepat dan bikin gambar."],["Instruksi tetap","Belum ada (cek ulang)."]]]
+],function(t){return '<div class="tlc"><h4>'+t[0]+'</h4><div class="k">'+t[1].map(function(r){return "<span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span>"}).join("")+'</div></div>'});
+
+/* =================================================================
+   Bab 12: meteran jatah + ingatan percakapan
+   ================================================================= */
+(function(){
+  var g=$("#gauge");if(!g)return;
+  var K=[["Tanya jawab pendek, 20 kali",8,"💬"],["Bikin naskah video",6,"📝"],["Unggah buku PDF tebal",14,"📚"],["Bikin 10 gambar",28,"🖼️"],["Ulang gambar karena prompt kurang jelas, 10 kali",28,"🔁"],["Bikin video avatar 1 menit",45,"🎬"],["Percakapan super panjang, 150 pesan",18,"🧵"]];
+  var on={};
+  g.innerHTML='<div class="g-opts">'+K.map(function(k,i){return '<button type="button" class="g-op" data-k="'+i+'" aria-pressed="false"><span>'+k[2]+'</span>'+esc(k[0])+'</button>'}).join("")+'</div><div class="g-out"><div class="g-bar"><i></i></div><p class="g-lbl"></p><p class="ui small muted g-tip"></p></div>';
+  function u(){var s=0,keys=Object.keys(on).filter(function(k){return on[k]});keys.forEach(function(k){s+=K[k][1]});var p=Math.min(s,100),i=$(".g-bar i",g);i.style.width=p+"%";i.style.background=s>100?"#B5473A":(s>60?"#D5A445":"#4E8A3A");
+    $(".g-lbl",g).innerHTML="<b>"+(s>100?"Jatah habis sebelum selesai":(s>60?"Mepet":(s?"Aman":"Belum ada kegiatan")))+"</b> · "+s+" dari 100 (ilustrasi)";
+    $(".g-tip",g).textContent=on[4]?"Mengulang gambar itu boros. Matangkan kalimat gaya dulu (Bab 3), sekali kirim langsung kena.":(on[5]&&s>60?"Video paling berat. Bereskan naskah di AI teks dulu, baru masuk ke alat video.":(on[6]?"Percakapan panjang bikin AI lambat dan mulai lupa. Minta catatan serah-terima, lalu mulai percakapan baru.":"Ketuk beberapa kegiatan untuk melihat jatahnya terpakai."))}
+  g.addEventListener("click",function(e){var b=e.target.closest(".g-op");if(!b)return;var k=b.dataset.k;on[k]=!on[k];b.setAttribute("aria-pressed",on[k]?"true":"false");u()});u();
+
+  var m=$("#mem");
+  m.innerHTML='<div class="mem-chat"></div><label class="f" for="memR">Panjang percakapan<input type="range" id="memR" min="4" max="40" value="6"></label><p class="ui small mem-st"></p>';
+  var MS=["Kartu gaya: flat, kuning jagung, hijau daun","Kelas 4 SD, 28 murid","Tokoh: Si Padi pakai caping","Bikin adegan 1","Revisi warna langit","Bikin adegan 2","Tambah teks judul","Ganti latar sawah"];
+  function r(){var n=+$("#memR").value,h="",op=Math.max(.15,1-Math.max(0,n-12)/20).toFixed(2);
+    function bub(i){var t=i<MS.length?MS[i]:"Revisi kecil ke-"+(i-MS.length+1);return '<span style="opacity:'+(i<3?op:1)+'">'+esc(t)+'</span>'}
+    if(n<=8){for(var i=0;i<n;i++)h+=bub(i)}else{for(var i=0;i<3;i++)h+=bub(i);h+='<em>··· '+(n-6)+' pesan lain ···</em>';for(var j=n-3;j<n;j++)h+=bub(j)}
+    $(".mem-chat",m).innerHTML=h;
+    $(".mem-st",m).innerHTML=n<13?"<b>Masih ingat semua.</b> Kartu gaya di awal masih dipakai.":(n<26?"<b>Mulai kabur.</b> Detail di awal, termasuk kartu gaya, mulai kurang diperhatikan.":"<b>Saatnya pindah.</b> Minta catatan serah-terima, mulai percakapan baru.")}
+  $("#memR").addEventListener("input",r);r();
 })();
 
 /* =================================================================
@@ -4005,7 +4256,7 @@ var DEMOS={
    '<label>Suara<div class="fld" data-el="voice">Pilih suara…</div></label><label>Latar<div class="row" style="gap:6px"><span class="ubtn" data-el="bgup">+ Unggah</span><span data-el="bgth"></span></div></label></div>'+
    '<div class="str"><div class="canvas" data-el="cv">'+FRAME()+'</div><div class="row" style="justify-content:space-between"><span class="ubtn" data-el="prev">▶ Pratinjau</span><span style="font-size:11.5px;color:#6B675E" data-el="dur">0:00</span></div></div></div></div></div>',steps:[
   ["Tempel naskah, satu adegan satu paragraf.",async function(A){await A.fill("Pernah kepikiran nggak, kenapa hampir semua daun warnanya hijau?\n\nHalo! Saya Bu Rani. Hari ini kita bongkar rahasia daun, yuk.\n\nDi dalam daun ada zat hijau, namanya klorofil…","script");A.el("dur").textContent="± 2:48"}],
-  ["Pilih avatar yang paling cocok dengan kelas Anda.",async function(A){await A.click("av1");A.el("av1").classList.add("sel")}],
+  ["Pilih avatar yang paling cocok dengan kelas.",async function(A){await A.click("av1");A.el("av1").classList.add("sel")}],
   ["Pilih suara berbahasa Indonesia, coba dengarkan dulu.",async function(A){await A.click("voice");A.el("voice").textContent="Bahasa Indonesia · Perempuan · Hangat ▸"}],
   ["Unggah latar sesuai kartu gaya.",async function(A){await A.click("bgup");A.el("bgth").innerHTML='<span class="thumbs"><span>'+REF[0]+'</span></span>';A.el("cv").classList.add("bg2");await A.wait(500)}],
   ["Ketuk Buat video, tunggu prosesnya.",async function(A){await A.click("make");var cv=A.el("cv"),g=document.createElement("div");g.className="gen";g.innerHTML='<span>Membuat video…</span><div class="bar2"><i></i></div>';cv.appendChild(g);await A.wait(60);g.querySelector("i").style.width="100%";await A.wait(2400);g.remove();A.note("Video selesai")}],
@@ -4041,6 +4292,14 @@ var DEMOS={
   ["Murid memindai QR di pintu kelas dan mengisi.",async function(A){A.note("5 jawaban masuk");await A.wait(900);await A.tab(1)}],
   ["Jawaban masuk otomatis ke lembar kerja.",async function(A){for(var i=0;i<5;i++){A.el("r"+i).classList.remove("hid");await A.wait(320)}}],
   ["Minta AI bikinkan rumus rekap, tempel di sel.",async function(A){var f=A.el("fx");var t='=COUNTIF(C2:C40;"Semangat")';for(var i=0;i<t.length;i++){f.textContent+=t[i];if(i%2===0)await A.wait(40)}await A.wait(300);A.el("res").textContent="2 murid";A.note("Rekap otomatis jadi")}]]},
+ konektor:{tabs:["Aplikasi AI"],html:chatScr("a","Aplikasi AI","Mau dibantu apa hari ini?").replace(/<\/div>$/,'<div class="cmenu" data-el="menu" hidden><div class="ci" style="font-weight:700;color:#6B675E">Konektor</div><div class="ci" data-el="cg">Gmail<span class="tg" data-el="tg1"></span></div><div class="ci" data-el="cc">Google Calendar<span class="tg" data-el="tg2"></span></div><div class="ci">Google Drive<span class="tg"></span></div></div></div>'),steps:[
+  ["Ketuk + lalu buka daftar konektor.",async function(A){await A.click("attach");A.el("menu").hidden=false;await A.wait(500)}],
+  ["Nyalakan Gmail dan Google Calendar. Izinkan di layar persetujuan.",async function(A){await A.click("cg");A.el("tg1").classList.add("on");await A.wait(300);await A.click("cc");A.el("tg2").classList.add("on");A.note("Gmail & Calendar tersambung");await A.wait(900);A.el("menu").hidden=true}],
+  ["Minta tolong seperti ke asisten.",async function(A){await A.type("Cek email minggu ini dari dinas dan kepala sekolah. Mana yang butuh tindakanku? Ringkas, kasih tenggatnya.",1);await A.send()}],
+  ["AI membaca Gmail, lalu merangkum.",async function(A){var r=document.createElement("div");r.className="toolrun";r.textContent="🔎 Membaca Gmail · 14 email minggu ini";A.el("msgs").appendChild(r);await A.wait(900);
+    await A.ai([{p:"Ada 3 yang butuh tindakan:"},{table:[["Dari","Perlu apa","Tenggat"],["Dinas","Unggah nilai rapor ke aplikasi","Jumat 12 Des"],["Kepala sekolah","Kirim jadwal remedial kelas 4","Rabu 10 Des"],["Panitia lomba","Daftar 3 murid lomba cerdas cermat","Senin 15 Des"]]},{p:"Mau aku masukkan ke kalender dengan pengingat H-1?"}]);await A.chips(["Ya, masukkan","Ubah dulu"])}],
+  ["Setujui. AI baru bertindak setelah diizinkan.",async function(A){await A.click("chip0");var r=document.createElement("div");r.className="toolrun";r.textContent="📅 Menambah 3 acara ke Google Calendar";A.el("chips").hidden=true;A.el("msgs").appendChild(r);await A.wait(900);
+    await A.ai([{p:"Beres. 3 acara masuk kalender, masing-masing dengan pengingat sehari sebelumnya. Mau aku buatkan draf balasan untuk kepala sekolah juga?"}])}]]},
  drive:{tabs:["Drive"],html:'<div class="scr" data-scr="a"><div class="apptop"><span class="nm"><i style="background:#D5A445"></i>Drive</span><span class="ubtn pr" data-el="newb">+ Baru</span></div><div class="drv"><div class="side"><span class="on">Drive saya</span><span>Terbaru</span><span>Dibagikan</span><span>Sampah</span></div><div class="main">'+
    '<div class="fld" data-el="q" style="min-height:30px;font-size:12.5px;color:#9A958A">Telusuri di Drive</div><div class="crumb" data-el="crumb">Drive saya › Unduhan</div>'+
    '<div data-el="list" style="display:flex;flex-direction:column;gap:6px">'+
