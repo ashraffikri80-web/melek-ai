@@ -2,4 +2,5 @@
 
 Panduan pelatihan AI untuk guru dan warga desa, 9 Desember 2026.
 
-Buka panduan: https://ashraffikri80-web.github.io/melek-ai/
+- Modul 1 · Dasar: https://ashraffikri80-web.github.io/melek-ai/
+- Modul 2 · Lanjutan (Studio Guru): https://ashraffikri80-web.github.io/melek-ai/lanjutan/
