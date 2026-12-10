@@ -1,0 +1,741 @@
+<body>
+
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#sampul">Melek <i>AI</i></a>
+    <span class="where" id="where">Modul 1 · Matrikulasi Literasi AI</span>
+    <button class="tbtn" id="bigBtn" aria-pressed="false" title="Perbesar huruf">A+</button>
+    <button class="tbtn" id="tocBtn" aria-expanded="false" aria-controls="toc">Daftar isi</button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="toc" id="toc" hidden aria-label="Daftar isi"><div class="toc-in"><div class="row" style="justify-content:space-between"><h2>Daftar isi</h2><button class="tbtn" id="tocClose">Tutup</button></div><div id="tocList"></div></div></nav>
+
+<main id="main">
+
+<!-- ===================== SAMPUL ===================== -->
+<section class="cover c-soga hero" id="sampul" data-nav="Sampul">
+  <div class="wrap">
+    {{SVG:sampul}}
+    <div>
+      <span class="pill">Modul 1 · Matrikulasi Pendidik</span>
+      <h1>Literasi <em>AI</em> untuk pendidik</h1>
+      <p class="kick">Fondasi pemanfaatan kecerdasan buatan generatif dalam pembelajaran: konsep, rekayasa perintah, etika, pengelolaan kuota, hingga kantor agen AI. Modul ini menjadi prasyarat Modul 2, Produksi Konten Pembelajaran.</p>
+    </div>
+    <div class="meta-row"><span><b>Kelas Melek AI</b></span><span>13 bab · 9 simulasi</span><span>Edisi revisi Desember 2026</span></div>
+  </div>
+</section>
+
+<!-- ===================== PENGANTAR ===================== -->
+<section class="page wrap" id="selamat" data-nav="Pengantar">
+  <div class="phead rv"><span class="pill">Pengantar</span><h2>Tujuan matrikulasi</h2><p class="lede">Matrikulasi ini menyamakan kemampuan dasar seluruh peserta sebelum memasuki tahap produksi konten pembelajaran. Setiap peserta diharapkan mampu menggunakan AI secara tepat guna, aman, efisien, dan bertanggung jawab.</p></div>
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Capaian pembelajaran</h3>
+      <p class="prose">Setelah menyelesaikan Modul 1, peserta mampu:</p>
+      <ol class="n">
+        <li>Menjelaskan cara kerja AI generatif beserta keterbatasannya, termasuk halusinasi.</li>
+        <li>Menyusun perintah (<i>prompt</i>) yang lengkap dengan kerangka <b>PIKAT</b> dan memperbaikinya secara bertahap.</li>
+        <li>Memanfaatkan prompt berbahasa Inggris ketika hasil membutuhkan ketelitian istilah.</li>
+        <li>Memilih alat AI yang sesuai dengan jenis tugas.</li>
+        <li>Menerapkan prinsip etika dan pelindungan data peserta didik.</li>
+        <li>Mengelola kuota, token, model, dan paket langganan secara hemat.</li>
+        <li>Menyusun bahan ajar, permainan, dan absensi dengan bantuan AI.</li>
+        <li>Memahami konsep <b>kantor agen AI</b>, yaitu tim agen yang meniru divisi-divisi sebuah kantor profesional.</li>
+      </ol>
+    </div>
+    <div class="blk rv">
+      <h3>Siklus belajar di setiap bab</h3>
+      <p class="prose">Semua bab disusun dengan pola yang sama agar peserta dapat mengikuti alurnya dengan mudah, baik di kelas maupun saat belajar mandiri.</p>
+      <div class="siklus">
+        <div><i>Langkah 1</i><b>Tujuan</b><span>Kotak capaian di awal bab menjelaskan kemampuan yang dituju dan produk yang dihasilkan.</span></div>
+        <div><i>Langkah 2</i><b>Konsep</b><span>Penjelasan singkat dengan contoh dari konteks sekolah dan desa.</span></div>
+        <div><i>Langkah 3</i><b>Demonstrasi</b><span>Simulasi bergerak memperlihatkan langkah di aplikasi AI.</span></div>
+        <div><i>Langkah 4</i><b>Praktik</b><span>Perakit prompt dan latihan terbimbing yang langsung dicoba.</span></div>
+        <div><i>Langkah 5</i><b>Cek dan refleksi</b><span>Dua sampai tiga soal cek pemahaman di akhir bab.</span></div>
+      </div>
+      <div class="callout"><span class="sub">Cara menggunakan halaman ini</span>
+        <ul class="b ui small">
+          <li>Gulir dari atas ke bawah. Tombol <b>Daftar isi</b> di kanan atas dapat dipakai untuk berpindah bab.</li>
+          <li>Simulasi berjalan otomatis ketika terlihat di layar. Tekan <b>Putar ulang</b> untuk mengulangnya.</li>
+          <li>Teks di kotak hijau adalah prompt. Tekan <b>Salin</b>, lalu tempelkan di aplikasi AI. Bagian berwarna kuning perlu disesuaikan.</li>
+          <li>Tombol <b>A+</b> memperbesar huruf untuk layar ponsel dan proyektor.</li>
+        </ul>
+      </div>
+      <div class="callout"><span class="sub">Catatan</span><p class="ui small">Simulasi di halaman ini merupakan ilustrasi, bukan tampilan resmi aplikasi mana pun. Fakta mengenai harga, kuota, dan fitur diberi tanggal pengecekan karena dapat berubah sewaktu-waktu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AGENDA ===================== -->
+<section class="page wrap" id="agenda" data-nav="Alokasi waktu">
+  <div class="phead rv"><span class="pill">Alokasi waktu</span><h2>Contoh pembagian satu hari</h2><p class="lede">Pembagian berikut dirancang untuk satu hari penuh. Fasilitator dapat memecahnya menjadi dua atau tiga pertemuan bila diperlukan.</p></div>
+  <div class="cols">
+    <div class="agenda rv" id="agendaList"></div>
+    <div class="blk rv">
+      <h3>Persiapan peserta</h3>
+      <ul class="b">
+        <li>Mengisi daya ponsel atau laptop sebelum kegiatan.</li>
+        <li>Memperbarui WhatsApp dan memastikan akun Google di ponsel dapat dibuka.</li>
+        <li>Peserta tidak wajib mendaftar akun AI baru sebelum kegiatan. Pilihan akses dijelaskan di Bab 2.</li>
+        <li>Duduk dalam kelompok 4–5 orang agar dapat saling membantu selama praktik.</li>
+      </ul>
+      <h3>Pola penyampaian yang dianjurkan</h3>
+      <ul class="b">
+        <li><b>Maksimal 10 menit paparan</b> sebelum peserta mencoba sendiri.</li>
+        <li><b>Demonstrasi di layar depan</b>, lalu peserta mengulang langkah yang sama dengan simulasi di halaman ini.</li>
+        <li><b>Praktik berpasangan</b>: satu orang mengetik, satu orang memeriksa hasil, lalu bertukar peran.</li>
+        <li><b>Galeri hasil</b> di akhir bab: dua kelompok menampilkan hasil dan menjelaskan prompt yang digunakan.</li>
+      </ul>
+      <div class="callout"><span class="sub">Bank Prompt</span><p class="ui small">Bab 12 berisi kumpulan prompt siap pakai. Bab tersebut tidak dibahas khusus, tetapi digunakan sebagai rujukan selama praktik dan setelah matrikulasi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEBELUM MULAI ===================== -->
+<section class="page wrap" id="sebelum" data-nav="Asesmen awal">
+  <div class="phead rv"><span class="pill">Asesmen awal</span><h2>Presensi dan tes awal</h2><p class="lede">Peserta mengisi kartu hadir, termasuk satu hal yang ingin dibuat dengan AI. Jawaban tersebut menjadi bahan latihan pertama.</p></div>
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Kartu hadir</h3>
+      <form id="hadirForm" class="panel">
+        <div class="g2">
+          <label class="f" for="hNama">Nama panggilan<input type="text" id="hNama" maxlength="40" autocomplete="nickname" required></label>
+          <label class="f" for="hAsal">Satuan pendidikan / asal<input type="text" id="hAsal" maxlength="60"></label>
+          <label class="f" for="hPeran">Hadir sebagai<select id="hPeran"><option>Guru</option><option>Kepala sekolah</option><option>Tenaga kependidikan</option><option>Pendidik PAUD/nonformal</option><option>Perangkat desa</option><option>Mahasiswa / pemuda</option></select></label>
+          <label class="f" for="hRasa">Pengalaman dengan AI<select id="hRasa"><option>Belum pernah</option><option>Pernah mencoba</option><option>Kadang-kadang</option><option>Rutin setiap minggu</option><option>Sudah mahir</option></select></label>
+        </div>
+        <label class="f" for="hMau">Satu hal yang ingin saya buat dengan AI<textarea id="hMau" maxlength="160" placeholder="Contoh: video pembelajaran pecahan untuk kelas 5"></textarea></label>
+        <button class="btn" type="submit">Cetak kartu hadir</button>
+      </form>
+      <div id="kartuOut"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Tes awal · 10 soal</h3>
+      <p class="ui small muted">Tes ini tidak dinilai. Hasilnya dibandingkan dengan tes akhir di Bab 13 untuk melihat perkembangan.</p>
+      <div class="quiz" data-quiz="pre"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB 1 ===================== -->
+<section class="cover c-pandan" id="bab-1" data-nav="1 · Konsep dasar AI">
+  <div class="wrap">{{SVG:bab-1}}<div><span class="pill">Bab 1</span><h2>Konsep dasar AI generatif</h2><p class="kick">Apa yang terjadi ketika kita mengajukan pertanyaan kepada AI, dan mengapa jawabannya dapat keliru meskipun terdengar meyakinkan.</p></div><span class="pg">08.15 · 35 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Menjelaskan AI generatif dan istilah dasarnya (prompt, model, token, halusinasi, agen).</li><li>Menjelaskan secara sederhana cara AI menyusun jawaban.</li><li>Menentukan tugas yang layak dan tidak layak dibantu AI.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Paparan singkat, kartu interaktif, diskusi</dd><dt>Durasi</dt><dd>35 menit</dd><dt>Produk</dt><dd>Satu tugas pribadi yang lolos uji kelayakan</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Buka dengan permainan “Lanjutkan kalimatnya” (5 menit). Minta peserta memilih, lalu tunjukkan grafiknya.</li><li>Jelaskan empat langkah cara kerja AI dengan kartu geser (10 menit).</li><li>Bagikan kelompok: setiap kelompok membalik kartu mitos atau fakta dan mendiskusikan satu kartu yang paling mengejutkan (10 menit).</li><li>Tutup dengan uji kelayakan tugas dan cek pemahaman (10 menit).</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Pengertian AI generatif</h3>
+      <p class="prose">AI generatif adalah program yang mampu <b>menghasilkan</b> konten baru, seperti teks, gambar, suara, video, hingga aplikasi sederhana, berdasarkan perintah dalam bahasa sehari-hari. ChatGPT, Gemini, Claude, Copilot, dan Meta AI termasuk dalam kelompok ini.</p>
+      <p class="prose">Perintah yang kita tuliskan disebut <b>prompt</b>. Mutu hasil AI sangat dipengaruhi oleh mutu prompt. Oleh karena itu, sebagian besar waktu matrikulasi digunakan untuk berlatih menyusun prompt.</p>
+      <h3>Lanjutkan kalimatnya</h3>
+      <div class="panel">
+        <p style="font-family:var(--f-display);font-size:1.6rem;line-height:1.15">“Guru yang baik adalah guru yang …”</p>
+        <p class="ui small muted">Kata apa yang paling mungkin muncul berikutnya? Pilih satu.</p>
+        <div class="row" id="nwOpts"></div>
+        <div id="nwBars" hidden style="display:flex;flex-direction:column;gap:6px"></div>
+        <p class="ui small" id="nwNote" hidden>Demikianlah cara kerja AI teks. AI memperkirakan kata berikutnya yang paling mungkin, lalu mengulang proses itu hingga terbentuk jawaban utuh. Angka di atas hanya <b>contoh</b> untuk latihan, bukan angka sebenarnya.</p>
+      </div>
+    </div>
+    <div class="blk rv">
+      <h3>Cara kerja dalam empat langkah</h3>
+      <div class="deck" data-deck><div class="track">
+        <article class="card"><span class="sub">1 · Belajar</span><h4>Mempelajari pola dari teks dalam jumlah sangat besar</h4><p class="ui small">AI dilatih dengan teks dari buku, situs web, dan sumber lain. Yang dipelajari adalah pola bahasa, bukan hafalan jawaban.</p></article>
+        <article class="card"><span class="sub">2 · Memperkirakan</span><h4>Menyusun jawaban potongan demi potongan</h4><p class="ui small">Ketika menerima pertanyaan, AI memperkirakan potongan kata (token) berikutnya yang paling sesuai, lalu melanjutkannya sampai jawaban selesai.</p></article>
+        <article class="card"><span class="sub">3 · Waspada</span><h4>Dapat keliru, tetapi terdengar yakin</h4><p class="ui small">Ketika tidak memiliki informasi yang cukup, AI tetap dapat menghasilkan jawaban yang <i>terdengar</i> benar. Gejala ini disebut <b>halusinasi</b>.</p></article>
+        <article class="card"><span class="sub">4 · Kendali</span><h4>Hasil ditentukan oleh cara kita meminta</h4><p class="ui small">Semakin jelas konteks dan batasan yang diberikan, semakin sedikit AI menebak. Keterampilan ini dilatih di Bab 3.</p></article>
+      </div></div>
+      <div class="callout"><span class="sub">Istilah dasar</span>
+        <div class="ui small" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px">
+          <b>Prompt</b><span>perintah atau permintaan yang kita tuliskan</span>
+          <b>Model</b><span>“mesin” AI yang menghasilkan jawaban; satu aplikasi dapat menyediakan beberapa model</span>
+          <b>Token</b><span>potongan kata yang menjadi satuan hitung pemakaian AI (dibahas di Bab 7)</span>
+          <b>Halusinasi</b><span>jawaban karangan yang terdengar meyakinkan</span>
+          <b>Agen</b><span>AI dengan peran tetap yang dapat menggunakan alat dan bekerja dalam tim (Bab 9)</span>
+        </div>
+      </div>
+    </div>
+    <div class="blk span rv">
+      <h3>Mitos atau fakta? <span class="tag">ketuk kartu</span></h3>
+      <div class="deck" data-deck><div class="track" id="flipTrack"></div></div>
+    </div>
+    <div class="blk rv">
+      <h3>Dapat atau tidak dapat?</h3>
+      <p class="ui small muted">Geser kartu ke kanan untuk “Dapat”, ke kiri untuk “Tidak”, atau tekan tombolnya.</p>
+      <div class="sorter" data-sorter="bisa"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Uji kelayakan tugas</h3>
+      <p class="prose">Tuliskan satu pekerjaan yang biasa Bapak/Ibu lakukan, lalu centang tiga pernyataan di bawah. Jika ketiganya terpenuhi, tugas tersebut layak dibantu AI.</p>
+      <div class="panel">
+        <label class="f" for="ujiT">Tugas saya<input type="text" id="ujiT" placeholder="Contoh: menyusun soal ulangan harian"></label>
+        <div class="check">
+          <label><input type="checkbox" id="uq1"><span>Saya mampu memeriksa benar atau salahnya hasil AI.</span></label>
+          <label><input type="checkbox" id="uq2"><span>Tugas ini tidak memerlukan data pribadi peserta didik atau warga.</span></label>
+          <label><input type="checkbox" id="uq3"><span>Kesalahan kecil tidak membahayakan siapa pun.</span></label>
+        </div>
+        <div class="fb" id="ujiOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 1</span><div class="cek" data-cek="b1"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 2 ===================== -->
+<section class="cover c-secang" id="bab-2" data-nav="2 · Akses dan antarmuka">
+  <div class="wrap">{{SVG:bab-2}}<div><span class="pill">Bab 2</span><h2>Akses dan antarmuka</h2><p class="kick">Tiga cara memulai tanpa mendaftar akun baru, dilanjutkan dengan mengenali bagian-bagian layar percakapan.</p></div><span class="pg">08.50 · 25 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Membuka minimal satu layanan AI dari ponsel masing-masing.</li><li>Menjelaskan fungsi lima bagian utama layar percakapan.</li><li>Mengajukan pertanyaan pertama dan pertanyaan lanjutan dalam percakapan yang sama.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Demonstrasi, praktik langsung</dd><dt>Durasi</dt><dd>25 menit</dd><dt>Produk</dt><dd>Percakapan pertama dengan AI</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Tanyakan kepada peserta akun apa yang sudah ada di ponsel mereka (WhatsApp, akun Google). Arahkan ke pintu yang paling sesuai.</li><li>Putar Simulasi 1, lalu minta seluruh peserta mengirim pertanyaan yang sama.</li><li>Tunjuk dua peserta untuk membacakan jawaban AI dan bandingkan perbedaannya.</li></ol></details>
+  </div>
+  <div class="phead rv" style="margin-top:36px"><h2 style="font-size:clamp(2rem,5vw,2.8rem)">Tiga pintu masuk</h2><p class="lede">Pilih cara yang paling mudah di perangkat masing-masing. Ketiganya memanfaatkan akun yang umumnya sudah dimiliki.</p></div>
+  <div class="doors rv">
+    <div class="door c-lumut"><span class="tag">Pintu 1 · WhatsApp</span><h4>Meta AI</h4><ol><li>Perbarui WhatsApp melalui Play Store atau App Store.</li><li>Tekan tombol lingkaran Meta AI di layar Chat, atau ketik pertanyaan di kolom pencarian lalu pilih “Tanya Meta AI”.</li><li>Kirim pertanyaan seperti mengirim pesan biasa.</li></ol><p class="ui small">Tersedia di Indonesia sejak Desember 2024, tetapi mungkin belum muncul di sebagian perangkat.</p></div>
+    <div class="door c-kunyit"><span class="tag">Pintu 2 · Akun Google</span><h4>Gemini</h4><ol><li>Buka aplikasi Gemini atau gemini.google.com di peramban.</li><li>Masuk dengan akun Google yang sudah terpasang di ponsel Android.</li><li>Ketik pertanyaan di kolom “Tanya Gemini”.</li></ol><p class="ui small">Tidak perlu mendaftar ulang jika ponsel Android sudah memiliki akun Google.</p></div>
+    <div class="door c-nila"><span class="tag">Pintu 3 · Tanpa masuk akun</span><h4>ChatGPT</h4><ol><li>Buka chatgpt.com di peramban.</li><li>Langsung ketik di kotak pesan tanpa masuk akun.</li><li>Fitur terbatas: riwayat tidak tersimpan dan sebagian fitur memerlukan akun.</li></ol><p class="ui small">Dapat digunakan tanpa akun sejak April 2024. <span class="tag v">periksa sebelum sesi</span></p></div>
+  </div>
+  <p class="ui small muted rv" style="margin-top:14px">Claude dan fitur lanjutan (proyek, agen, pembuatan permainan, unggah berkas) memerlukan akun. Selama sesi, fasilitator yang memperagakan. Pendaftaran dapat dilakukan setelah kegiatan dengan akun Google.</p>
+
+  <div class="blk rv" style="margin-top:48px"><span class="sub">Simulasi 1</span><h3>Mengajukan pertanyaan pertama</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="first"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+
+  <div class="cols" style="margin-top:48px">
+    <div class="blk rv">
+      <h3>Bagian-bagian layar percakapan</h3>
+      <div class="anat" id="anatomy"></div>
+    </div>
+    <div class="blk rv">
+      <ol class="n ui" style="font-size:.98rem">
+        <li><b>Percakapan baru.</b> Digunakan untuk memulai topik baru agar tidak tercampur dengan percakapan sebelumnya.</li>
+        <li><b>Pesan kita.</b> Tampil di sisi kanan.</li>
+        <li><b>Jawaban AI.</b> Baca hingga selesai sebelum menyalin. Periksa fakta dan angka.</li>
+        <li><b>Tombol tambah.</b> Untuk melampirkan foto atau berkas (dapat memerlukan akun).</li>
+        <li><b>Kotak pesan.</b> Tempat menulis prompt. Dikte suara dari papan ketik ponsel juga dapat digunakan.</li>
+      </ol>
+      <div class="callout"><span class="sub">Tiga cara cepat di ponsel</span>
+        <ul class="b ui small"><li><b>Dikte suara:</b> tekan ikon mikrofon di papan ketik, lalu ucapkan pertanyaan.</li><li><b>Foto soal:</b> potret halaman buku, lalu minta “jelaskan soal ini untuk peserta didik kelas 4”.</li><li><b>Bahasa daerah:</b> dapat dicoba, tetapi mutu hasilnya beragam sehingga tetap perlu diperiksa.</li></ul>
+      </div>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 2</span><div class="cek" data-cek="b2"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 3 ===================== -->
+<section class="cover c-kunyit" id="bab-3" data-nav="3 · Rumus PIKAT">
+  <div class="wrap">{{SVG:bab-3}}<div><span class="pill">Bab 3</span><h2>Rekayasa prompt dengan PIKAT</h2><p class="kick">Lima unsur yang perlu dituliskan agar AI tidak menebak, sehingga hasilnya dapat langsung digunakan.</p></div><span class="pg">09.15 · 60 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Mengidentifikasi lima unsur PIKAT dalam sebuah prompt.</li><li>Menyusun prompt PIKAT untuk kebutuhan sendiri.</li><li>Memperbaiki jawaban AI dengan kalimat perbaikan, tanpa mengulang dari awal.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Perbandingan contoh, praktik berpasangan</dd><dt>Durasi</dt><dd>60 menit (20 menit praktik)</dd><dt>Produk</dt><dd>Satu prompt PIKAT dan hasilnya</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Tampilkan dua prompt di bawah. Minta peserta menebak hasil masing-masing sebelum dikirim.</li><li>Kirim keduanya ke AI di layar depan dan bandingkan.</li><li>Uraikan lima unsur PIKAT, lalu putar Simulasi 2.</li><li>Praktik berpasangan 20 menit dengan perakit prompt. Peserta yang selesai lebih awal membantu kelompok lain.</li><li>Galeri hasil: dua pasangan membacakan prompt dan menunjukkan hasilnya.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Satu kalimat dibandingkan lima unsur</h3>
+      <p class="prose">Bandingkan dua permintaan berikut. Permintaan pertama memaksa AI menebak kelas, topik, jumlah, dan bentuk hasil. Permintaan kedua sudah lengkap.</p>
+      <p class="bad">Prompt singkat</p>
+      <pre class="prompt">Buatkan soal IPA.</pre>
+      <p class="good">Prompt PIKAT</p>
+      <pre class="prompt">Kamu adalah guru SD berpengalaman yang pandai menjelaskan dengan contoh kehidupan desa. Buatkan 10 soal pilihan ganda tentang siklus air untuk peserta didik kelas 4 di desa pertanian; sebagian peserta didik belum lancar membaca. Kalimat soal maksimal 15 kata, sertakan 2 soal penalaran. Tampilkan dalam tabel: nomor, soal, pilihan A–D, kunci, alasan singkat.</pre>
+    </div>
+    <div class="blk rv">
+      <h3>Lima unsur PIKAT</h3>
+      <div class="tscroll"><table class="t">
+        <tr><th>Huruf</th><th>Unsur</th><th>Pertanyaan pemandu</th></tr>
+        <tr><td><b>P</b></td><td>Peran</td><td>AI diminta berperan sebagai siapa?</td></tr>
+        <tr><td><b>I</b></td><td>Instruksi</td><td>Apa yang harus dikerjakan? Gunakan kata kerja dan jumlah.</td></tr>
+        <tr><td><b>K</b></td><td>Konteks</td><td>Untuk siapa, di mana, dan dalam kondisi apa?</td></tr>
+        <tr><td><b>A</b></td><td>Aturan</td><td>Batasan: panjang, bahasa, hal yang perlu dihindari.</td></tr>
+        <tr><td><b>T</b></td><td>Tampilan</td><td>Bentuk hasil: tabel, poin, paragraf, surat.</td></tr>
+      </table></div>
+      <p class="ui small muted">PIKAT adalah singkatan yang disusun untuk matrikulasi ini agar mudah diingat. Unsur yang paling sering terlewat adalah <b>Konteks</b>.</p>
+    </div>
+  </div>
+
+  <div class="blk rv" style="margin-top:48px"><span class="sub">Simulasi 2</span><h3>Menulis prompt PIKAT lalu memperbaikinya</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="pikat"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+
+  <div class="cols" style="margin-top:48px">
+    <div class="blk rv">
+      <h3>Perakit prompt <span class="tag">praktik 20 menit</span></h3>
+      <div class="row"><span class="ui small muted">Contoh isian:</span><button class="chip" type="button" data-preset="sd">Guru SD</button><button class="chip" type="button" data-preset="smp">Guru SMP</button><button class="chip" type="button" data-preset="umum">Pelaku usaha</button><button class="chip" type="button" data-preset="desa">Perangkat desa</button></div>
+      <div class="panel">
+        <div class="meter" id="pkM"><span>P</span><span>I</span><span>K</span><span>A</span><span>T</span></div>
+        <label class="f" for="pkP"><span class="lt"><b>P</b>Peran</span><textarea id="pkP" placeholder="Kamu adalah …"></textarea></label>
+        <label class="f" for="pkI"><span class="lt"><b>I</b>Instruksi</span><textarea id="pkI" placeholder="Buatkan …"></textarea></label>
+        <label class="f" for="pkK"><span class="lt"><b>K</b>Konteks</span><textarea id="pkK" placeholder="Untuk siapa, di mana, kondisinya …"></textarea></label>
+        <label class="f" for="pkA"><span class="lt"><b>A</b>Aturan</span><textarea id="pkA" placeholder="Panjang, bahasa, hal yang dihindari …"></textarea></label>
+        <label class="f" for="pkT"><span class="lt"><b>T</b>Tampilan</span><textarea id="pkT" placeholder="Tabel / poin / paragraf …"></textarea></label>
+      </div>
+    </div>
+    <div class="blk rv">
+      <h3>Hasil rakitan</h3>
+      <pre class="prompt" id="pkOut"></pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pkOut">Salin prompt</button></div>
+      <h3 style="margin-top:18px">Kalimat perbaikan</h3>
+      <p class="prose">Jawaban pertama jarang langsung sesuai. Kirimkan salah satu kalimat berikut di percakapan yang sama. Tekan untuk menyalin.</p>
+      <div class="row" id="fixChips"></div>
+      <div class="callout" style="margin-top:8px"><span class="sub">Lima kesalahan umum</span>
+        <ul class="b ui small"><li>Prompt terlalu singkat sehingga AI harus menebak.</li><li>Terlalu banyak permintaan dalam satu kalimat panjang.</li><li>Tidak menyebutkan usia atau kelas peserta didik.</li><li>Langsung menggunakan jawaban pertama tanpa membacanya.</li><li>Memulai topik baru di percakapan lama.</li></ul>
+      </div>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 3</span><div class="cek" data-cek="b3"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 4 ===================== -->
+<section class="cover c-nila" id="bab-4" data-nav="4 · Prompt bahasa Inggris">
+  <div class="wrap">{{SVG:bab-4}}<div><span class="pill">Bab 4</span><h2>Prompt bahasa Inggris</h2><p class="kick">Permintaan ditulis dalam bahasa Indonesia, kemudian AI mengubahnya menjadi prompt berbahasa Inggris. Hasilnya cenderung lebih rinci, terutama untuk gambar dan video.</p></div><span class="pg">10.30 · 40 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Menjelaskan kapan prompt bahasa Inggris memberikan keuntungan.</li><li>Meminta AI menerjemahkan permintaan menjadi prompt bahasa Inggris yang lengkap.</li><li>Memastikan jawaban akhir tetap dalam bahasa Indonesia.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Demonstrasi, praktik mandiri</dd><dt>Durasi</dt><dd>40 menit</dd><dt>Produk</dt><dd>Satu prompt bahasa Inggris untuk bahan ajar</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Tegaskan bahwa teknik ini bersifat pilihan, bukan kewajiban, dan peserta tidak perlu mahir berbahasa Inggris.</li><li>Putar Simulasi 3, lalu minta peserta mengisi perakit permintaan sesuai mata pelajaran masing-masing.</li><li>Bandingkan hasil prompt Indonesia dan prompt Inggris untuk permintaan gambar yang sama.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Alasan menggunakan bahasa Inggris</h3>
+      <p class="prose">Sebagian besar teks yang dipelajari AI berbahasa Inggris. Istilah seperti <i>lesson plan</i>, <i>rubric</i>, atau <i>flat illustration</i> umumnya ditangkap lebih tepat dibandingkan padanannya dalam bahasa Indonesia.</p>
+      <p class="prose">Perbedaannya paling terasa pada alat pembuat <b>gambar, video, dan musik</b>. Untuk percakapan dan penyusunan soal, bahasa Indonesia sudah memadai. Teknik ini merupakan pilihan tambahan ketika hasil belum sesuai harapan.</p>
+      <h3>Tiga langkah</h3>
+      <ol class="n">
+        <li><b>Tuliskan kebutuhan dalam bahasa Indonesia.</b> Gunakan unsur PIKAT dari Bab 3 sebisa mungkin.</li>
+        <li><b>Minta AI mengubahnya menjadi prompt bahasa Inggris.</b> Izinkan AI bertanya terlebih dahulu jika ada informasi yang kurang.</li>
+        <li><b>Kirimkan prompt bahasa Inggris tersebut</b> dengan kalimat penutup agar jawaban tetap dalam bahasa Indonesia.</li>
+      </ol>
+      <div class="callout"><span class="sub">Tidak menguasai bahasa Inggris?</span><p class="ui small">Tidak menjadi masalah. Bagian berbahasa Inggris ditulis oleh AI. Peserta cukup membaca hasil akhirnya yang tetap dalam bahasa Indonesia.</p></div>
+    </div>
+    <div class="blk rv">
+      <h3>Perakit permintaan</h3>
+      <div class="panel">
+        <div class="g2">
+          <label class="f" for="dfJ">Jenjang / kelas<input type="text" id="dfJ" value="kelas 5 SD"></label>
+          <label class="f" for="dfM">Mata pelajaran<input type="text" id="dfM" value="Matematika"></label>
+          <label class="f" for="dfT">Topik<input type="text" id="dfT" value="pecahan senilai"></label>
+          <label class="f" for="dfW">Durasi<input type="text" id="dfW" value="2 x 35 menit"></label>
+        </div>
+        <label class="f" for="dfB">Yang ingin dibuat<select id="dfB"><option>modul ajar 1 pertemuan</option><option>LKPD (lembar kerja peserta didik)</option><option>10 soal latihan berjenjang</option><option>rencana permainan belajar</option><option>gambar ilustrasi untuk slide</option></select></label>
+      </div>
+      <pre class="prompt" id="dfOut"></pre>
+      <div class="row"><button class="btn" type="button" data-copy="#dfOut">Salin</button></div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:48px"><span class="sub">Simulasi 3</span><h3>Dari bahasa Indonesia ke prompt bahasa Inggris</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="twophase"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Kalimat penutup</h3>
+      <p class="prose">Tempelkan kalimat ini di akhir prompt bahasa Inggris agar jawaban tetap berbahasa Indonesia dan sesuai dengan peserta didik.</p>
+      <pre class="prompt" id="df2">Write the final answer in Bahasa Indonesia, using simple words that a 10-year-old village student can understand.</pre>
+      <div class="row"><button class="btn o s" type="button" data-copy="#df2">Salin</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Istilah yang sering digunakan</h3>
+      <div class="tscroll"><table class="t">
+        <tr><th>Bahasa Indonesia</th><th>Dalam prompt bahasa Inggris</th></tr>
+        <tr><td>Modul ajar</td><td>lesson plan</td></tr>
+        <tr><td>LKPD</td><td>student worksheet</td></tr>
+        <tr><td>Soal pilihan ganda dan kunci</td><td>multiple-choice quiz with answer key</td></tr>
+        <tr><td>Rubrik penilaian</td><td>assessment rubric</td></tr>
+        <tr><td>Pertanyaan pemantik</td><td>hook questions</td></tr>
+        <tr><td>Konteks desa di Indonesia</td><td>rural Indonesian village context</td></tr>
+        <tr><td>Ilustrasi gaya datar</td><td>flat illustration</td></tr>
+        <tr><td>Naskah video dan papan cerita</td><td>video script and storyboard</td></tr>
+      </table></div>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 4</span><div class="cek" data-cek="b4"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 5 ===================== -->
+<section class="cover c-lumut" id="bab-5" data-nav="5 · Peta alat AI">
+  <div class="wrap">{{SVG:bab-5}}<div><span class="pill">Bab 5</span><h2>Peta alat AI</h2><p class="kick">Mengenal alat AI berdasarkan fungsinya: menulis, membuat gambar, membaca dokumen, menyusun presentasi, dan membuat kuis.</p></div><span class="pg">11.10 · 40 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Mengelompokkan alat AI berdasarkan fungsi.</li><li>Memilih alat yang tepat untuk satu kebutuhan pembelajaran.</li><li>Menggunakan AI pembaca dokumen dengan memeriksa rujukan halamannya.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Eksplorasi kelompok, demonstrasi</dd><dt>Durasi</dt><dd>40 menit</dd><dt>Produk</dt><dd>Peta alat kelompok untuk satu mata pelajaran</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Bagi kelompok berdasarkan fungsi (teks, gambar, dokumen, presentasi, kuis). Setiap kelompok mencoba satu prompt contoh dari kartu.</li><li>Putar Simulasi 4–6 sebagai rangkuman.</li><li>Setiap kelompok menyampaikan satu alat yang paling bermanfaat beserta alasannya dalam satu menit.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk span rv">
+      <p class="prose">Pilih fungsi, geser kartu, lalu cobalah prompt contohnya. Seluruh alat di bawah memiliki layanan gratis saat modul ini disusun, tetapi batas pemakaian dan fiturnya sering berubah. <span class="tag v">periksa sebelum sesi</span></p>
+      <div class="row" id="toolF" role="group" aria-label="Saring fungsi"></div>
+      <div class="deck" data-deck id="toolDeck"><div class="track" id="toolTrack"></div></div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 4</span><h3>Tanya jawab berdasarkan buku sendiri</h3><p class="prose">Unggah buku atau dokumen, lalu ajukan pertanyaan tentang isinya. AI menjawab berdasarkan berkas tersebut dan menyebutkan halamannya. Cara ini sesuai untuk buku teks, panduan kurikulum, atau peraturan.</p></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="doc"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 5</span><h3>Membuat ilustrasi untuk bahan ajar</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="image"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 6</span><h3>Presentasi dari satu paragraf</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="slides"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:36px"><span class="sub">Cek pemahaman · Bab 5</span><div class="cek" data-cek="b5"></div></div>
+</section>
+
+<!-- ===================== BAB 6 ===================== -->
+<section class="cover c-kayu" id="bab-6" data-nav="6 · Etika dan pelindungan data">
+  <div class="wrap">{{SVG:bab-6}}<div><span class="pill">Bab 6</span><h2>Etika dan pelindungan data</h2><p class="kick">Lima prinsip sebelum AI digunakan dalam pembelajaran: data peserta didik, kejujuran akademik, transparansi, dan verifikasi fakta.</p></div><span class="pg">12.50 · 25 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Membedakan penggunaan AI yang tepat dan tidak tepat di sekolah.</li><li>Menyamarkan data pribadi sebelum menggunakan AI.</li><li>Merancang tugas yang mendorong peserta didik memakai AI secara jujur.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Kartu sortir, studi kasus</dd><dt>Durasi</dt><dd>25 menit</dd><dt>Produk</dt><dd>Kesepakatan kelompok tentang penggunaan AI</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Peserta menyortir kartu secara individu (5 menit).</li><li>Setiap kelompok membahas satu studi kasus dan menyampaikan solusinya (15 menit).</li><li>Tutup dengan lima prinsip dan cek pemahaman.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Tepat atau tidak tepat?</h3>
+      <p class="ui small muted">Geser ke kanan untuk “Tepat”, ke kiri untuk “Tidak tepat”.</p>
+      <div class="sorter" data-sorter="etis"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Lima prinsip</h3>
+      <div class="tscroll"><table class="t">
+        <tr><th>Prinsip</th><th>Penjelasan</th></tr>
+        <tr><td><b>Samarkan</b></td><td>Ganti nama peserta didik dengan “Peserta A”. Jangan memasukkan NIK, alamat, nomor telepon, atau foto anak.</td></tr>
+        <tr><td><b>Verifikasi</b></td><td>Fakta, angka, tanggal, kutipan, dan nama tokoh wajib dicocokkan dengan sumber lain.</td></tr>
+        <tr><td><b>Transparan</b></td><td>Sampaikan apabila bahan disusun dengan bantuan AI.</td></tr>
+        <tr><td><b>Jujur</b></td><td>Ajarkan peserta didik memakai AI untuk belajar, bukan untuk mengakui karya yang bukan miliknya.</td></tr>
+        <tr><td><b>Dampingi</b></td><td>Keputusan, penilaian, dan hubungan dengan peserta didik tetap menjadi tanggung jawab pendidik.</td></tr>
+      </table></div>
+    </div>
+    <div class="blk span rv">
+      <h3>Tiga studi kasus</h3>
+      <details class="case"><summary>Esai peserta didik yang terlalu rapi</summary><div><p>Seorang peserta didik kelas 9 mengumpulkan esai dengan bahasa yang jauh di atas kemampuannya. Ia menyatakan esai tersebut ditulis sendiri.</p><p class="ui small muted">Diskusikan: bagaimana mengklarifikasinya tanpa menuduh? Tugas seperti apa yang memperbolehkan AI tetapi tetap menuntut proses berpikir, misalnya menulis di kelas lalu memakai AI hanya untuk umpan balik?</p></div></details>
+      <details class="case"><summary>Rekapitulasi nilai satu kelas</summary><div><p>Seorang guru ingin AI menyusun deskripsi rapor untuk 28 peserta didik dan menempelkan daftar nama lengkap beserta nilainya.</p><p class="ui small muted">Diskusikan: data apa yang perlu disamarkan? Bagaimana memasang kembali nama setelah deskripsi selesai?</p></div></details>
+      <details class="case"><summary>Poster kegiatan desa</summary><div><p>Panitia menggunakan AI untuk mengubah foto anak-anak desa menjadi kartun untuk poster.</p><p class="ui small muted">Diskusikan: izin siapa yang diperlukan? Alternatif apa yang lebih aman, misalnya ilustrasi buatan AI tanpa foto asli?</p></div></details>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 6</span><div class="cek" data-cek="b6"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 7 (BARU) ===================== -->
+<section class="cover c-pandan" id="bab-7" data-nav="7 · Kuota dan efisiensi">
+  <div class="wrap">{{SVG:usage}}<div><span class="pill">Bab 7</span><h2>Kuota, token, dan pemakaian yang efisien</h2><p class="kick">Semua layanan AI memiliki batas pemakaian. Bab ini menjelaskan cara kerja batas tersebut, cara memilih model dan paket, serta kebiasaan kerja yang menghemat kuota.</p></div><span class="pg">13.15 · 35 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Menjelaskan pengertian token, jendela konteks, dan batas pemakaian.</li><li>Memilih model dan paket sesuai kebutuhan kerja.</li><li>Menerapkan minimal lima kebiasaan hemat kuota.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Paparan, alat hitung token, diskusi kasus</dd><dt>Durasi</dt><dd>35 menit</dd><dt>Produk</dt><dd>Rencana pemakaian AI pribadi selama satu minggu</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Mulai dengan pertanyaan: “Siapa yang pernah menerima pesan batas pemakaian tercapai?” Kumpulkan pengalaman peserta.</li><li>Gunakan alat hitung token: peserta menempelkan satu prompt mereka dan membandingkan jumlahnya.</li><li>Bahas tabel paket. Tekankan bahwa harga dan kuota berubah, sehingga yang penting adalah cara membacanya.</li><li>Peserta memilih lima kebiasaan hemat dan menuliskannya di rencana pribadi.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Tiga konsep yang perlu dipahami</h3>
+      <div class="tscroll"><table class="t">
+        <tr><th>Konsep</th><th>Penjelasan</th></tr>
+        <tr><td><b>Token</b></td><td>Satuan hitung AI. Satu token kira-kira sepotong kata. Pertanyaan, berkas lampiran, dan jawaban AI semuanya dihitung dalam token.</td></tr>
+        <tr><td><b>Jendela konteks</b></td><td>“Ingatan kerja” dalam satu percakapan. Seluruh riwayat percakapan dibaca ulang setiap kali kita mengirim pesan, sehingga percakapan yang panjang memakan kuota lebih besar.</td></tr>
+        <tr><td><b>Batas pemakaian</b></td><td>Jatah penggunaan dalam periode tertentu, misalnya per lima jam, per minggu, atau per bulan. Besarnya bergantung pada paket, model, dan jenis pekerjaan.</td></tr>
+      </table></div>
+      <div class="callout"><span class="sub">Rujukan resmi</span><p class="ui small">Pusat bantuan Claude menjelaskan bahwa pemakaian dipengaruhi oleh panjang dan kerumitan percakapan, model yang dipilih, tingkat usaha (<i>effort</i>), serta alat dan konektor yang aktif. Percakapan panjang yang memicu pengelolaan konteks otomatis juga memakai kuota lebih banyak. <span class="tag v">dicek 10 Des 2026</span></p></div>
+    </div>
+    <div class="blk rv">
+      <h3>Alat hitung token <span class="tag">perkiraan</span></h3>
+      <div class="tok" id="tok">
+        <textarea id="tokIn" aria-label="Teks untuk dihitung">Kamu adalah guru SD berpengalaman. Buatkan 10 soal pilihan ganda tentang siklus air untuk kelas 4, lengkap dengan kunci jawaban.</textarea>
+        <div class="tk-row"><div><b id="tkW">0</b><span>kata</span></div><div><b id="tkT">0</b><span>perkiraan token</span></div><div><b id="tkX">0</b><span>token terproses bila teks ini ikut dibaca ulang pada 10 pesan berikutnya</span></div></div>
+        <div class="tk-vis" id="tkV" aria-hidden="true"></div>
+        <p class="ui small muted">Perhitungan ini hanya perkiraan kasar untuk latihan (sekitar 4 huruf per token). Setiap model menggunakan pemecah token yang berbeda, dan teks berbahasa Indonesia umumnya memerlukan token lebih banyak daripada teks berbahasa Inggris dengan makna yang sama.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk rv" style="margin-top:44px"><h3>Paket layanan populer <span class="tag v">dicek 10 Desember 2026</span></h3>
+    <p class="prose">Tabel berikut merangkum informasi dari halaman resmi dan media terpercaya. Harga dan kuota berubah dengan cepat, sehingga tabel ini digunakan untuk memahami <b>cara membaca</b> paket, bukan sebagai patokan harga.</p>
+    <div class="tscroll"><table class="t plan">
+      <tr><th>Layanan</th><th>Gratis</th><th>Paket berbayar</th><th>Cara batas bekerja</th></tr>
+      <tr><td><b>Claude</b></td><td>Tersedia. Pemakaian terbatas setiap lima jam dan setiap minggu. Proyek dapat dibuat hingga lima buah.</td><td>Pro US$20/bulan (US$17/bulan bila tahunan); Max US$100/bulan dengan pemakaian 5× Pro.</td><td>Batas sesi lima jam yang dimulai sejak pesan pertama, ditambah batas mingguan. Sisa kuota dapat dilihat di Settings › Usage.</td></tr>
+      <tr><td><b>ChatGPT</b></td><td>Tersedia, termasuk tanpa akun. Obrolan teks tidak dibatasi dengan rambu penyalahgunaan; unggahan, gambar, suara, dan riset mendalam dibatasi.</td><td>Go Rp75.000/bulan; Plus Rp349.000/bulan; Pro mulai Rp1.889.000/bulan (harga Indonesia per Juli 2026).</td><td>Batas mingguan untuk akun gratis dan batas terpisah per fitur. Jendela konteks paket gratis lebih kecil daripada paket Go.</td></tr>
+      <tr><td><b>Gemini</b></td><td>Tersedia dengan akun Google pribadi.</td><td>Google AI Plus, Pro, dan Ultra. AI Plus diluncurkan di Indonesia dengan harga Rp75.000/bulan (September 2025).</td><td>Kuota dinyatakan sebagai kelipatan (AI Plus 2×, Pro 4×) dan kredit bulanan untuk video serta musik.</td></tr>
+    </table></div>
+    <p class="src-note ui small muted">Sumber: <a href="https://claude.com/pricing" target="_blank" rel="noopener">Harga Claude</a> · <a href="https://support.claude.com/en/articles/11647753-how-usage-and-length-limits-work" target="_blank" rel="noopener">Bantuan Claude: batas pemakaian dan panjang</a> · <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">Bantuan Claude: proyek</a> · <a href="https://chatgpt.com/pricing" target="_blank" rel="noopener">Harga ChatGPT</a> · <a href="https://www.qoo10.co.id/en/tech/133819/4-chatgpt-plans-free-to-rp-1-889-000/" target="_blank" rel="noopener">Qoo10, 28 Juli 2026: harga ChatGPT di Indonesia</a> · <a href="https://one.google.com/intl/id_id/about/google-ai-plans/" target="_blank" rel="noopener">Paket Google AI</a> · <a href="https://blog.google/intl/id-id/company-news/technology/lakukan-lebih-banyak-dengan-ai-pertama-di-dunia-google-ai-plus-kini-tersedia-di-indonesia/" target="_blank" rel="noopener">Blog Google Indonesia: AI Plus</a></p>
+  </div>
+
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Memilih model</h3>
+      <p class="prose">Banyak aplikasi menyediakan beberapa model, misalnya model ringan yang cepat dan model besar yang lebih teliti. Model besar dan mode “berpikir” memakai kuota lebih banyak.</p>
+      <div class="tscroll"><table class="t">
+        <tr><th>Jenis pekerjaan</th><th>Pilihan yang dianjurkan</th></tr>
+        <tr><td>Merapikan ejaan, meringkas, ide cepat</td><td>Model ringan atau mode cepat</td></tr>
+        <tr><td>Menyusun soal, modul ajar, naskah</td><td>Model standar</td></tr>
+        <tr><td>Analisis dokumen panjang, penalaran berlapis, kode permainan</td><td>Model besar atau mode berpikir</td></tr>
+        <tr><td>Gambar, video, musik</td><td>Matangkan prompt di model teks terlebih dahulu</td></tr>
+      </table></div>
+    </div>
+    <div class="blk rv">
+      <h3>Memilih paket</h3>
+      <ol class="n">
+        <li><b>Gunakan versi gratis selama dua minggu</b> dan catat berapa kali batas pemakaian tercapai.</li>
+        <li><b>Tentukan pekerjaan utama.</b> Kebutuhan teks, gambar, atau video menentukan layanan yang paling sesuai.</li>
+        <li><b>Bandingkan paket terjangkau</b> seperti ChatGPT Go atau Google AI Plus sebelum memilih paket profesional.</li>
+        <li><b>Pertimbangkan berbagi peran di sekolah atau KKG/MGMP</b>: satu orang berlangganan alat video, yang lain alat teks. Periksa ketentuan penggunaan akun bersama pada setiap layanan.</li>
+      </ol>
+    </div>
+    <div class="blk span rv">
+      <h3>Sepuluh kebiasaan hemat kuota</h3>
+      <div class="deck" data-deck><div class="track">
+        <article class="card"><span class="num">1</span><h4>Rencanakan sebelum mengetik</h4><p class="ui small">Prompt yang lengkap sejak awal mengurangi pesan bolak-balik. Pusat bantuan Claude menyebut perencanaan sebagai cara pertama menghemat batas pemakaian.</p></article>
+        <article class="card"><span class="num">2</span><h4>Gabungkan permintaan</h4><p class="ui small">Kumpulkan tiga atau empat perbaikan dalam satu pesan, alih-alih mengirimnya satu per satu.</p></article>
+        <article class="card"><span class="num">3</span><h4>Satu topik, satu percakapan</h4><p class="ui small">Mulai percakapan baru untuk topik baru. Riwayat yang tidak relevan tetap dibaca dan dihitung.</p></article>
+        <article class="card"><span class="num">4</span><h4>Gunakan proyek untuk dokumen berulang</h4><p class="ui small">Dokumen yang diunggah di proyek Claude disimpan sementara (<i>cache</i>) sehingga lebih hemat ketika dipakai ulang.</p></article>
+        <article class="card"><span class="num">5</span><h4>Kirim bagian yang diperlukan saja</h4><p class="ui small">Daripada mengunggah buku 200 halaman, kirimkan bab yang dibahas. Jawaban juga menjadi lebih tepat.</p></article>
+        <article class="card"><span class="num">6</span><h4>Matikan alat yang tidak dipakai</h4><p class="ui small">Pencarian web dan konektor menggunakan token cukup besar. Aktifkan hanya ketika diperlukan.</p></article>
+        <article class="card"><span class="num">7</span><h4>Pilih model sesuai tugas</h4><p class="ui small">Model ringan untuk pekerjaan ringan. Simpan model besar untuk pekerjaan yang benar-benar memerlukannya.</p></article>
+        <article class="card"><span class="num">8</span><h4>Matangkan di teks, baru ke media</h4><p class="ui small">Naskah, papan cerita, dan deskripsi gambar dirapikan di AI teks sebelum dikirim ke alat gambar atau video.</p></article>
+        <article class="card"><span class="num">9</span><h4>Buat catatan serah terima</h4><p class="ui small">Saat percakapan terlalu panjang, minta ringkasan keputusan, lalu lanjutkan di percakapan baru.</p></article>
+        <article class="card"><span class="num">10</span><h4>Pantau sisa kuota</h4><p class="ui small">Periksa halaman pemakaian secara berkala dan jadwalkan pekerjaan berat ketika kuota masih penuh.</p></article>
+      </div></div>
+    </div>
+    <div class="blk rv">
+      <h3>Prompt catatan serah terima</h3>
+      <pre class="prompt" id="pSerah1">Percakapan ini sudah panjang. Susunlah catatan serah terima agar saya dapat melanjutkan di percakapan baru:
+1. Tujuan pekerjaan dan sasaran peserta didik
+2. Keputusan yang sudah disepakati
+3. Bagian yang sudah selesai dan yang belum
+4. Langkah berikutnya
+Tulis secara ringkas, maksimal 200 kata.</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pSerah1">Salin</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Rencana pemakaian pribadi</h3>
+      <label class="f refl" for="rencanaHemat">Tuliskan pekerjaan AI utama Bapak/Ibu minggu ini, layanan yang akan digunakan, dan tiga kebiasaan hemat yang akan diterapkan.<textarea id="rencanaHemat" maxlength="400" placeholder="Contoh: Senin menyusun soal di Gemini (model cepat), Rabu naskah video di Claude dalam satu proyek, ..."></textarea></label>
+      <p class="ui small muted">Isian tersimpan di perangkat ini saja.</p>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 7</span><div class="cek" data-cek="b7"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 8 ===================== -->
+<section class="cover c-soga" id="bab-8" data-nav="8 · AI untuk pembelajaran">
+  <div class="wrap">{{SVG:bab-7}}<div><span class="pill">Bab 8</span><h2>AI untuk pembelajaran</h2><p class="kick">Enam resep bahan ajar siap salin, dilengkapi daftar periksa sebelum bahan sampai kepada peserta didik.</p></div><span class="pg">13.50 · 45 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Menyusun satu bahan ajar dengan resep prompt.</li><li>Memeriksa bahan dengan daftar periksa mutu.</li><li>Memetakan bantuan AI pada setiap tahap pembelajaran.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Praktik kelompok, telaah sejawat</dd><dt>Durasi</dt><dd>45 menit</dd><dt>Produk</dt><dd>Satu bahan ajar yang telah diperiksa</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Setiap kelompok memilih satu resep yang sesuai jenjang (5 menit).</li><li>Kelompok mengirim resep, memeriksa hasil dengan daftar periksa, dan memperbaiki minimal satu kali (25 menit).</li><li>Telaah sejawat: hasil ditukar dengan kelompok lain untuk diperiksa ulang (15 menit).</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk span rv">
+      <p class="prose">Pilih satu resep yang sesuai dengan jenjang masing-masing, sesuaikan bagian berwarna kuning, kirimkan ke AI, lalu periksa dengan daftar di bawah.</p>
+      <div class="deck" data-deck><div class="track" id="recTrack"></div></div>
+    </div>
+    <div class="blk rv">
+      <h3>Daftar periksa sebelum digunakan</h3>
+      <div class="check" id="fcList">
+        <label><input type="checkbox"><span>Fakta, angka, dan tanggal sudah dicocokkan dengan buku atau sumber resmi.</span></label>
+        <label><input type="checkbox"><span>Bahasa sesuai dengan usia dan kemampuan peserta didik.</span></label>
+        <label><input type="checkbox"><span>Contoh dekat dengan kehidupan peserta didik.</span></label>
+        <label><input type="checkbox"><span>Tidak mengandung stereotip atau hal yang menyinggung.</span></label>
+        <label><input type="checkbox"><span>Kunci jawaban sudah saya kerjakan ulang sendiri.</span></label>
+      </div>
+      <div class="fb" id="fcOut" hidden aria-live="polite"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Peran AI pada setiap tahap</h3>
+      <div class="tscroll"><table class="t">
+        <tr><th>Tahap</th><th>Contoh bantuan AI</th></tr>
+        <tr><td>Perencanaan</td><td>Draf modul ajar, ide kegiatan, pembagian waktu</td></tr>
+        <tr><td>Persiapan</td><td>LKPD, soal berjenjang, cerita, ilustrasi, slide</td></tr>
+        <tr><td>Pelaksanaan</td><td>Pertanyaan pemantik, permainan, penjelasan alternatif</td></tr>
+        <tr><td>Penilaian</td><td>Rubrik, umpan balik tulisan (tanpa nama peserta didik)</td></tr>
+        <tr><td>Administrasi</td><td>Surat, undangan, notula, laporan kegiatan</td></tr>
+      </table></div>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 8</span><div class="cek" data-cek="b8"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 9 ===================== -->
+<section class="cover c-tarum" id="bab-9" data-nav="9 · Kantor agen AI">
+  <div class="wrap">{{SVG:bab-8}}<div><span class="pill">Bab 9</span><h2>Kantor agen AI</h2><p class="kick">Firma hukum memiliki divisi riset, penyusun dokumen, peninjau, dan administrasi. Dengan cara yang sama, kita dapat membangun kantor digital berisi agen AI yang masing-masing memegang satu keahlian.</p></div><span class="pg">14.35 · 40 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Menjelaskan perbedaan chatbot tunggal dan kantor agen AI.</li><li>Memetakan divisi kantor profesional ke dalam peran agen AI.</li><li>Menulis instruksi tetap (SOP) untuk satu agen.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Analogi, demonstrasi, praktik menulis SOP</dd><dt>Durasi</dt><dd>40 menit</dd><dt>Produk</dt><dd>Satu instruksi agen yang siap dipasang</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Mulai dengan analogi: tanyakan bagaimana pembagian kerja di kantor hukum, kantor redaksi, atau kantor desa.</li><li>Tunjukkan tabel padanan divisi, lalu putar Simulasi 7.</li><li>Peserta menulis SOP untuk satu agen menggunakan templat, lalu menukarnya dengan rekan untuk diperiksa.</li><li>Sampaikan bahwa kantor produksi konten secara lengkap dibangun di Modul 2.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Dari satu chatbot menjadi satu kantor</h3>
+      <p class="prose">Chatbot tunggal ibarat satu orang serba bisa yang harus diingatkan kembali setiap kali percakapan baru dimulai. Kantor agen AI bekerja seperti firma hukum atau kantor konsultan: ada <b>pimpinan</b> yang menerima permintaan klien, membagi pekerjaan ke <b>divisi-divisi</b> yang memiliki keahlian khusus, lalu memastikan hasilnya melalui <b>peninjauan mutu</b> sebelum diserahkan.</p>
+      <div class="tscroll"><table class="t">
+        <tr><th>Chatbot tunggal</th><th>Kantor agen AI</th></tr>
+        <tr><td>Satu AI mengerjakan semua hal</td><td>Setiap agen memegang satu keahlian: riset, penulisan, desain, peninjauan</td></tr>
+        <tr><td>Aturan harus diulang di setiap percakapan</td><td>Setiap agen memiliki instruksi tetap (SOP)</td></tr>
+        <tr><td>Hasil langsung diberikan tanpa pemeriksaan</td><td>Ada divisi kendali mutu sebelum hasil diserahkan</td></tr>
+        <tr><td>Tidak mengenal dokumen kita</td><td>Memiliki arsip dan dapat tersambung ke Drive atau Gmail dengan izin</td></tr>
+      </table></div>
+    </div>
+    <div class="blk rv">
+      <h3>Padanan divisi</h3>
+      <div class="tscroll"><table class="t analog">
+        <tr><th>Firma hukum</th><th>Kantor agen AI untuk pendidik</th></tr>
+        <tr><td>Partner pengelola</td><td><b>Koordinator</b>: menerima permintaan, menyusun rencana kerja, membagi tugas</td></tr>
+        <tr><td>Divisi riset hukum</td><td><b>Riset</b>: mengumpulkan materi dari sumber yang dapat diperiksa</td></tr>
+        <tr><td>Penyusun dokumen</td><td><b>Penulis</b>: menyusun modul, soal, atau naskah</td></tr>
+        <tr><td>Divisi litigasi visual / presentasi</td><td><b>Desain</b>: membuat slide, ilustrasi, tampilan permainan</td></tr>
+        <tr><td>Peninjau senior</td><td><b>Kendali mutu</b>: memeriksa fakta, bahasa, dan kesesuaian kurikulum</td></tr>
+        <tr><td>Kepaniteraan dan arsip</td><td><b>Administrasi</b>: penamaan berkas, arsip, jadwal, surel</td></tr>
+      </table></div>
+      <p class="ui small muted">Padanan ini adalah model kerja, bukan nama fitur. Setiap aplikasi menyediakan cara berbeda untuk mewujudkannya (lihat di bawah).</p>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 7</span><h3>Satu permintaan, dikerjakan oleh beberapa divisi</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="agent"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Cara membangunnya saat ini <span class="tag v">dicek 10 Des 2026</span></h3>
+      <ol class="n">
+        <li><b>Satu agen untuk satu divisi.</b> Di Claude gunakan <b>Proyek</b> (tersedia untuk akun gratis, maksimal lima proyek) dan <b>Skill</b> (tersedia untuk semua paket, memerlukan fitur eksekusi kode aktif). Di Gemini gunakan <b>Skills</b>, yang menggantikan Gems mulai November 2026 dan terbuka untuk pengguna gratis berusia 18 tahun ke atas. Di ChatGPT gunakan <b>Proyek</b> atau <b>GPT</b>.</li>
+        <li><b>Isi instruksi tetap</b> setiap agen dengan templat SOP di samping.</li>
+        <li><b>Tetapkan alur serah terima</b>: hasil satu divisi menjadi masukan bagi divisi berikutnya, dan setiap hasil melewati divisi kendali mutu.</li>
+        <li><b>Tingkat lanjut:</b> Claude Cowork pada aplikasi desktop dapat menjalankan subagen, skill, konektor, dan tugas terjadwal sehingga satu permintaan dapat dikerjakan beberapa agen sekaligus. <span class="tag v">periksa paket</span></li>
+      </ol>
+      <div class="callout"><span class="sub">Aturan wajib</span><p class="ui small">Agen yang memiliki akses ke surel atau Drive harus <b>meminta izin</b> sebelum mengirim, mengubah, atau menghapus apa pun. Jangan sambungkan akun yang berisi data pribadi peserta didik. Seluruh kiriman kepada orang tua atau atasan tetap dibaca dan disetujui oleh pendidik.</p></div>
+      <p class="src-note ui small muted">Sumber: <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">Bantuan Claude: proyek</a> · <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Bantuan Claude: skill</a> · <a href="https://claude.com/resources/guides/deploying-claude-across-your-organization/introducing-claude-cowork" target="_blank" rel="noopener">Panduan Claude Cowork</a> · <a href="https://www.pcworld.com/article/3246807/adios-gems-googles-new-gemini-skills-wont-be-paywalled.html" target="_blank" rel="noopener">PCWorld: Gemini Skills menggantikan Gems</a></p>
+    </div>
+    <div class="blk rv">
+      <h3>Templat SOP untuk satu agen</h3>
+      <pre class="prompt" id="agentTpl"></pre>
+      <div class="row"><button class="btn" type="button" data-copy="#agentTpl">Salin instruksi</button></div>
+      <p class="ui small muted">Sesuaikan bagian berwarna kuning untuk setiap divisi. Jika fitur agen belum tersedia, tempelkan instruksi ini di awal percakapan baru, lalu awali permintaan berikutnya dengan “Sesuai SOP di atas, …”.</p>
+      <h3 style="margin-top:14px">Divisi dalam kantor contoh</h3>
+      <div class="deck" data-deck><div class="track" id="teamTrack"></div></div>
+    </div>
+    <div class="blk span rv"><span class="sub">Cek pemahaman · Bab 9</span><div class="cek" data-cek="b9"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 10 ===================== -->
+<section class="cover c-secang" id="bab-10" data-nav="10 · Permainan edukatif">
+  <div class="wrap">{{SVG:bab-9}}<div><span class="pill">Bab 10</span><h2>Permainan edukatif</h2><p class="kick">Menyusun permainan kelas dari satu prompt yang dapat langsung dimainkan di ponsel atau proyektor.</p></div><span class="pg">15.25 · 35 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Menulis resep prompt untuk permainan berbasis HTML.</li><li>Memperbaiki permainan yang belum berjalan dengan kalimat perbaikan.</li><li>Membagikan permainan kepada peserta didik.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Bermain, demonstrasi, praktik</dd><dt>Durasi</dt><dd>35 menit</dd><dt>Produk</dt><dd>Satu prompt permainan</dd></dl>
+    <details class="fasil"><summary>Panduan fasilitator</summary><ol><li>Peserta memainkan Kuis Kilat terlebih dahulu (3 menit).</li><li>Putar Simulasi 8, lalu tunjukkan proses yang sama secara langsung menggunakan akun fasilitator.</li><li>Peserta menyesuaikan salah satu resep untuk mata pelajarannya.</li></ol></details>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Contoh: Kuis Kilat</h3>
+      <p class="prose">Permainan kecil ini dibuat dengan cara yang akan dipraktikkan: satu prompt, lalu diperbaiki secara bertahap.</p>
+      <div class="game" id="game"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Aplikasi yang sesuai</h3>
+      <p class="prose">Permainan paling mudah dibuat di AI yang dapat menampilkan hasil langsung di samping percakapan, misalnya Artifacts di Claude atau Canvas di ChatGPT dan Gemini. Fitur ini umumnya memerlukan akun. <span class="tag v">periksa sebelum sesi</span></p>
+      <div class="callout"><span class="sub">Jika permainan belum berjalan</span><div class="row" id="gameFix"></div></div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 8</span><h3>Dari prompt menjadi permainan</h3></div>
+  <div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="game"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:36px"><h3>Empat resep permainan</h3><div class="deck" data-deck><div class="track" id="gameTrack"></div></div></div>
+  <div class="blk rv" style="margin-top:36px"><span class="sub">Cek pemahaman · Bab 10</span><div class="cek" data-cek="b10"></div></div>
+</section>
+
+<!-- ===================== BAB 11 ===================== -->
+<section class="cover c-pandan" id="bab-11" data-nav="11 · Absensi kreatif">
+  <div class="wrap">{{SVG:bab-10}}<div><span class="pill">Bab 11</span><h2>Absensi kreatif</h2><p class="kick">Presensi yang sekaligus mengaktifkan berpikir peserta didik, sehingga lima menit pertama pembelajaran tidak terbuang.</p></div><span class="pg">16.00 · 20 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cp rv">
+    <div><span class="sub">Capaian bab</span><h3>Setelah bab ini, peserta mampu</h3>
+      <ol><li>Memilih model absensi sesuai tujuan pembelajaran.</li><li>Menyusun prompt absensi yang menjaga data pribadi.</li></ol></div>
+    <dl><dt>Metode</dt><dd>Contoh, praktik mandiri</dd><dt>Durasi</dt><dd>20 menit</dd><dt>Produk</dt><dd>Satu prompt absensi</dd></dl>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk span rv"><div class="deck" data-deck><div class="track" id="absTrack"></div></div></div>
+    <div class="blk rv">
+      <h3>Rancang absensi sendiri</h3>
+      <div class="panel">
+        <label class="f" for="abM">Model absensi<select id="abM"></select></label>
+        <label class="f" for="abK">Untuk<input type="text" id="abK" value="kelas 6 SD, 24 peserta didik"></label>
+        <label class="f" for="abA">Bentuk akhir<select id="abA"><option>halaman web sederhana yang dapat dibuka di ponsel</option><option>Google Form</option><option>lembar kertas yang dapat dicetak</option></select></label>
+      </div>
+      <pre class="prompt" id="abOut"></pre>
+      <div class="row"><button class="btn" type="button" data-copy="#abOut">Salin prompt</button></div>
+      <p class="ui small muted">Data kehadiran termasuk data pribadi. Simpan nama panggilan saja dan jangan mengunggah rekap kehadiran peserta didik ke AI.</p>
+    </div>
+    <div class="blk rv"><span class="sub">Simulasi 9</span><h3>Absensi suasana hati dalam lima menit</h3><figure class="demo" data-demo="absen"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli dapat berbeda.</span></div></div></div>
+  </div>
+</section>
+
+<!-- ===================== BAB 12 ===================== -->
+<section class="cover c-kunyit" id="bab-12" data-nav="12 · Bank prompt">
+  <div class="wrap">{{SVG:bab-11}}<div><span class="pill">Bab 12</span><h2>Bank prompt</h2><p class="kick">Kumpulan prompt siap salin untuk pendidik, satuan pendidikan, dan masyarakat.</p></div><span class="pg">Rujukan mandiri</span></div>
+</section>
+<section class="page wrap">
+  <div class="lib-tools rv">
+    <label class="f" for="libQ">Cari prompt<input type="search" id="libQ" placeholder="Contoh: rapor, surat, pecahan"></label>
+    <div class="row" id="libF" role="group" aria-label="Saring kategori"></div>
+    <p class="ui small muted" id="libN" aria-live="polite"></p>
+  </div>
+  <div class="lib" id="lib" style="margin-top:16px"></div>
+</section>
+
+<!-- ===================== BAB 13 ===================== -->
+<section class="cover c-nila" id="bab-13" data-nav="13 · Penutup">
+  <div class="wrap">{{SVG:bab-12}}<div><span class="pill">Bab 13</span><h2>Penutup dan rencana tindak lanjut</h2><p class="kick">Tes akhir, rencana tindak lanjut, dan persiapan memasuki Modul 2.</p></div><span class="pg">16.20 · 30 menit</span></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Tes akhir · 10 soal</h3>
+      <div class="quiz" data-quiz="post"></div>
+      <div class="fb ok" id="cmp" hidden></div>
+    </div>
+    <div class="blk rv">
+      <h3>Rencana tindak lanjut</h3>
+      <label class="f" for="janji">Satu hal yang akan saya terapkan dalam pembelajaran atau pekerjaan pada minggu depan<textarea id="janji" maxlength="200"></textarea></label>
+      <div id="janjiOut"></div>
+      <div class="row"><button class="btn" type="button" data-copy="#janjiTxt">Salin untuk grup WhatsApp</button></div>
+      <h3 style="margin-top:22px">Belajar berkelanjutan</h3>
+      <ul class="b"><li>Gunakan satu prompt dari Bank Prompt setiap minggu.</li><li>Simpan prompt yang berhasil dalam satu dokumen pribadi.</li><li>Bagikan hasil dan kendala di grup komunitas belajar.</li><li>Buka kembali halaman ini kapan saja melalui tautan yang dibagikan fasilitator.</li></ul>
+    </div>
+  </div>
+</section>
+<section class="page wrap" id="modul-2" data-nav="Lanjut ke Modul 2">
+  <div class="blk rv" style="background:var(--kunyit);color:#1C1B18;border-radius:20px;padding:24px;gap:10px">
+    <span class="sub" style="color:#1C1B18">Modul 2 · Produksi konten pembelajaran</span>
+    <h3 style="font-family:var(--f-display);font-weight:400;font-size:2.3rem;line-height:1.05">Kantor produksi konten: video, kursus mikro, permainan, dan absensi</h3>
+    <p class="ui">Modul 2 membangun kantor agen AI khusus produksi konten, lalu menggunakannya untuk menghasilkan video pembelajaran yang rinci dari praproduksi hingga ekspor, kursus mikro, permainan bertingkat, dan absensi, lengkap dengan pengelolaan kuota dan arsip.</p>
+    <div class="row"><a class="btn" href="./lanjutan/" style="background:#1C1B18;color:#FBFAF6;border-color:#1C1B18">Buka Modul 2</a></div>
+  </div>
+</section>
+<footer class="wrap endnote">Kelas Melek AI · Modul 1 Matrikulasi Literasi AI untuk Pendidik, edisi revisi 10 Desember 2026. Simulasi aplikasi di halaman ini merupakan ilustrasi, bukan tampilan resmi. Fitur, harga, dan paket gratis alat AI dapat berubah sewaktu-waktu; fakta yang bertanggal perlu diperiksa ulang sebelum digunakan. Isian Bapak/Ibu (kartu hadir, tes, catatan) hanya tersimpan di perangkat ini.</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+
+</body>
+</html>
