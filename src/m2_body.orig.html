@@ -1,0 +1,716 @@
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#sampul">Studio <i>Guru</i></a>
+    <span class="where" id="where">Modul lanjutan · Kelas Melek AI</span>
+    <button class="tbtn" id="bigBtn" aria-pressed="false" title="Perbesar huruf">A+</button>
+    <button class="tbtn" id="tocBtn" aria-expanded="false" aria-controls="toc">Daftar isi</button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="toc" id="toc" hidden aria-label="Daftar isi"><div class="toc-in"><div class="row" style="justify-content:space-between"><h2>Daftar isi</h2><button class="tbtn" id="tocClose">Tutup</button></div><div id="tocList"></div></div></nav>
+
+<main id="main">
+
+<!-- ===================== SAMPUL ===================== -->
+<section class="cover c-jelaga hero" id="sampul" data-nav="Sampul">
+  <div class="wrap">
+    <svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf0" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><rect class="cutfill" filter="url(#rf0)" x="150" y="30" width="220" height="140" rx="18"/><path class="cutfill" filter="url(#rf0)" d="M40 300 a60 60 0 0 1 120 0 z"/><path d="M240 72 l52 28 l-52 28 z" fill="var(--jelaga)"/><path class="br" pathLength="1" d="M100 240 C140 200 180 210 210 190"/><circle class="dot" cx="100" cy="240" r="13"/><path class="br" pathLength="1" d="M250 250 l30 30 l70 -80"/></svg>
+    <div>
+      <span class="eyebrow">Modul 2 · Kelas Melek AI</span>
+      <h1>Studio <em>Guru</em></h1>
+      <p class="kick" style="font-family:var(--f-display);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;max-width:24ch;opacity:1">Bikin video, game, dan absen yang bikin murid betah.</p>
+      <p class="kick">Modul ini buat Bapak/Ibu yang sudah bisa ngobrol sama AI dan sekarang pengin hasilnya kelihatan profesional. Fokusnya satu: gimana caranya hasil AI itu bagus beneran, bukan sekadar jadi.</p>
+    </div>
+    <div class="meta-row"><span><b>Modul lanjutan</b></span><span>13 bab</span><span>9 simulasi + video, game, absen yang bisa dicoba</span></div>
+  </div>
+</section>
+
+<!-- ===================== PENGANTAR ===================== -->
+<section class="page wrap" id="pengantar" data-nav="Pengantar">
+  <div class="phead rv"><span class="pill">Pengantar</span><h2>Dari “jadi” ke “bagus”</h2><p class="lede">Di modul pertama kita belajar minta tolong ke AI. Di sini kita belajar jadi sutradaranya.</p></div>
+  <div class="cols">
+    <div class="blk rv">
+      <p class="prose">Hampir semua guru yang mencoba AI pernah ngalamin ini: hasilnya ada, tapi rasanya “AI banget”. Gambarnya generik, videonya kaku, gamenya polos. Bukan karena AI-nya jelek. Biasanya karena kita belum kasih tahu AI <b>selera</b> kita.</p>
+      <p class="prose">Guru-guru yang videonya kelihatan rapi kayak kanal guru avatar itu nggak punya alat rahasia. Mereka punya <b>alur kerja</b>: cari contoh dulu, tunjukkan ke AI, bikin sedikit-sedikit, cek, perbaiki, baru simpan dengan rapi. Alur itu yang kita latih di modul ini.</p>
+      <h3>Yang bakal Bapak/Ibu hasilkan</h3>
+      <ul class="b">
+        <li><b>Video pembelajaran</b> 2–4 menit dengan pembawa materi (avatar atau wajah sendiri), teks, dan visual yang senada.</li>
+        <li><b>Game edukasi</b> yang ada level, skor, suara, dan tampilannya sesuai gaya pilihan sendiri.</li>
+        <li><b>Absensi</b> yang bikin murid nungguin jam pertama, plus rekapnya untuk guru.</li>
+        <li><b>Arsip</b> yang rapi, jadi bahan bisa dipakai ulang tahun depan tanpa nyari-nyari.</li>
+      </ul>
+    </div>
+    <div class="blk rv">
+      <h3>Alur studio dalam 6 langkah <span class="tag">ketuk</span></h3>
+      <div class="flow" id="flow"></div>
+      <div class="callout flowtxt" id="flowTxt"></div>
+      <div class="callout"><span class="sub">Sebelum mulai</span><p class="ui small">Sebagian alat di modul ini perlu akun (biasanya cukup akun Google). Daftarnya bisa nanti di rumah, tidak harus hari ini. Simulasi di halaman ini cuma gambaran umum, letak tombol di aplikasi aslinya bisa beda sedikit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-secang" id="bab-1" data-nav="1 · Standar tinggi">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf1)" d="M60 290 h80 v-60 h80 v-60 h80 v-60 h70 v180 z"/><path class="br" pathLength="1" d="M70 220 C120 150 200 120 330 60"/><circle class="dot" cx="330" cy="60" r="13"/><path class="br" pathLength="1" d="M300 30 l8 16 l18 3 l-13 12 l3 18 l-16 -9 l-16 9 l3 -18 l-13 -12 l18 -3 z"/></svg><div><span class="pill">Bab 1</span><h2>Standar tinggi itu seperti apa?</h2><p class="kick">Sebelum bikin, sepakati dulu “bagus” itu yang kayak gimana. Biar kita tahu kapan harus berhenti revisi.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Tangga mutu</h3>
+      <p class="prose">Coba jujur, hasil AI Bapak/Ibu biasanya ada di anak tangga yang mana? Target modul ini: naik ke tangga 4.</p>
+      <div class="ladder">
+        <div class="lv"><b>1</b><div><h4>Asal jadi</h4><p>Satu prompt pendek, hasil pertama langsung dipakai. Kelihatan generik, kadang ada yang salah.</p></div></div>
+        <div class="lv"><b>2</b><div><h4>Sudah dicek</h4><p>Isinya sudah dibaca ulang dan dibetulkan. Tapi tampilannya masih polos.</p></div></div>
+        <div class="lv"><b>3</b><div><h4>Ada gayanya</h4><p>Pakai referensi visual, warna dan huruf senada, ada suasana yang jelas.</p></div></div>
+        <div class="lv top"><b>4</b><div><h4>Siap tayang</h4><p>Isi benar, gaya konsisten, enak ditonton di HP dan proyektor, tersimpan rapi, gampang dipakai ulang.</p></div></div>
+      </div>
+    </div>
+    <div class="blk rv">
+      <h3>Geser dan bandingkan</h3>
+      <p class="prose">Materinya sama persis. Bedanya cuma di referensi gaya dan beberapa kali revisi.</p>
+      <div class="ba" id="ba"><div class="side before" id="baA"></div><div class="side after" id="baB"></div><div class="knob"></div><span class="lab l">Tangga 1</span><span class="lab r">Tangga 4</span><input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan"></div>
+      <p class="ui small muted">Yang berubah: satu ide per layar, judul pendek, warna dari satu palet, gambar yang menjelaskan (bukan hiasan), ruang kosong yang lega, teks besar yang kebaca dari bangku belakang.</p>
+    </div>
+    <div class="blk span rv">
+      <h3>Cek mutu sebelum dibagikan <span class="tag">centang yang sudah</span></h3>
+      <div class="cols" style="gap:16px 40px">
+        <div class="check" id="mutu"></div>
+        <div class="fb" id="mutuOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-kunyit" id="bab-2" data-nav="2 · Berburu referensi">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><rect class="cutfill" filter="url(#rf2)" x="60" y="40" width="130" height="100" rx="6" transform="rotate(-6 125 90)"/><rect class="cutfill" filter="url(#rf2)" x="200" y="60" width="140" height="180" rx="6" transform="rotate(4 270 150)"/><rect class="cutfill" filter="url(#rf2)" x="70" y="170" width="110" height="110" rx="6"/><circle class="dot" cx="125" cy="44" r="9"/><circle class="dot" cx="270" cy="62" r="9"/><path class="br" pathLength="1" d="M250 250 a40 40 0 1 1 1 0 M282 280 l50 40"/></svg><div><span class="pill">Bab 2</span><h2>Berburu referensi visual</h2><p class="kick">AI itu jago meniru suasana, asal kita kasih contohnya. Jadi sebelum ngetik prompt, kita belanja gaya dulu.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="phead rv"><h2 style="font-size:clamp(2rem,5vw,2.8rem)">Tempat belanja gaya</h2><p class="lede">Enam tempat yang paling sering dipakai desainer buat cari ide. Semua bisa dibuka gratis buat sekadar melihat.</p></div>
+  <div class="src rv" id="srcList"></div>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk span rv">
+      <h3>Galeri gaya <span class="tag">ketuk salah satu</span></h3>
+      <p class="prose">Nama gaya itu penting, karena itulah “kata kunci” yang dimengerti AI dan mesin pencari. Ketuk kartu untuk lihat ciri-cirinya dan kata kunci pencariannya.</p>
+      <div class="styles" id="styles"></div>
+      <div class="callout stydet" id="styDet"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Cara cari yang efektif</h3>
+      <ol class="n">
+        <li><b>Cari pakai bahasa Inggris.</b> Hasilnya jauh lebih banyak. Contoh: <i>flat illustration classroom</i>, <i>educational explainer video style frame</i>.</li>
+        <li><b>Tambahkan kata topik.</b> <i>flat design water cycle infographic</i> lebih tepat dari sekadar <i>flat design</i>.</li>
+        <li><b>Kumpulkan 3–5 gambar yang mirip.</b> Kalau gayanya campur aduk, AI juga bingung.</li>
+        <li><b>Bikin papan (board) per proyek</b> di Pinterest, misalnya “Video IPA Kelas 4”. Bisa diset rahasia.</li>
+        <li><b>Simpan screenshot ke satu folder</b> di HP atau Drive. Nanti tinggal diunggah ke AI.</li>
+      </ol>
+    </div>
+    <div class="blk rv">
+      <h3>Boleh dan jangan</h3>
+      <p class="good">Pakai referensi untuk menangkap gaya, warna, suasana</p>
+      <p class="good">Pakai ilustrasi berlisensi gratis, cantumkan sumbernya</p>
+      <p class="good">Bikin karakter maskot sendiri untuk kelas</p>
+      <p class="bad">Menjiplak karya orang lalu diaku buatan sendiri</p>
+      <p class="bad">Minta AI meniru tokoh kartun terkenal atau gaya seniman yang masih hidup</p>
+      <p class="bad">Mengunggah foto wajah murid ke AI</p>
+      <div class="callout"><span class="sub">Ingat</span><p class="ui small">Lisensi tiap situs beda-beda dan bisa berubah. Kalau mau dipakai langsung (bukan cuma referensi), baca dulu aturan lisensinya di situs itu.</p></div>
+    </div>
+    <div class="blk span rv">
+      <h3>Bikin kartu gaya kelas sendiri</h3>
+      <p class="prose">Kartu gaya itu “KTP visual” untuk satu proyek. Sekali jadi, tempel di setiap prompt: gambar, video, game, absen. Hasilnya otomatis senada.</p>
+      <div class="cols" style="gap:20px 40px">
+        <div class="panel">
+          <label class="f" for="kgNama">Nama proyek<input type="text" id="kgNama" value="Video IPA Kelas 4" maxlength="50"></label>
+          <label class="f" for="kgGaya">Gaya utama<select id="kgGaya"></select></label>
+          <div class="f" style="display:flex;flex-direction:column;gap:6px;font-family:var(--f-ui);font-weight:600;font-size:.9rem">Palet warna<div class="swrow" id="kgPal"></div></div>
+          <label class="f" for="kgRasa">Suasana<select id="kgRasa"><option>ceria dan hangat</option><option>tenang dan rapi</option><option>petualangan, penuh semangat</option><option>lucu, sedikit konyol</option><option>serius tapi ramah</option></select></label>
+          <label class="f" for="kgUntuk">Penonton<input type="text" id="kgUntuk" value="murid kelas 4 SD di desa" maxlength="60"></label>
+        </div>
+        <div class="blk">
+          <div class="mood" id="kgCard"></div>
+          <pre class="prompt" id="kgOut"></pre>
+          <div class="row"><button class="btn" type="button" data-copy="#kgOut">Salin kartu gaya</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-nila" id="bab-3" data-nav="3 · Ajari AI selera kita">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf3)" d="M190 60 c90 -10 170 50 160 120 c-6 40 -60 30 -70 60 c-10 35 -60 60 -120 40 c-80 -25 -100 -120 -40 -180 z"/><circle class="dot" cx="230" cy="110" r="14"/><circle class="dot" cx="290" cy="130" r="14"/><circle class="dot" cx="200" cy="170" r="14"/><path class="br" pathLength="1" d="M40 280 C90 250 120 260 160 230"/><path class="br" pathLength="1" d="M60 90 h50 M60 120 h70"/></svg><div><span class="pill">Bab 3</span><h2>Ajari AI selera kita</h2><p class="kick">Unggah referensi, minta AI membedah gayanya, lalu kunci gaya itu supaya semua hasil berikutnya konsisten.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Kenapa harus diunggah, bukan cuma ditulis?</h3>
+      <p class="prose">Coba bayangkan kita bilang ke tukang jahit “bikinin baju yang bagus”. Hasilnya pasti tebak-tebakan. Beda kalau kita bawa foto contohnya. AI juga begitu. Kata “flat design” saja bisa ditafsirkan seribu cara. Tiga gambar contoh langsung menyempitkan tebakannya.</p>
+      <h3>Tiga jurus</h3>
+      <div class="deck" data-deck><div class="track">
+        <article class="card"><span class="num">1</span><h4>Bedah dulu, jangan langsung bikin</h4><p class="ui small">Unggah 3–5 referensi, lalu minta AI <b>menjelaskan</b> gayanya: warna, garis, bentuk, cahaya, komposisi. Kalau penjelasannya sudah pas, baru suruh bikin.</p></article>
+        <article class="card"><span class="num">2</span><h4>Kunci jadi “kalimat gaya”</h4><p class="ui small">Hasil bedahan diringkas jadi satu paragraf. Paragraf itu yang ditempel di setiap prompt berikutnya. Simpan di catatan HP.</p></article>
+        <article class="card"><span class="num">3</span><h4>Bikin lembar karakter</h4><p class="ui small">Kalau ada tokoh (maskot, guru avatar), minta AI bikin lembar karakter: tampak depan, samping, beberapa ekspresi. Unggah lembar itu tiap kali tokohnya muncul lagi.</p></article>
+        <article class="card"><span class="num">+</span><h4>Satu percakapan, satu proyek</h4><p class="ui small">Kerjakan satu proyek di satu percakapan yang sama. AI masih ingat referensinya. Kalau sudah terlalu panjang dan mulai melenceng, buka percakapan baru dan tempel kartu gaya lagi.</p></article>
+      </div></div>
+    </div>
+    <div class="blk rv">
+      <h3>Prompt bedah gaya</h3>
+      <pre class="prompt" id="pBedah">Aku lampirkan [3] gambar referensi. Jangan bikin gambar dulu ya.
+
+Tolong bedah gaya visualnya:
+1. Warna (sebutkan kode hex kira-kira)
+2. Garis dan bentuk
+3. Cahaya dan bayangan
+4. Tekstur
+5. Komposisi dan ruang kosong
+6. Kesan yang muncul
+
+Lalu ringkas jadi satu "kalimat gaya" maksimal 60 kata yang bisa aku tempel di prompt berikutnya.</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pBedah">Salin</button></div>
+      <h3 style="margin-top:12px">Prompt lembar karakter</h3>
+      <pre class="prompt" id="pKarakter">Pakai kalimat gaya ini: [tempel kalimat gaya].
+
+Buatkan lembar karakter untuk maskot kelas bernama [Si Padi], [anak petani umur 9 tahun, pakai caping kecil, kaos kuning]. Tampilkan dalam satu gambar: tampak depan, tampak samping, dan 3 ekspresi (senang, bingung, kaget). Latar putih polos.</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pKarakter">Salin</button></div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 1</span><h3>Unggah 3 referensi, minta AI membedah gaya</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="bedah"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 2</span><h3>Bikin maskot yang konsisten di banyak gambar</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="terapkan"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:28px">
+    <div class="blk rv">
+      <h3>Kalau hasilnya masih melenceng</h3>
+      <details class="case"><summary>Warnanya beda dari referensi</summary><div><p class="ui small">Sebutkan kode warnanya langsung. “Pakai hanya warna #F2C14E, #3D6B4F, #FFF6E4, #C4573E.”</p></div></details>
+      <details class="case"><summary>Karakternya berubah-ubah</summary><div><p class="ui small">Unggah lagi lembar karakternya, lalu tulis “wajah, baju, dan proporsi harus sama persis dengan lembar karakter terlampir”.</p></div></details>
+      <details class="case"><summary>Terlalu ramai</summary><div><p class="ui small">Minta “maksimal 3 benda utama, latar polos, ruang kosong 40%”.</p></div></details>
+      <details class="case"><summary>Tulisan di gambar berantakan</summary><div><p class="ui small">AI gambar sering salah eja. Minta gambarnya <b>tanpa tulisan</b>, lalu tambahkan teksnya sendiri di Canva atau editor video.</p></div></details>
+    </div>
+    <div class="blk rv">
+      <h3>Alat yang bisa menerima gambar referensi</h3>
+      <p class="prose">Gemini, ChatGPT, dan Claude bisa membaca gambar yang diunggah dan membedah gayanya. Untuk <b>membuat</b> gambar baru dari referensi, pakai Gemini atau ChatGPT. Akun gratis biasanya kena batas jumlah gambar per hari. <span class="tag v">cek ulang</span></p>
+      <div class="callout"><span class="sub">Tips hemat kuota</span><p class="ui small">Bedah gaya di satu AI (misalnya Claude atau ChatGPT), lalu bawa kalimat gayanya ke AI gambar. Persis seperti prompt dua fase di modul 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-soga" id="bab-4" data-nav="4 · Video pembelajaran">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf4" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><rect class="cutfill" filter="url(#rf4)" x="120" y="30" width="250" height="160" rx="14"/><path d="M225 80 l50 30 l-50 30 z" fill="#1C1B18"/><circle class="cutfill" filter="url(#rf4)" cx="80" cy="250" r="48"/><path class="br" pathLength="1" d="M160 260 q15 -40 30 0 t30 0 t30 0 t30 0 t30 0"/><path class="br" pathLength="1" d="M200 190 l-10 40 M290 190 l10 40"/></svg><div><span class="pill">Bab 4</span><h2>Video pembelajaran kelas atas</h2><p class="kick">Naskah, visual, suara, pembawa materi, lalu dirakit. Tonton dulu contohnya, terus kita bongkar cara bikinnya.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="phead rv"><span class="pill">Tonton dulu</span><h2 style="font-size:clamp(2rem,5vw,2.8rem)">Contoh video interaktif</h2><p class="lede">Video pendek ini dibuat dengan resep di bab ini. Coba tonton sampai ada pertanyaan muncul, ya.</p></div>
+  <div class="cols">
+    <div class="blk span rv">
+      <div class="vp" id="vp">
+        <div class="vscreen paused" id="vs"></div>
+        <div class="vbar"><button type="button" id="vPlay" aria-label="Putar">▶</button><span class="vtime" id="vTime">0:00 / 0:46</span><div class="vtrack"><input type="range" id="vSeek" min="0" max="460" value="0" aria-label="Posisi video"></div><button type="button" id="vCC" aria-pressed="true" title="Teks">CC</button><button type="button" id="vVoice" aria-pressed="false" title="Suara dibacakan oleh perangkat">Suara</button></div>
+        <div class="vchap" id="vChap"></div>
+      </div>
+      <p class="ui small muted">Tombol <b>Suara</b> memakai suara bawaan HP/laptop, jadi bunyinya beda-beda tiap perangkat. Di video sungguhan, suaranya dari rekaman Bapak/Ibu sendiri atau dari alat avatar.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Bedah satu adegan</h3>
+      <div class="anat2" id="anat2"></div>
+    </div>
+    <div class="blk rv">
+      <div class="legend">
+        <div><b>1</b><span><b>Pembawa materi.</b> Avatar, karakter, atau wajah guru sendiri. Cukup setengah badan, di sepertiga kiri.</span></div>
+        <div><b>2</b><span><b>Visual penjelas.</b> Diagram atau gambar yang <i>menjelaskan</i> kalimat yang sedang diucapkan.</span></div>
+        <div><b>3</b><span><b>Label bawah (lower third).</b> Judul kecil adegan. Bantu murid tahu “sekarang lagi bahas apa”.</span></div>
+        <div><b>4</b><span><b>Teks (subtitle).</b> Wajib. Banyak murid nonton tanpa suara atau di tempat ramai.</span></div>
+        <div><b>5</b><span><b>Penanda bab.</b> Biar bisa loncat ke bagian yang mau diulang.</span></div>
+        <div><b>6</b><span><b>Jeda bertanya.</b> Satu pertanyaan di tengah video bikin murid aktif, bukan cuma nonton.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk span rv">
+      <h3>Jalur produksi</h3>
+      <div class="deck" data-deck><div class="track" id="pipe"></div></div>
+    </div>
+    <div class="blk rv">
+      <h3>Pola naskah 3 menit</h3>
+      <p class="prose">Video guru yang enak ditonton hampir selalu punya pola yang sama. Murid SD biasanya mulai bosan setelah 3–4 menit, jadi kalau materinya banyak, pecah jadi beberapa video.</p>
+      <div class="tbar" aria-hidden="true"><span style="flex:1;background:var(--kunyit)">Pancing</span><span style="flex:.7;background:var(--lumut)">Tujuan</span><span style="flex:3;background:var(--langit)">Penjelasan</span><span style="flex:2;background:var(--daun)">Contoh dekat</span><span style="flex:1;background:var(--secang)">Tanya</span><span style="flex:1;background:var(--kayu)">Tutup</span></div>
+      <table class="t" style="margin-top:6px"><tr><th>Bagian</th><th>Durasi</th><th>Isinya</th></tr>
+        <tr><td>Pancing</td><td>0–10 dtk</td><td>Pertanyaan atau kejadian yang bikin penasaran</td></tr>
+        <tr><td>Tujuan</td><td>10–20 dtk</td><td>“Setelah video ini, kamu bisa …”</td></tr>
+        <tr><td>Penjelasan</td><td>±60 dtk</td><td>Satu konsep, satu visual per kalimat</td></tr>
+        <tr><td>Contoh dekat</td><td>±40 dtk</td><td>Contoh dari sawah, pasar, rumah</td></tr>
+        <tr><td>Tanya</td><td>±20 dtk</td><td>Satu pertanyaan, jeda 5 detik</td></tr>
+        <tr><td>Tutup</td><td>±20 dtk</td><td>Ringkasan 3 poin dan tugas kecil</td></tr>
+      </table>
+    </div>
+    <div class="blk rv">
+      <h3>Rakit prompt naskah + storyboard</h3>
+      <div class="panel">
+        <div class="g2">
+          <label class="f" for="vTopik">Topik<input type="text" id="vTopik" value="kenapa daun berwarna hijau"></label>
+          <label class="f" for="vKelas">Kelas<input type="text" id="vKelas" value="kelas 4 SD"></label>
+          <label class="f" for="vDur">Durasi<select id="vDur"><option>2 menit</option><option selected>3 menit</option><option>4 menit</option></select></label>
+          <label class="f" for="vBawa">Pembawa materi<select id="vBawa"><option>avatar guru perempuan berkerudung</option><option>avatar guru laki-laki</option><option>wajah saya sendiri (saya rekam)</option><option>karakter maskot animasi</option><option>tanpa pembawa, suara saja</option></select></label>
+          <label class="f" for="vFormat">Format<select id="vFormat"><option>16:9 untuk proyektor dan YouTube</option><option>9:16 untuk WhatsApp Status dan Reels</option></select></label>
+          <label class="f" for="vContoh">Contoh dekat<input type="text" id="vContoh" value="padi di sawah"></label>
+        </div>
+      </div>
+      <pre class="prompt" id="vOut"></pre>
+      <div class="row"><button class="btn" type="button" data-copy="#vOut">Salin prompt</button></div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 3</span><h3>Dari ide jadi naskah dan storyboard</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="naskah"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 4</span><h3>Bikin video avatar dari naskah</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="studio"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 5</span><h3>Merakit: teks otomatis, musik, ekspor</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="editor"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk span rv">
+      <h3>Alat untuk video <span class="tag v">dicek 6 Desember 2026</span></h3>
+      <p class="prose">Paket gratis alat-alat ini sering berubah. Angka di bawah hasil pengecekan kami awal Desember 2026. Cek lagi sebelum dipakai, ya.</p>
+      <div class="tl" id="toolList"></div>
+      <p class="src-note">Sumber: <a href="https://fluxnote.io/guides/heygen-free-plan-limits" target="_blank" rel="noopener">ulasan paket gratis HeyGen (Nov 2026)</a> · <a href="https://www.synthesia.io/pricing" target="_blank" rel="noopener">halaman harga Synthesia</a> · <a href="https://blog.google/products-and-platforms/products/workspace/google-vids-updates-march-2026" target="_blank" rel="noopener">blog Google Vids (Apr 2026)</a> · <a href="https://bigvu.tv/blog/capcut-free-vs-pro-what-2026s-restructure-actually-gives-you/" target="_blank" rel="noopener">ulasan CapCut Free vs Pro (Nov 2026)</a></p>
+    </div>
+    <div class="blk rv">
+      <h3>Jujur soal “selevel guru avatar”</h3>
+      <p class="prose">Hasil yang rapi dan enak ditonton itu <b>bisa</b> dicapai tanpa bayar. Tapi ada harganya:</p>
+      <ul class="b">
+        <li>Avatar dari paket gratis biasanya ada <b>watermark</b> dan durasinya pendek. Cocok buat bagian pembuka atau penutup, bukan seluruh video.</li>
+        <li>Jalur gratis paling bagus justru: <b>rekam wajah sendiri pakai HP</b> (sudah pasti luwes dan dipercaya murid), naskah dan visual dari AI, lalu dirakit di editor video.</li>
+        <li>Kalau sekolah mau langganan satu alat avatar, patungan satu akun untuk satu KKG/MGMP biasanya lebih masuk akal. Cek dulu aturan pemakaian akun bersama di alat itu.</li>
+      </ul>
+    </div>
+    <div class="blk rv">
+      <h3>Rahasia kecil yang bikin beda</h3>
+      <ul class="b">
+        <li><b>Suara lebih penting dari gambar.</b> Rekam di ruangan yang tidak menggema, HP 20 cm dari mulut.</li>
+        <li><b>Ganti visual tiap 5–8 detik.</b> Zoom pelan, ganti gambar, atau munculkan teks.</li>
+        <li><b>Teks besar, maksimal 6 kata per layar.</b> Sisanya diucapkan.</li>
+        <li><b>Musik pelan</b> di bawah suara, sekitar 10–15% volume.</li>
+        <li><b>Gambar pertama = sampul.</b> Bikin frame pembuka yang menarik, karena itu yang muncul di WhatsApp dan YouTube.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-daun" id="bab-5" data-nav="5 · Game edukasi">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf5" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf5)" d="M150 40 h60 v60 h60 v60 h-60 v60 h-60 v-60 h-60 v-60 h60 z"/><circle class="cutfill" filter="url(#rf5)" cx="320" cy="230" r="40"/><circle class="dot" cx="300" cy="80" r="16"/><circle class="dot" cx="345" cy="110" r="16"/><path class="br" pathLength="1" d="M60 290 C120 260 200 290 280 250"/></svg><div><span class="pill">Bab 5</span><h2>Game edukasi yang naik kelas</h2><p class="kick">Dari kuis polos jadi game beneran: ada misi, level, skor, suara, dan gambar yang senada.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Mainkan dulu</h3>
+      <p class="prose">Game ini contoh hasil “tangga 4”. Dibuat dengan resep di bawah, ditambah tiga kali revisi tampilan pakai referensi gaya.</p>
+      <div class="g2w" id="g2"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Apa yang bikin game terasa “jadi”?</h3>
+      <div class="ladder">
+        <div class="lv"><b>1</b><div><h4>Misi yang jelas</h4><p>Bukan “jawab 10 soal”, tapi “bantu Pak Tani memanen sawahnya”.</p></div></div>
+        <div class="lv"><b>2</b><div><h4>Umpan balik langsung</h4><p>Warna, getar, suara, dan penjelasan singkat setiap kali menjawab.</p></div></div>
+        <div class="lv"><b>3</b><div><h4>Tantangan yang naik</h4><p>Level 1 gampang, level 3 bikin mikir. Ada waktu, nyawa, kombo.</p></div></div>
+        <div class="lv"><b>4</b><div><h4>Hadiah dan akhir yang manis</h4><p>Bintang, lencana, layar akhir yang bisa di-screenshot untuk dipamerkan.</p></div></div>
+        <div class="lv top"><b>5</b><div><h4>Tampilan senada</h4><p>Pakai kartu gaya dari Bab 2. Ini yang membedakan game buatan guru dengan game templat.</p></div></div>
+      </div>
+    </div>
+    <div class="blk span rv">
+      <h3>Rakit resep game</h3>
+      <p class="prose">Pilih mekanik permainannya, isi sisanya, lalu salin. Prompt ini disusun supaya AI bikin game yang langsung bisa dimainkan di HP.</p>
+      <div class="mek" id="mek"></div>
+      <div class="cols" style="gap:16px 40px;margin-top:14px">
+        <div class="panel">
+          <div class="g2">
+            <label class="f" for="gMapel">Materi<input type="text" id="gMapel" value="pecahan sederhana"></label>
+            <label class="f" for="gKelas">Kelas<input type="text" id="gKelas" value="kelas 3 SD"></label>
+            <label class="f" for="gTema">Cerita / tema<input type="text" id="gTema" value="membantu Pak Tani memanen sawah"></label>
+            <label class="f" for="gGaya">Gaya visual<select id="gGaya"></select></label>
+          </div>
+          <div class="check">
+            <label><input type="checkbox" id="gSuara" checked><span>Efek suara (bisa dimatikan)</span></label>
+            <label><input type="checkbox" id="gGuru" checked><span>Mode guru untuk mengganti soal sendiri</span></label>
+            <label><input type="checkbox" id="gLevel" checked><span>3 level dengan tingkat kesulitan naik</span></label>
+          </div>
+        </div>
+        <div class="blk"><pre class="prompt" id="gOut"></pre><div class="row"><button class="btn" type="button" data-copy="#gOut">Salin resep game</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 6</span><h3>Poles tampilan game pakai referensi</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="gamestyle"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:36px">
+    <div class="blk rv">
+      <h3>Prompt poles, satu per satu</h3>
+      <p class="prose">Jangan minta semua perbaikan sekaligus. Kirim satu, cek hasilnya, baru kirim yang berikutnya.</p>
+      <div class="deck" data-deck><div class="track" id="polish"></div></div>
+    </div>
+    <div class="blk rv">
+      <h3>Di mana bikinnya, ke mana dibagikan</h3>
+      <ul class="b">
+        <li><b>Gemini Canvas</b>: hasilnya muncul di panel samping. Lewat menu <i>Share</i> bisa dapat tautan publik (berupa g.co/gemini/share). Tautan ini dibuka di situs Gemini, belum di aplikasi HP-nya. <span class="tag v">cek ulang</span></li>
+        <li><b>ChatGPT Canvas</b> dan <b>Claude</b> juga bisa menampilkan game langsung di samping percakapan. Fitur dan batasnya beda antara akun gratis dan berbayar. <span class="tag v">cek ulang</span></li>
+        <li>Paling aman: <b>simpan kodenya sebagai file .html</b>. File itu bisa dibuka di HP mana pun tanpa internet, atau diunggah ke hosting gratis (lihat Bab 7).</li>
+      </ul>
+      <p class="src-note">Sumber: <a href="https://support.google.com/gemini/answer/16047321?hl=en" target="_blank" rel="noopener">Bantuan Gemini: Canvas</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-tarum" id="bab-6" data-nav="6 · Absensi memikat">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf6" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><circle class="cutfill" filter="url(#rf6)" cx="110" cy="60" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="180" cy="60" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="250" cy="60" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="320" cy="60" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="110" cy="130" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="180" cy="130" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="250" cy="130" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="320" cy="130" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="110" cy="200" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="180" cy="200" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="250" cy="200" r="26"/><circle class="cutfill" filter="url(#rf6)" cx="320" cy="200" r="26"/><path class="br" pathLength="1" d="M60 270 L110 300 L360 210"/></svg><div><span class="pill">Bab 6</span><h2>Absensi yang ditunggu-tunggu</h2><p class="kick">Lima menit pertama itu mahal. Bikin absen yang sekaligus bikin murid semangat, dan guru dapat rekap tanpa repot.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="phead rv"><span class="pill">Coba langsung</span><h2 style="font-size:clamp(2rem,5vw,2.8rem)">Absen Petualang</h2><p class="lede">Murid pilih avatar, isi perasaan, jawab satu soal pemanasan, lalu muncul di dinding kelas. Coba isi beberapa nama.</p></div>
+  <div class="abw rv" id="ab"></div>
+  <p class="ui small muted" style="margin-top:10px">Data di contoh ini cuma tersimpan di perangkat ini. Versi buat kelas sungguhan bisa disambung ke Google Form dan Sheets (Simulasi 7).</p>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk span rv"><h3>Delapan ide absen</h3><div class="deck" data-deck><div class="track" id="abIdeas"></div></div></div>
+    <div class="blk rv">
+      <h3>Rakit resep absen</h3>
+      <div class="panel">
+        <label class="f" for="aIde">Ide absen<select id="aIde"></select></label>
+        <label class="f" for="aKelas">Kelas<input type="text" id="aKelas" value="kelas 5 SD, 26 murid"></label>
+        <label class="f" for="aData">Data disimpan di<select id="aData"><option>perangkat guru saja, dengan tombol unduh rekap CSV</option><option>Google Sheets lewat Google Form</option></select></label>
+        <label class="f" for="aGaya2">Gaya visual<select id="aGaya2"></select></label>
+      </div>
+      <pre class="prompt" id="aOut"></pre>
+      <div class="row"><button class="btn" type="button" data-copy="#aOut">Salin resep absen</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Biar absennya tetap jalan sampai akhir semester</h3>
+      <ul class="b">
+        <li><b>Maksimal 1 menit per murid.</b> Kalau lebih, jam pelajaran habis.</li>
+        <li><b>Ganti pertanyaan pemanasan tiap minggu</b>, cukup minta AI bikin 20 soal sekaligus.</li>
+        <li><b>Rayakan beruntun hadir</b> (streak), bukan cuma yang paling cepat.</li>
+        <li><b>Perasaan murid itu data sensitif.</b> Jangan dipajang dengan nama lengkap. Cukup nama panggilan, dan rekap perasaan dilihat guru saja.</li>
+        <li><b>Siapkan cadangan kertas</b> untuk hari listrik atau sinyal mati.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 7</span><h3>Absen pakai QR, rekap otomatis di Sheets</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="formqr"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+</section>
+
+<section class="cover c-kayu" id="bab-7" data-nav="7 · Ekspor">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf8" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf8)" d="M70 140 l110 -50 l110 50 v120 l-110 50 l-110 -50 z"/><path class="br" pathLength="1" d="M180 190 C220 120 260 80 330 50"/><path class="br" pathLength="1" d="M300 40 l32 8 l-6 32"/><circle class="dot" cx="180" cy="190" r="12"/></svg><div><span class="pill">Bab 7</span><h2>Ekspor tanpa drama</h2><p class="kick">Video pecah, file kebesaran, game nggak kebuka di HP murid. Semua itu urusan ekspor. Yuk dibereskan.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk span rv">
+      <h3>Mau dikirim ke mana? <span class="tag">ketuk</span></h3>
+      <div class="dest" id="dest"></div>
+      <div class="spec" id="spec" style="margin-top:14px"></div>
+      <div class="callout" id="specTip" style="margin-top:10px"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Format yang perlu dikenal</h3>
+      <div class="tscroll"><table class="t">
+        <tr><th>Format</th><th>Untuk apa</th></tr>
+        <tr><td><b>MP4</b></td><td>Video. Paling aman dibuka di semua HP dan laptop.</td></tr>
+        <tr><td><b>SRT</b></td><td>File teks/subtitle terpisah. Bisa diunggah ke YouTube supaya teksnya bisa dinyala-matikan.</td></tr>
+        <tr><td><b>HTML</b></td><td>Game dan absen. Satu file, dibuka pakai browser.</td></tr>
+        <tr><td><b>PDF</b></td><td>Lembar kerja, modul, kartu gaya. Tampilan tidak berubah di HP lain.</td></tr>
+        <tr><td><b>PNG</b></td><td>Gambar dengan tulisan tajam, ilustrasi, QR.</td></tr>
+        <tr><td><b>JPG</b></td><td>Foto. Ukuran lebih kecil dari PNG.</td></tr>
+        <tr><td><b>CSV</b></td><td>Rekap absen atau nilai. Bisa dibuka di Excel atau Google Sheets.</td></tr>
+      </table></div>
+    </div>
+    <div class="blk rv">
+      <h3>Game atau absen HTML: biar bisa dibuka murid</h3>
+      <ol class="n">
+        <li>Di aplikasi AI, salin seluruh kodenya, tempel ke aplikasi catatan, simpan dengan nama <code>game-pecahan.html</code>. Di laptop lebih gampang: tempel ke Notepad lalu “Simpan sebagai”.</li>
+        <li>Coba buka file itu di browser HP. Kalau jalan, aman.</li>
+        <li>Mau dapat tautan? Unggah ke hosting gratis seperti Netlify Drop (tinggal seret file) atau GitHub Pages. Modul yang sedang Bapak/Ibu baca ini juga di-host dengan GitHub Pages.</li>
+        <li>Bikin tautan pendek (bit.ly) dan QR-nya, cetak, tempel di kelas.</li>
+      </ol>
+      <div class="callout"><span class="sub">Hati-hati</span><p class="ui small">Kalau game atau absen menyimpan data murid ke internet, pastikan hanya guru yang bisa membuka rekapnya.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-lumut" id="bab-8" data-nav="8 · Pengarsipan">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf9" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf9)" d="M60 90 h90 l25 25 h165 v170 h-280 z"/><path class="br" pathLength="1" d="M110 170 h190 M110 205 h150 M110 240 h170"/><circle class="dot" cx="340" cy="60" r="14"/></svg><div><span class="pill">Bab 8</span><h2>Arsip yang rapi</h2><p class="kick">Bahan bagus yang hilang di galeri HP itu sama saja dengan tidak pernah dibuat. Simpan sekali, pakai bertahun-tahun.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Satu proyek, satu “paket produksi”</h3>
+      <p class="prose">Simpan semua yang dibutuhkan untuk membuat ulang hasilnya: referensi, prompt, aset, file mentah, dan hasil akhir. Tahun depan tinggal ganti sedikit, jadi lagi.</p>
+      <div class="tree" id="tree"></div>
+      <div class="row"><button class="btn o" type="button" data-copy="#tree">Salin struktur folder</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Pembuat nama file</h3>
+      <p class="prose">Nama file yang rapi bikin pencarian di Drive langsung ketemu. Urutannya: tanggal, kelas, mapel, topik, jenis, versi.</p>
+      <div class="panel">
+        <div class="g2">
+          <label class="f" for="nTgl">Tanggal<input type="text" id="nTgl" value="2026-12"></label>
+          <label class="f" for="nKls">Kelas<input type="text" id="nKls" value="Kls4"></label>
+          <label class="f" for="nMp">Mapel<input type="text" id="nMp" value="IPAS"></label>
+          <label class="f" for="nTp">Topik<input type="text" id="nTp" value="Daun Hijau"></label>
+          <label class="f" for="nJn">Jenis<select id="nJn"><option>Video</option><option>Game</option><option>Absen</option><option>Naskah</option><option>Prompt</option><option>Referensi</option><option>Gambar</option></select></label>
+          <label class="f" for="nVr">Versi<select id="nVr"><option>v01</option><option>v02</option><option>v03</option><option>FINAL</option></select></label>
+        </div>
+        <div class="fname" id="nOut"></div>
+        <div class="row"><button class="btn" type="button" data-copy="#nOut">Salin nama</button></div>
+      </div>
+      <h3 style="margin-top:12px">Aturan kecil yang menyelamatkan</h3>
+      <ul class="b">
+        <li><b>Jangan timpa versi lama.</b> Simpan v01, v02, baru FINAL.</li>
+        <li><b>Simpan prompt yang berhasil</b> di satu dokumen “Bank Prompt Saya”, lengkap dengan contoh hasilnya.</li>
+        <li><b>Simpan file mentahnya</b> (proyek CapCut/Canva), bukan cuma MP4-nya. Kalau ada salah ketik, tinggal ubah.</li>
+        <li><b>Dua tempat.</b> Drive plus flashdisk atau laptop sekolah.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 8</span><h3>Merapikan hasil kerja di Drive</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="drive"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+</section>
+
+<section class="cover c-secang" id="bab-9" data-nav="9 · Alur kerja pro">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf10" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><circle class="cutfill" filter="url(#rf10)" cx="100" cy="190" r="60"/><circle class="cutfill" filter="url(#rf10)" cx="250" cy="110" r="70"/><circle class="cutfill" filter="url(#rf10)" cx="320" cy="250" r="40"/><path class="br" pathLength="1" d="M100 190 C150 150 200 130 250 110 C300 160 310 200 320 250"/><circle class="dot" cx="100" cy="190" r="12"/><circle class="dot" cx="250" cy="110" r="12"/><circle class="dot" cx="320" cy="250" r="12"/></svg><div><span class="pill">Bab 9</span><h2>Jurus alur kerja pro</h2><p class="kick">Kebiasaan kecil yang bikin satu jam kerja menghasilkan lima bahan ajar, bukan satu.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk span rv"><div class="deck" data-deck><div class="track" id="pro"></div></div></div>
+    <div class="blk rv">
+      <h3>Satu naskah, lima hasil</h3>
+      <p class="prose">Begitu naskah video jadi, jangan berhenti. Dari percakapan yang sama, minta turunannya:</p>
+      <pre class="prompt" id="pTurunan">Dari naskah video di atas, buatkan berturut-turut, satu per satu (tunggu aku bilang "lanjut" sebelum pindah):
+1. 10 soal kuis pilihan ganda + kunci, untuk dijadikan game
+2. 5 pertanyaan pemanasan untuk absen minggu ini
+3. Ringkasan 1 halaman untuk murid, bahasa sederhana
+4. Teks caption WhatsApp untuk orang tua, maks 60 kata
+5. Judul dan deskripsi YouTube, plus 5 penanda bab dengan menitnya</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pTurunan">Salin</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Minta AI jadi kritikus</h3>
+      <p class="prose">AI cenderung memuji hasilnya sendiri. Kasih dia peran yang galak.</p>
+      <pre class="prompt" id="pKritik">Sekarang berperan sebagai [desainer senior dan guru berpengalaman] yang galak tapi adil. Nilai hasil di atas dari 1–10 untuk: kejelasan materi, ketepatan untuk [kelas 4 SD], konsistensi gaya dengan kartu gaya, dan daya tarik untuk murid.
+
+Sebutkan 3 kelemahan terbesar. Jangan memuji dulu. Lalu tunggu, aku yang pilih mana yang diperbaiki.</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pKritik">Salin</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-langit" id="bab-10" data-nav="10 · Kursus mini">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf12" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="12"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf12)" d="M60 290 h80 v-60 h80 v-60 h80 v-60 h70 v180 z"/><path class="br" pathLength="1" d="M70 220 C120 150 200 120 330 60"/><circle class="dot" cx="330" cy="60" r="13"/><path class="br" pathLength="1" d="M300 30 l8 16 l18 3 l-13 12 l3 18 l-16 -9 l-16 9 l3 -18 l-13 -12 l18 -3 z"/></svg><div><span class="pill">Bab 10</span><h2>Kursus mini</h2><p class="kick">Bahan yang sudah jadi jangan cuma diputar sekali. Rangkai jadi kursus kecil yang bisa dikerjakan murid sendiri, pelan-pelan, di HP.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Kursus mini itu apa sih?</h3>
+      <p class="prose">Bayangkan satu topik dipecah jadi 4 sampai 6 potongan kecil. Tiap potongan cukup 3–5 menit: tonton atau baca sebentar, coba sendiri, lalu jawab dua soal. Kalau benar, baru boleh lanjut. Di akhir ada tugas kecil dan lencana.</p>
+      <p class="prose">Cocok buat remedial, pengayaan buat murid yang cepat, PR saat libur, atau bahkan buat melatih rekan guru di sekolah.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Rangkanya</h3>
+      <div class="tl">
+        <div class="lv"><b>1</b><div><h4>Satu tujuan</h4><p>Tulis dalam satu kalimat: setelah selesai, murid bisa apa. Kalau butuh dua kalimat, itu dua kursus.</p></div></div>
+        <div class="lv"><b>2</b><div><h4>Potongan kecil berurutan</h4><p>Tiap potongan satu ide saja. Mulai dari yang paling gampang.</p></div></div>
+        <div class="lv top"><b>3</b><div><h4>Cek tiap potongan</h4><p>Dua soal pendek. Kalau salah, kasih petunjuk, bukan langsung jawabannya.</p></div></div>
+        <div class="lv"><b>4</b><div><h4>Tugas penutup</h4><p>Sesuatu yang dibuat murid: foto hasil, rekaman suara, atau gambar.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:40px"><span class="sub">Coba sendiri</span><h3>Contoh kursus mini: Pecahan senilai</h3><p class="prose">Ini contoh jadi. Kerjakan seperti murid: potongan berikutnya baru terbuka setelah soal dijawab benar.</p></div>
+  <div class="mc rv" id="mc"></div>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk span rv">
+      <h3>Rakit resep kursus mini</h3>
+      <p class="prose">Isi sedikit, salin, tempel ke AI. Kalau mau hasil lebih tajam, minta AI mengubahnya ke bahasa Inggris dulu (Modul 1, Bab 4).</p>
+      <div class="cols" style="gap:16px 40px;margin-top:6px">
+        <div class="panel">
+          <div class="g2">
+            <label class="f" for="cTopik">Topik<input type="text" id="cTopik" value="pecahan senilai"></label>
+            <label class="f" for="cKelas">Kelas<input type="text" id="cKelas" value="kelas 4 SD"></label>
+            <label class="f" for="cJml">Jumlah potongan<select id="cJml"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+            <label class="f" for="cGaya">Gaya visual<select id="cGaya"></select></label>
+          </div>
+          <label class="f" for="cBentuk">Bentuk jadinya<select id="cBentuk"><option value="html">Satu file HTML, bisa dibuka di HP tanpa login</option><option value="kelas">Bahan untuk Google Classroom, satu topik per potongan</option><option value="form">Google Form berbagian, satu bagian per potongan</option></select></label>
+        </div>
+        <div class="blk"><pre class="prompt" id="cOut"></pre><div class="row"><button class="btn" type="button" data-copy="#cOut">Salin resep kursus</button></div></div>
+      </div>
+    </div>
+    <div class="blk rv">
+      <h3>Biar beneran dikerjakan murid</h3>
+      <ul class="b">
+        <li><b>Pendek menang.</b> Lebih baik 4 potongan 3 menit daripada 1 video 12 menit.</li>
+        <li><b>Pakai bahan yang sudah ada.</b> Video dari Bab 4 dan game dari Bab 5 tinggal ditempel jadi potongan.</li>
+        <li><b>Kasih tenggat yang santai</b>, misalnya satu potongan sehari.</li>
+        <li><b>Umumkan yang selesai</b>, bukan yang nilainya paling tinggi.</li>
+      </ul>
+    </div>
+    <div class="blk rv">
+      <h3>Taruh di mana?</h3>
+      <ul class="b">
+        <li><b>File HTML</b>: kirim lewat WA atau unggah ke hosting gratis (Bab 7). Kemajuan murid tersimpan di HP masing-masing saja.</li>
+        <li><b>Google Classroom</b>: tiap potongan jadi satu materi, guru bisa lihat siapa yang sudah mengumpulkan.</li>
+        <li><b>Google Form berbagian</b>: paling gampang direkap, nilai langsung masuk Sheets.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-teh" id="bab-11" data-nav="11 · Plugin & konektor">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf13" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><rect class="cutfill" filter="url(#rf13)" x="70" y="110" width="120" height="110" rx="18"/><rect class="cutfill" filter="url(#rf13)" x="230" y="90" width="110" height="150" rx="14"/><path class="br" pathLength="1" d="M100 110 v-50 M160 110 v-50 M190 165 C210 165 215 165 230 165"/><path class="br" pathLength="1" d="M130 220 C130 280 220 290 290 260"/><circle class="dot" cx="285" cy="165" r="14"/></svg><div><span class="pill">Bab 11</span><h2>Plugin dan konektor</h2><p class="kick">AI yang tadinya cuma bisa ngobrol, kita kasih kunci ke Gmail, Drive, dan kalender. Plus paket keahlian yang bisa dipakai ulang.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Bedanya apa?</h3>
+      <p class="prose">Anggap AI itu pegawai baru yang pintar, tapi belum pegang kunci apa-apa. Ia cuma tahu apa yang Bapak/Ibu ketik.</p>
+      <p class="prose"><b>Konektor</b> itu kuncinya. Sekali disambungkan, AI bisa membaca email, mencari file di Drive, atau menaruh acara di kalender, tentu dengan izin kita.</p>
+      <p class="prose"><b>Plugin</b> itu paket keahlian. Isinya instruksi tetap, konektor, dan perintah siap pakai untuk satu jenis pekerjaan. Dipasang sekali, dipakai terus.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Contoh yang langsung kepakai</h3>
+      <ul class="b">
+        <li>“Cek email minggu ini dari dinas. Mana yang butuh tindakan, dan kapan tenggatnya?”</li>
+        <li>“Cari file RPP pecahan di Drive-ku, lalu bikin versi untuk kelas 5.”</li>
+        <li>“Masukkan jadwal ulangan ini ke kalender, kasih pengingat H-1.”</li>
+        <li>“Rekap nilai dari Sheets ini, siapa yang perlu remedial?”</li>
+      </ul>
+      <p class="ui small muted">Ini juga yang jadi bahan bakar “Tim AI” di Modul 1, Bab 8.</p>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:44px"><span class="sub">Simulasi 9</span><h3>Sambungkan Gmail, lalu minta AI merangkum dan menjadwalkan</h3></div><div class="demo-grid rv" style="margin-top:14px"><figure class="demo" data-demo="konektor"><div class="win"><div class="wbar"><span class="d3"><i></i><i></i><i></i></span><div class="tabs"></div></div><div class="stage"></div></div></figure><div class="dcap"><span class="sub">Langkah</span><ol class="steps"></ol><div class="dctl"><button class="btn o s" type="button" data-play>Putar ulang</button><span>Simulasi. Tampilan aplikasi asli bisa berbeda.</span></div></div></div>
+  <div class="cols" style="margin-top:44px">
+    <div class="blk span rv">
+      <h3>Di aplikasi mana ada apa</h3>
+      <div class="tl" id="plugTools"></div>
+      <p class="ui small muted" style="margin-top:8px">Dicek 7 Desember 2026. Nama menu dan siapa yang dapat fitur ini sering berubah, jadi cek lagi sehari sebelum pelatihan.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Racik “plugin” sendiri tanpa coding</h3>
+      <p class="prose">Semua aplikasi besar punya tempat menyimpan instruksi tetap: <b>Gems</b> di Gemini, <b>GPT</b> atau proyek di ChatGPT, <b>Proyek</b> dan <b>Skill</b> di Claude. Isi sekali, tiap kali dipakai AI sudah tahu aturan mainnya.</p>
+      <pre class="prompt" id="pGem">Kamu adalah Asisten Modul Ajar untuk guru SD [nama sekolah].
+
+SETIAP KALI aku kirim topik, buatkan modul ajar dengan format sekolah kami:
+1. Identitas (mapel, kelas, alokasi waktu)
+2. Tujuan pembelajaran, maksimal 3
+3. Kegiatan: pembuka 10 menit, inti, penutup 10 menit
+4. Asesmen: 5 soal + kunci
+5. Diferensiasi: 1 ide untuk yang cepat, 1 untuk yang perlu bantuan
+
+ATURAN
+- Bahasa santai tapi sopan, cocok dibaca kepala sekolah.
+- Contoh dari kehidupan desa: sawah, pasar, kebun, sungai.
+- Kalau info kurang, tanya dulu maksimal 2 pertanyaan.
+- Jangan mengarang nomor KD atau kode CP. Kalau perlu, tulis [isi sendiri].</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pGem">Salin instruksi</button></div>
+    </div>
+    <div class="blk rv">
+      <h3>Aturan aman sebelum menyambung akun</h3>
+      <ul class="b">
+        <li><b>Baca layar izinnya.</b> Kalau AI minta akses “kirim dan hapus email”, pikir dua kali.</li>
+        <li><b>Minta AI selalu tanya dulu</b> sebelum mengirim, mengubah, atau menghapus apa pun.</li>
+        <li><b>Data murid jangan ikut.</b> Nilai, alamat, dan foto murid sebaiknya nggak ada di akun yang disambungkan.</li>
+        <li><b>Plugin cuma dari sumber resmi</b> atau yang dibuat orang yang Bapak/Ibu kenal.</li>
+        <li><b>Bisa dicabut kapan saja</b> dari menu pengaturan aplikasi AI atau dari pengaturan akun Google.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-bata" id="bab-12" data-nav="12 · Batas pemakaian">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf14" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="14"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf14)" d="M60 240 A140 140 0 0 1 340 240 Z"/><path class="br" pathLength="1" d="M200 240 L290 150"/><circle class="dot" cx="200" cy="240" r="14"/><path class="br" pathLength="1" d="M80 285 h240"/><circle class="dot" cx="96" cy="200" r="8"/><circle class="dot" cx="304" cy="200" r="8"/></svg><div><span class="pill">Bab 12</span><h2>Batas pemakaian</h2><p class="kick">Lagi seru-serunya bikin, tiba-tiba “Anda telah mencapai batas”. Kenali kuotanya, biar kerja nggak mandek di tengah jalan.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Semua AI gratis ada jatahnya</h3>
+      <p class="prose">Jatahnya bisa berupa jumlah pesan, jumlah gambar, menit video, atau ukuran file. Biasanya terisi lagi setelah beberapa jam, besok, atau bulan depan.</p>
+      <p class="prose">Angka pastinya sengaja nggak kami tulis di sini, karena sering berubah dan beda tiap aplikasi. Cara paling jujur: lihat sendiri di menu pengaturan atau halaman harga aplikasinya.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Yang paling cepat menghabiskan jatah</h3>
+      <div class="tl">
+        <div class="lv top"><b>1</b><div><h4>Bikin video</h4><p>Paling mahal. Satu menit video bisa setara banyak sekali gambar.</p></div></div>
+        <div class="lv"><b>2</b><div><h4>Bikin gambar</h4><p>Apalagi kalau diulang-ulang karena prompt-nya kurang jelas.</p></div></div>
+        <div class="lv"><b>3</b><div><h4>File besar dan percakapan panjang</h4><p>Buku PDF tebal dan obrolan ratusan pesan bikin AI kerja lebih berat.</p></div></div>
+        <div class="lv"><b>4</b><div><h4>Tanya jawab pendek</h4><p>Paling hemat.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="blk rv" style="margin-top:40px"><span class="sub">Coba sendiri</span><h3>Meteran jatah sehari</h3><p class="prose">Ketuk kegiatan yang mau dikerjakan hari ini. Angkanya cuma ilustrasi untuk membandingkan, bukan angka resmi aplikasi mana pun.</p></div>
+  <div class="gauge rv" id="gauge"></div>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk rv">
+      <h3>AI juga bisa “lupa”</h3>
+      <p class="prose">Tiap percakapan punya batas ingatan. Kalau obrolannya sudah panjang sekali, detail di awal (misalnya kartu gaya atau nama kelas) mulai kabur. Tandanya: gaya gambar berubah sendiri, atau AI menanyakan hal yang sudah dijawab.</p>
+      <div class="mem" id="mem"></div>
+    </div>
+    <div class="blk rv">
+      <h3>Pindah ke percakapan baru tanpa mulai dari nol</h3>
+      <p class="prose">Sebelum ganti percakapan, minta catatan serah-terima. Tempel catatan itu di pesan pertama percakapan baru.</p>
+      <pre class="prompt" id="pSerah">Percakapan kita sudah panjang. Bikinkan catatan serah-terima supaya aku bisa lanjut di percakapan baru:
+1. Tujuan proyek dan untuk kelas berapa
+2. Kalimat gaya / kartu gaya yang kita pakai, lengkap
+3. Keputusan yang sudah disepakati
+4. Yang sudah selesai dan yang belum
+5. Langkah berikutnya
+
+Tulis ringkas, maksimal 200 kata.</pre>
+      <div class="row"><button class="btn" type="button" data-copy="#pSerah">Salin</button></div>
+    </div>
+    <div class="blk span rv">
+      <h3>Jurus hemat jatah</h3>
+      <div class="deck" data-deck><div class="track">
+        <article class="card"><span class="sub">1</span><h4>Matangkan di AI teks</h4><p class="ui small">Naskah, storyboard, dan prompt dibereskan dulu di chat biasa. Baru ke alat video atau gambar kalau sudah yakin.</p></article>
+        <article class="card"><span class="sub">2</span><h4>Satu pesan, semua revisi</h4><p class="ui small">Kumpulkan 3–4 perbaikan dalam satu pesan, jangan dicicil satu-satu.</p></article>
+        <article class="card"><span class="sub">3</span><h4>Kirim yang perlu saja</h4><p class="ui small">Daripada buku 200 halaman, potong bab yang dibahas. Lebih hemat, jawabannya juga lebih tepat.</p></article>
+        <article class="card"><span class="sub">4</span><h4>Gilir alat</h4><p class="ui small">Jatah satu aplikasi habis? Bawa kartu gaya dan catatan serah-terima ke aplikasi lain, lanjut di sana.</p></article>
+        <article class="card"><span class="sub">5</span><h4>Kerja berat di awal hari</h4><p class="ui small">Bikin video dan gambar pagi hari. Kalau jatah habis, sorenya masih bisa dipakai untuk teks.</p></article>
+        <article class="card"><span class="sub">6</span><h4>Coba gratis dulu</h4><p class="ui small">Sebelum langganan, pakai versi gratis dua minggu. Catat seberapa sering kena batas. Baru putuskan perlu bayar atau nggak.</p></article>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover c-tembaga" id="bab-13" data-nav="13 · Tantangan studio">
+  <div class="wrap"><svg class="art" viewBox="0 0 400 320" aria-hidden="true"><defs><filter id="rf15" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="15"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></defs><path class="cutfill" filter="url(#rf15)" d="M200 30 l38 78 l86 12 l-62 60 l15 86 l-77 -40 l-77 40 l15 -86 l-62 -60 l86 -12 z"/><path class="br" pathLength="1" d="M50 300 C110 270 150 300 210 280"/><circle class="dot" cx="340" cy="40" r="12"/></svg><div><span class="pill">Bab 13</span><h2>Tantangan studio</h2><p class="kick">Saatnya praktik. Pilih satu, kerjakan pakai alur studio, lalu nilai sendiri dengan rubrik.</p></div></div>
+</section>
+<section class="page wrap">
+  <div class="cols">
+    <div class="blk rv">
+      <h3>Pilih satu tantangan</h3>
+      <div class="deck" data-deck><div class="track">
+        <article class="card"><span class="sub">Tantangan A</span><h4>Video 2 menit</h4><p class="ui small">Satu konsep dari mapel yang diajar. Wajib: pola naskah 6 bagian, teks, satu jeda bertanya, gaya sesuai kartu gaya.</p></article>
+        <article class="card"><span class="sub">Tantangan B</span><h4>Game 3 level</h4><p class="ui small">Pakai resep game di Bab 5, minimal dua kali poles tampilan pakai referensi. Bagikan ke teman satu kelompok untuk dicoba.</p></article>
+        <article class="card"><span class="sub">Tantangan C</span><h4>Absen satu semester</h4><p class="ui small">Halaman absen + 20 pertanyaan pemanasan + QR yang siap dicetak. Uji coba dengan teman sebagai “murid”.</p></article>
+      </div></div>
+      <h3 style="margin-top:10px">Langkah kerja</h3>
+      <ol class="n">
+        <li>Cari 3 referensi, bikin kartu gaya (Bab 2).</li>
+        <li>Bedah gaya dan kunci kalimat gayanya (Bab 3).</li>
+        <li>Rakit prompt dari bab yang sesuai, kirim, cek.</li>
+        <li>Minta AI jadi kritikus, perbaiki 2 hal (Bab 9).</li>
+        <li>Ekspor dengan format yang benar (Bab 7).</li>
+        <li>Simpan sebagai paket produksi (Bab 8).</li>
+      </ol>
+    </div>
+    <div class="blk rv">
+      <h3>Rubrik nilai sendiri</h3>
+      <p class="ui small muted">1 = belum, 2 = lumayan, 3 = mantap.</p>
+      <div class="rub" id="rub"></div>
+      <div class="fb" id="rubOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PENUTUP ===================== -->
+<section class="page wrap" id="penutup" data-nav="Penutup">
+  <div class="phead rv"><span class="pill">Penutup</span><h2>Dari sini, tinggal jalan</h2><p class="lede">Modul 1 untuk dasar-dasarnya, modul 2 untuk naik kelas. Kalau lupa caranya, buka lagi halaman ini kapan saja.</p></div>
+  <div class="row rv"><a class="btn o" href="../">Buka lagi modul 1</a><a class="btn o" href="#sampul">Kembali ke atas</a></div>
+  <div class="cols" style="margin-top:40px">
+    <div class="blk rv">
+      <h3>Pesan terakhir</h3>
+      <p class="prose">AI bikin kerja kita lebih cepat, tapi yang bikin hasilnya <b>pas</b> buat murid kita tetap gurunya. Selera, pengalaman di kelas, dan kenal murid satu per satu itu nggak bisa diunggah ke AI mana pun.</p>
+    </div>
+    <div class="blk rv">
+      <h3>Langkah minggu ini</h3>
+      <ul class="b"><li>Bikin satu papan Pinterest untuk mapel yang diajar.</li><li>Bikin satu kartu gaya dan simpan di catatan HP.</li><li>Selesaikan satu tantangan dari Bab 13, pamerkan di grup WhatsApp pelatihan.</li></ul>
+    </div>
+  </div>
+</section>
+<footer class="wrap endnote">Studio Guru · Modul lanjutan Kelas Melek AI, Desember 2026. Simulasi aplikasi di halaman ini adalah ilustrasi, bukan tampilan resmi aplikasi mana pun. Nama alat disebut sebagai contoh, bukan iklan. Paket gratis dan harga alat AI bisa berubah sewaktu-waktu. Isian Bapak/Ibu cuma tersimpan di perangkat ini.</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+</body>
+</html>

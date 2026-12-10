@@ -1,0 +1,69 @@
+
+/* ===== Tambahan revisi matrikulasi (10 Des 2026) ===== */
+.cp{border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--r);background:var(--sheet);padding:20px 22px;display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){.cp{grid-template-columns:1.4fr 1fr}}
+.cp h3{margin:0 0 6px}
+.cp ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-family:var(--f-ui);font-size:.97rem;line-height:1.45}
+.cp dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:var(--f-ui);font-size:.92rem;align-content:start}
+.cp dt{font-weight:700;color:var(--ink-2)}
+.cp dd{margin:0}
+.cp .fasil{grid-column:1/-1}
+details.fasil{background:var(--code-bg);border-radius:12px;padding:10px 16px}
+details.fasil summary{cursor:pointer;font-family:var(--f-ui);font-weight:700;font-size:.92rem;list-style:none;display:flex;gap:8px;align-items:center}
+details.fasil summary::before{content:"▸";color:var(--accent)}
+details.fasil[open] summary::before{content:"▾"}
+details.fasil ol,details.fasil ul{margin:10px 0 4px;padding-left:1.3em;font-family:var(--f-ui);font-size:.92rem;line-height:1.5;display:flex;flex-direction:column;gap:4px}
+.siklus{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}
+.siklus div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sheet);display:flex;flex-direction:column;gap:4px}
+.siklus b{font-family:var(--f-display);font-weight:500;font-size:1.35rem;line-height:1.1}
+.siklus span{font-family:var(--f-ui);font-size:.86rem;color:var(--ink-2);line-height:1.4}
+.siklus i{font-style:normal;font-family:var(--f-ui);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cek{border:1px dashed var(--accent);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:14px;background:var(--sheet)}
+.cek .ck-q p{margin:0 0 8px;font-family:var(--f-ui);font-weight:600;font-size:.97rem;line-height:1.4}
+.cek .ck-o{display:flex;flex-wrap:wrap;gap:8px}
+.cek .ck-o button{font:inherit;font-family:var(--f-ui);font-size:.9rem;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.cek .ck-o button.ok{background:#DDEBD3;border-color:#4E8A3A;color:#1C1B18}
+.cek .ck-o button.no{background:#F4D9D2;border-color:#B5473A;color:#1C1B18}
+.cek .ck-x{margin:6px 0 0;font-family:var(--f-ui);font-size:.88rem;color:var(--ink-2)}
+.cek .ck-s{font-family:var(--f-ui);font-size:.85rem;font-weight:700;color:var(--accent)}
+.refl{font-family:var(--f-ui);font-size:.95rem}
+.refl textarea{width:100%;min-height:70px;box-sizing:border-box;margin-top:6px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink)}
+.tok{display:flex;flex-direction:column;gap:10px}
+.tok textarea{width:100%;min-height:110px;box-sizing:border-box;font:inherit;font-family:var(--f-ui);border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink)}
+.tok .tk-row{display:flex;flex-wrap:wrap;gap:10px}
+.tok .tk-row div{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--sheet)}
+.tok .tk-row b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.8rem;line-height:1}
+.tok .tk-row span{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-2)}
+.tok .tk-vis{font-family:var(--f-mono);font-size:.82rem;line-height:1.9;word-break:break-word}
+.tok .tk-vis span{padding:2px 1px;border-radius:3px}
+.tok .tk-vis span:nth-child(4n+1){background:#F3DFA2}.tok .tk-vis span:nth-child(4n+2){background:#CFE3C2}.tok .tk-vis span:nth-child(4n+3){background:#CFDDF0}.tok .tk-vis span:nth-child(4n){background:#EBCFD8}
+@media (prefers-color-scheme: dark){.tok .tk-vis span{color:#1C1B18}}
+.plan td,.plan th{vertical-align:top}
+.org{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.org button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.org button b{font-family:var(--f-ui);font-size:.95rem}
+.org button span{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-2);line-height:1.35}
+.org button i{font-style:normal;font-size:1.3rem}
+.org button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.org .boss{grid-column:1/-1;background:var(--code-bg)}
+.orgdet{margin-top:12px}
+.orgdet .k{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:var(--f-ui);font-size:.93rem;line-height:1.45}
+.orgdet .k>span:nth-child(odd){font-weight:700;color:var(--ink-2)}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.stg button{font:inherit;font-family:var(--f-ui);border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:12px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.stg button b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stg button span{font-size:.9rem;font-weight:600;line-height:1.25}
+.stg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stg button[aria-pressed="true"] b{color:var(--hl)}
+.stgdet{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--sheet);display:flex;flex-direction:column;gap:12px}
+.stgdet h4{margin:0;font-family:var(--f-display);font-weight:500;font-size:1.7rem;line-height:1.1}
+.stgdet .meta{display:flex;flex-wrap:wrap;gap:8px}
+.stgdet ul,.stgdet ol{margin:0;padding-left:1.3em;font-family:var(--f-ui);font-size:.94rem;line-height:1.5;display:flex;flex-direction:column;gap:4px}
+.stgdet .two{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:860px){.stgdet .two{grid-template-columns:1fr 1fr}}
+.analog td:first-child{font-weight:600}
+.gm .gmb{background:#F4F1EA;border-radius:4px 14px 14px 14px;padding:9px 12px;display:flex;flex-direction:column;gap:6px;max-width:100%}
+.gm .gmb table{border-collapse:collapse;font-size:12px;width:100%}
+.gm .gmb th,.gm .gmb td{border:1px solid #DDD8CC;padding:4px 6px;text-align:left}
+#vstg{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+#vstg button b{letter-spacing:.03em;overflow-wrap:anywhere}
