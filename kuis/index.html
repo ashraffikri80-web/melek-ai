@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Literasi Digital · Seminar Nasional 19 Desember 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F6F0;--sheet:#FFFDF8;--ink:#1C1B18;--ink2:#55514A;--line:#DCD6C9;--soga:#A9502F;--pandan:#748F66;--ok:#4F7A45;--okbg:#E2ECDB;--bad:#B5452F;--badbg:#F6DFD7;--kunyit:#D5A445}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--soga);font-size:15px}
+.top .n{font-family:"JetBrains Mono",monospace;color:var(--ink2)}
+.bar{height:8px;background:#E6E0D4;border-radius:4px;margin:12px 0 22px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pandan);transition:width .4s}
+h1{font-family:Newsreader,serif;font-weight:500;font-size:34px;line-height:1.1;margin:8px 0 12px}
+h2{font-family:Newsreader,serif;font-weight:500;font-size:26px;line-height:1.25;margin:0 0 20px}
+p{font-size:17px;line-height:1.5;color:var(--ink2)}
+button{font:inherit;cursor:pointer}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--sheet);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;font-size:18px;color:var(--ink)}
+.opt b{font-family:"JetBrains Mono",monospace;color:var(--ink2);font-weight:500}
+.opt:disabled{cursor:default}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{border-radius:16px;padding:16px 18px;margin:6px 0 16px;font-size:17px;line-height:1.45}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.bad strong{color:var(--bad)}
+.main{margin-top:auto;width:100%;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:16px;font-size:18px;font-weight:600}
+.timer{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink2)}
+.score{font-family:Newsreader,serif;font-size:96px;line-height:1;color:var(--soga);margin:16px 0}
+input{font:inherit;font-size:18px;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--sheet);margin:6px 0 18px}
+.review{list-style:none;padding:0;margin:0 0 20px}.review li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}.review li span{font-weight:700}
+.hide{display:none}
+</style></head><body><main id="app"></main>
+<script>
+const Q=[{"q": "Saat menyusun jawaban, model bahasa seperti ChatGPT pada dasarnya …", "o": ["Mencari jawaban di database", "Menebak token berikutnya berdasarkan peluang", "Menyalin halaman web teratas", "Meneruskan pertanyaan ke operator manusia"], "a": 1, "e": "Model menghitung peluang potongan kata (token) berikutnya, memilih satu, lalu mengulanginya sampai jawaban selesai."}, {"q": "Pertanyaan yang sama ditanyakan dua kali di aplikasi yang sama, jawabannya berbeda. Penyebab utamanya …", "o": ["Server sedang gangguan", "Kuota hampir habis", "Pengacakan berbobot saat memilih token", "Bahasa Indonesia kurang dikenali"], "a": 2, "e": "Model memilih token secara acak berbobot (diatur oleh temperature), sehingga jawaban bervariasi."}, {"q": "Dari enam lapis konteks, mana yang bisa diatur guru sekali dan terbawa ke setiap percakapan?", "o": ["Instruksi sistem dari pengembang", "Instruksi pribadi dan proyek", "Hasil pencarian web", "Pengacakan token"], "a": 1, "e": "Instruksi pribadi dan proyek diisi sekali; setiap percakapan baru otomatis membawanya."}, {"q": "Tugas mana yang paling layak memakai mode berpikir?", "o": ["Merapikan kalimat undangan", "Mencari ide permainan kelas", "Membuat kunci jawaban soal hitungan", "Menerjemahkan satu paragraf"], "a": 2, "e": "Mode berpikir menguraikan dan memeriksa ulang langkah, berguna untuk hitungan, kunci jawaban, dan analisis data."}, {"q": "Mengapa percakapan yang sangat panjang cepat menghabiskan kuota?", "o": ["AI menjadi lelah", "Model membaca ulang seluruh percakapan setiap kali menjawab", "Gambar disimpan otomatis", "Setiap jawaban dicek manusia"], "a": 1, "e": "Setiap giliran, seluruh riwayat dibaca ulang. Topik baru sebaiknya dibuka di percakapan baru."}, {"q": "Cara paling ampuh menangkap kunci jawaban yang salah pada soal buatan AI adalah …", "o": ["Memakai detektor tulisan AI", "Meminta AI lebih yakin", "Uji silang: AI lain menjawab tanpa melihat kunci", "Membuat prompt lebih panjang"], "a": 2, "e": "Bila AI kedua menjawab berbeda dari kunci, soal itu kemungkinan ambigu atau kuncinya salah."}, {"q": "Hasil detektor tulisan AI sebaiknya …", "o": ["Dijadikan bukti untuk memberi sanksi", "Tidak dijadikan bukti untuk menghukum", "Diumumkan di depan kelas", "Dipakai menggantikan penilaian guru"], "a": 1, "e": "Detektor tulisan AI tidak andal; OpenAI menghentikan alat pendeteksinya pada 2023 karena akurasinya rendah."}, {"q": "Bagian prompt yang membuat AI bekerja dari buku dan materi guru sendiri adalah …", "o": ["PERAN", "FORMAT", "BAHAN", "PERIKSA"], "a": 2, "e": "BAHAN berisi teks sumber yang diapit tanda kutip tiga, sehingga AI tidak mengandalkan ingatannya."}, {"q": "Data mana yang aman dimasukkan ke AI saat meminta analisis nilai?", "o": ["Nama lengkap beserta nilai", "NISN dan alamat", "Kode \"Siswa A, B, C\" dengan skor", "Foto kartu pelajar"], "a": 2, "e": "Gunakan kode anonim. Data pribadi peserta didik dilindungi UU No. 27 Tahun 2022."}, {"q": "Pada akun Gemini pribadi, fitur yang menggantikan Gems adalah …", "o": ["Canvas", "Skills", "NotebookLM", "Aplikasi terhubung"], "a": 1, "e": "Skills menggantikan Gems di akun pribadi sejak Desember 2026; akun Workspace pendidikan dijadwalkan Juni 2027."}];
+const T=20;let i=0,score=0,name='',answers=[],timer=null,left=T;
+const app=document.getElementById('app');
+function start(){app.innerHTML=`<div class="top"><span>Seminar Nasional · 19 Desember 2026</span></div>
+<h1>Kuis Literasi Digital: Belajar Cerdas di Era AI</h1>
+<p>Sepuluh soal dari materi pagi ini. Setiap soal punya waktu ${T} detik. Penjelasan muncul setelah Bapak dan Ibu menjawab.</p>
+<input id="nm" placeholder="Nama panggilan (boleh dikosongkan)" maxlength="30">
+<button class="main" id="go">Mulai kuis</button>`;
+document.getElementById('go').onclick=()=>{name=document.getElementById('nm').value.trim();show()}}
+function show(){const q=Q[i];left=T;
+app.innerHTML=`<div class="top"><span>Soal ${i+1} dari ${Q.length}</span><span class="timer" id="tm">${left} dtk</span></div>
+<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q.q}</h2>
+<div id="ops">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b>${o}</button>`).join('')}</div>
+<div id="fb"></div><button class="main hide" id="nx">${i+1<Q.length?'Soal berikutnya':'Lihat hasil'}</button>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+document.getElementById('nx').onclick=()=>{i++;i<Q.length?show():end()};
+clearInterval(timer);timer=setInterval(()=>{left--;const tm=document.getElementById('tm');if(tm)tm.textContent=left+' dtk';if(left<=0)pick(-1)},1000)}
+function pick(j){clearInterval(timer);const q=Q[i];const ok=j===q.a;if(ok)score++;answers.push(ok);
+app.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===j)b.classList.add('bad')});
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><strong>${ok?'Benar':(j<0?'Waktu habis':'Belum tepat')}</strong>${q.e}</div>`;
+document.getElementById('nx').classList.remove('hide');document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'end'})}
+function end(){const pct=Math.round(score/Q.length*100);
+const msg=pct>=80?'Luar biasa. Bapak dan Ibu siap memproduksi bahan ajar dengan AI.':pct>=50?'Sudah baik. Ulangi soal yang keliru untuk menguatkan pemahaman.':'Tidak apa-apa. Coba ulangi kuis ini sekali lagi.';
+app.innerHTML=`<div class="top"><span>Hasil${name?' · '+name.replace(/[<>&"]/g,''):''}</span></div>
+<div class="score">${score}/${Q.length}</div><p>${msg}</p>
+<ul class="review">${Q.map((q,k)=>`<li><span style="color:${answers[k]?'var(--ok)':'var(--bad)'}">${answers[k]?'Benar':'Keliru'}</span> · ${q.q}</li>`).join('')}</ul>
+<button class="main" id="again">Ulangi kuis</button>`;
+document.getElementById('again').onclick=()=>{i=0;score=0;answers=[];show()}}
+start();
+</script></body></html>
