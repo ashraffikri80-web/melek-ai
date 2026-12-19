@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penyusun Prompt · Kelas Melek AI</title>
+<meta name="description" content="Jawab sepuluh pertanyaan pemandu, prompt berkualitas tersusun otomatis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#F8F6F0; --sheet:#FFFDF8; --ink:#1C1B18; --ink2:#55514A; --line:#DCD6C9;
+  --soga:#A9502F; --pandan:#748F66; --lumut:#B3CABF; --kunyit:#D5A445; --night:#1F2A33;
+  --code:#EFEBE1; --code-ink:#2F4A26; --warn:#8A5A12;
+  --fd:"Newsreader",Georgia,serif; --fu:"Instrument Sans","Segoe UI",Roboto,Arial,sans-serif; --fm:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--fu); font-size:17px; line-height:1.55}
+header{background:var(--night); color:#F3EFE6; padding:40px 20px 36px}
+.wrap{max-width:1200px; margin:0 auto; padding:0 20px}
+header .wrap{padding:0}
+.eyebrow{font-weight:600; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--kunyit); margin:0 0 10px}
+h1{font-family:var(--fd); font-weight:500; font-size:clamp(34px,5vw,54px); line-height:1.05; margin:0}
+h1 i{color:var(--kunyit)}
+header p.lead{color:#C3CDD3; max-width:720px; margin:14px 0 0; font-size:18px}
+main{padding:28px 0 60px}
+.grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--sheet); border:1px solid var(--line); border-radius:16px; padding:22px}
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px}
+label.small{font-size:14px; font-weight:600; color:var(--ink2)}
+select,input[type=text],textarea{width:100%; font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+select{width:auto}
+textarea{min-height:64px; resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--soga); outline-offset:1px; border-color:transparent}
+.q{padding:14px 0; border-top:1px solid var(--line)}
+.q:first-of-type{border-top:none}
+.qhead{display:flex; gap:12px; align-items:baseline; margin-bottom:6px}
+.qn{font-family:var(--fd); font-style:italic; font-size:26px; color:var(--soga); line-height:1; min-width:28px}
+.qt{font-weight:600}
+.tag{margin-left:auto; font-family:var(--fm); font-size:12px; color:var(--pandan); white-space:nowrap}
+.hint{font-size:14px; color:var(--ink2); margin:6px 0 0 40px}
+.q textarea,.q input{margin-left:40px; width:calc(100% - 40px)}
+.tip{font-size:14px; color:var(--warn); margin:6px 0 0 40px; display:none}
+.tip.show{display:block}
+.group{font-family:var(--fd); font-size:22px; margin:18px 0 4px}
+.group:first-child{margin-top:0}
+button{font:inherit; font-weight:600; border-radius:999px; padding:9px 16px; border:1px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer}
+button.primary{background:var(--soga); border-color:var(--soga); color:#FBF3EC}
+button:hover{filter:brightness(.95)}
+.out{position:sticky; top:16px}
+.outhead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px}
+.outhead h2{font-family:var(--fd); font-weight:500; font-size:28px; margin:0}
+.meter{font-size:14px; color:var(--ink2)}
+.bar{height:6px; background:var(--code); border-radius:6px; overflow:hidden; margin:8px 0 14px}
+.bar span{display:block; height:100%; width:0; background:var(--pandan); transition:width .2s}
+pre{font-family:var(--fm); font-size:14px; line-height:1.6; background:var(--code); color:var(--ink); padding:18px; border-radius:12px; white-space:pre-wrap; word-wrap:break-word; margin:0; min-height:240px; max-height:62vh; overflow:auto}
+pre .h{color:var(--soga); font-weight:600}
+.opts{display:flex; flex-direction:column; gap:8px; margin:14px 0; font-size:15px}
+.opts label{display:flex; gap:8px; align-items:flex-start}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.note{font-size:14px; color:var(--ink2); margin:14px 0 0}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--night); color:#F3EFE6; padding:10px 18px; border-radius:999px; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none}
+.toast.show{opacity:1}
+footer{font-size:14px; color:var(--ink2); padding:0 0 40px}
+footer a{color:var(--soga)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Kelas Melek AI · alat bantu</p>
+<h1>Penyusun <i>Prompt</i></h1>
+<p class="lead">Jawab sepuluh pertanyaan pemandu. Setiap jawaban otomatis menjadi satu bagian prompt yang terstruktur, siap disalin ke ChatGPT, Gemini, Claude, atau Meta AI.</p>
+</div></header>
+
+<main class="wrap">
+<div class="grid">
+<section class="panel" aria-label="Pertanyaan pemandu">
+<div class="toolbar">
+<label class="small" for="preset">Contoh jawaban:</label>
+<select id="preset">
+<option value="">Pilih jenis pekerjaan</option>
+<option value="soal">Soal asesmen</option>
+<option value="modul">Modul ajar</option>
+<option value="rubrik">Rubrik penilaian</option>
+<option value="umpan">Umpan balik tulisan</option>
+<option value="bacaan">Bacaan berjenjang</option>
+</select>
+<button type="button" id="fill">Isi contoh</button>
+<button type="button" id="clear">Kosongkan</button>
+</div>
+<div id="qs"></div>
+</section>
+
+<section class="panel out" aria-label="Prompt hasil">
+<div class="outhead"><h2>Prompt Anda</h2><span class="meter" id="meter">0 dari 10 terjawab</span></div>
+<div class="bar"><span id="barfill"></span></div>
+<pre id="out" aria-live="polite"></pre>
+<div class="opts">
+<label><input type="checkbox" id="askback" checked> Minta AI bertanya dulu bila ada informasi yang kurang</label>
+<label><input type="checkbox" id="stepwise"> Kerjakan bertahap: tampilkan kerangka dulu, tunggu persetujuan</label>
+<label><input type="checkbox" id="interview"> Mode wawancara: AI yang mengajukan pertanyaan, bukan saya yang mengisi</label>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="copy">Salin prompt</button>
+<button type="button" id="dl">Unduh .txt</button>
+</div>
+<p class="note">Jangan menulis data pribadi peserta didik (nama lengkap bersama nilai, NIK, NISN, alamat). Gunakan “Siswa A”, “Siswa B”. Jawaban hanya tersimpan di perangkat ini.</p>
+</section>
+</div>
+</main>
+<footer class="wrap">Bagian dari <a href="../">Kelas Melek AI</a> · <a href="../lanjutan/">Studio Guru</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const Q=[
+ {g:"Memahami kebutuhan"},
+ {id:"peran",tag:"PERAN",t:"Keahlian apa yang harus dimiliki AI untuk tugas ini?",h:"Sebutkan bidang, jenjang, dan pengalaman.",ph:"Guru IPA MTs yang berpengalaman menyusun asesmen"},
+ {id:"tugas",tag:"TUGAS",t:"Hasil akhir apa yang Anda butuhkan, dalam satu kalimat?",h:"Mulai dengan kata kerja: buatkan, susun, tulis ulang, nilai.",ph:"Buatkan soal pilihan ganda tentang fotosintesis"},
+ {id:"sasaran",tag:"KONTEKS",t:"Siapa pemakai hasilnya, dan bagaimana kemampuannya?",h:"Kelas, jumlah, kemampuan awal, kebutuhan khusus.",ph:"Kelas 7, 32 peserta didik, sebagian masih lambat membaca"},
+ {id:"tujuan",tag:"KONTEKS",t:"Untuk apa hasil ini dipakai, dan capaian apa yang dituju?",h:"Situasi pemakaian dan tujuan pembelajaran.",ph:"Asesmen formatif akhir bab; peserta didik mampu menjelaskan proses fotosintesis"},
+ {id:"bahan",tag:"BAHAN",t:"Bahan apa yang wajib dipakai AI?",h:"Tempel teks, materi, atau data. Kosongkan bila tidak ada.",ph:"Tempel teks bacaan dari buku siswa di sini",area:1},
+ {g:"Menentukan mutu"},
+ {id:"jumlah",tag:"ATURAN",t:"Berapa banyak dan seberapa panjang?",h:"Gunakan angka, bukan kata sifat.",ph:"10 soal, setiap soal paling banyak 40 kata",num:1},
+ {id:"batas",tag:"ATURAN",t:"Apa yang wajib ada, dan apa yang dilarang?",h:"Pisahkan dengan titik koma.",ph:"Wajib 3 soal penalaran; dilarang pilihan “semua benar”"},
+ {id:"contoh",tag:"CONTOH",t:"Seperti apa satu contoh hasil yang Anda anggap baik?",h:"Tempel satu contoh buatan Anda sendiri.",ph:"Tempel satu soal yang menurut Anda sudah baik",area:1},
+ {id:"format",tag:"FORMAT",t:"Dalam bentuk apa hasilnya disajikan?",h:"Tabel, daftar bernomor, paragraf, kolom apa saja.",ph:"Tabel: nomor, soal, pilihan A–D, kunci, pembahasan"},
+ {id:"periksa",tag:"PERIKSA",t:"Bagaimana Anda menilai hasilnya sudah benar?",h:"Kriteria yang harus dicek AI sebelum menjawab.",ph:"Kunci tidak ambigu; pengecoh masuk akal; bahasa sesuai kelas 7"}
+];
+const P={
+ soal:{peran:"Guru IPA MTs yang berpengalaman menyusun asesmen",tugas:"Buatkan soal pilihan ganda tentang fotosintesis",sasaran:"Kelas 7, 32 peserta didik, sebagian masih lambat membaca teks panjang",tujuan:"Asesmen formatif akhir bab; peserta didik mampu menjelaskan bahan, tempat, dan hasil fotosintesis",bahan:"",jumlah:"10 soal, setiap soal paling banyak 40 kata",batas:"Wajib 3 soal penalaran yang dikaitkan dengan kehidupan di Tinambung; dilarang pilihan “semua benar” atau “semua salah”",contoh:"",format:"Tabel: nomor, soal, pilihan A–D, kunci, pembahasan singkat",periksa:"Kunci tidak ambigu; pengecoh masuk akal; bahasa sesuai kelas 7"},
+ modul:{peran:"Guru Matematika MTs yang memahami Kurikulum Merdeka dan pembelajaran berdiferensiasi",tugas:"Susun modul ajar tentang perbandingan senilai",sasaran:"Kelas 7, 30 peserta didik dengan kemampuan beragam; tersedia proyektor, tidak ada laboratorium komputer",tujuan:"Peserta didik mampu menyelesaikan masalah perbandingan senilai dari kehidupan sehari-hari",bahan:"",jumlah:"2 JP (2 × 40 menit)",batas:"Wajib memuat kegiatan pembuka, inti, penutup, dan asesmen; wajib memakai konteks pasar atau nelayan setempat; dilarang kegiatan yang memerlukan internet",contoh:"",format:"Judul bagian bernomor; kegiatan inti dalam tabel: waktu, kegiatan guru, kegiatan peserta didik",periksa:"Alokasi waktu berjumlah tepat 80 menit; tujuan, kegiatan, dan asesmen saling sesuai"},
+ rubrik:{peran:"Guru Bahasa Indonesia MTs yang berpengalaman menilai tulisan",tugas:"Buatkan rubrik penilaian untuk teks deskripsi",sasaran:"Peserta didik kelas 8",tujuan:"Menilai tugas menulis teks deskripsi tentang tempat wisata di daerah sendiri",bahan:"",jumlah:"4 kriteria, 4 tingkat capaian",batas:"Wajib memuat struktur, pilihan kata, ejaan, dan kekayaan detail; deskriptor harus dapat diamati, bukan kata umum seperti “baik” atau “kurang”",contoh:"",format:"Tabel: kriteria pada baris, tingkat capaian 1–4 pada kolom, disertai skor",periksa:"Setiap deskriptor berbeda jelas antartingkat; total skor maksimum disebutkan"},
+ umpan:{peran:"Guru pembimbing menulis yang ramah dan teliti",tugas:"Berikan umpan balik untuk karangan peserta didik",sasaran:"Siswa A, kelas 9, sedang belajar menulis teks eksposisi",tujuan:"Membantu siswa memperbaiki tulisannya sendiri pada draf kedua",bahan:"Tempel karangan di sini, tanpa nama siswa",jumlah:"3 kekuatan dan 3 saran perbaikan, masing-masing paling banyak 2 kalimat",batas:"Wajib memakai bahasa yang menyemangati; dilarang menulis ulang karangan untuk siswa",contoh:"",format:"Dua daftar bernomor: Kekuatan, lalu Saran perbaikan",periksa:"Setiap saran menunjuk kalimat atau paragraf tertentu dan dapat langsung dikerjakan siswa"},
+ bacaan:{peran:"Penulis bahan bacaan anak yang memahami jenjang kemampuan membaca",tugas:"Tulis ulang bacaan berikut dalam dua tingkat kesulitan",sasaran:"Kelas 7; sebagian pembaca pemula, sebagian pembaca lancar",tujuan:"Semua peserta didik dapat memahami isi yang sama sesuai kemampuan membacanya",bahan:"Tempel bacaan asli di sini",jumlah:"Versi pemula paling banyak 150 kata; versi lancar paling banyak 250 kata",batas:"Wajib mempertahankan semua fakta penting; dilarang menambah informasi baru",contoh:"",format:"Dua bagian berjudul “Versi pemula” dan “Versi lancar”, lalu 3 pertanyaan pemahaman untuk keduanya",periksa:"Isi kedua versi setara; kalimat versi pemula pendek dan memakai kata sehari-hari"}
+};
+const KEY="melekai-penyusun-v1";
+const qs=document.getElementById("qs"), out=document.getElementById("out");
+const st=JSON.parse(localStorage.getItem(KEY)||"{}");
+Q.forEach((q,i)=>{
+ if(q.g){const h=document.createElement("h3");h.className="group";h.textContent=q.g;qs.appendChild(h);return;}
+ const n=Q.slice(0,i+1).filter(x=>x.id).length;
+ const d=document.createElement("div");d.className="q";
+ const f=q.area?"textarea":"input";
+ d.innerHTML=`<div class="qhead"><span class="qn">${n}</span><label class="qt" for="${q.id}">${q.t}</label><span class="tag">${q.tag}</span></div>`+
+  `<${f} id="${q.id}" ${q.area?'rows="3"':'type="text"'} placeholder="${q.ph.replace(/"/g,"&quot;")}"></${f}>`+
+  `<p class="hint">${q.h}</p><p class="tip" id="tip-${q.id}"></p>`;
+ qs.appendChild(d);
+ const el=d.querySelector(f);el.value=st[q.id]||"";el.addEventListener("input",render);
+});
+["askback","stepwise","interview"].forEach(id=>{const el=document.getElementById(id);if(st["_"+id]!==undefined)el.checked=st["_"+id];el.addEventListener("change",render);});
+const v=id=>document.getElementById(id).value.trim();
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function build(){
+ const o={};Q.filter(q=>q.id).forEach(q=>o[q.id]=v(q.id));
+ if(document.getElementById("interview").checked){
+  const jenis=o.tugas||"[jenis hasil, misalnya soal ulangan]";
+  return [["",`Hasil yang saya perlukan: ${jenis.replace(/\.$/,"")}.`],["","Sebelum mengerjakan, wawancarai saya dengan satu pertanyaan setiap kali tentang: keahlian yang Kamu perlukan, hasil akhir, sasaran, tujuan, bahan, jumlah dan panjang, batasan, contoh, format, dan kriteria keberhasilan. Tunggu jawaban saya setiap kali."],["","Setelah semuanya terjawab, susun prompt lengkap dengan judul bagian PERAN, TUGAS, KONTEKS, BAHAN, ATURAN, CONTOH, FORMAT, dan PERIKSA. Tampilkan prompt itu dan tanyakan apakah ada yang perlu diubah sebelum Kamu menjalankannya."]];
+ }
+ const s=[];
+ if(o.peran)s.push(["### PERAN","Kamu adalah "+lc(o.peran.replace(/^kamu adalah\s*/i,"")).replace(/\.$/,"")+"."]);
+ if(o.tugas)s.push(["### TUGAS",o.tugas.replace(/\.$/,"")+"."]);
+ const k=[];if(o.sasaran)k.push("Sasaran: "+o.sasaran.replace(/\.$/,"")+".");if(o.tujuan)k.push("Tujuan: "+o.tujuan.replace(/\.$/,"")+".");
+ if(k.length)s.push(["### KONTEKS",k.join("\n")]);
+ if(o.bahan)s.push(["### BAHAN","Gunakan hanya bahan di antara tanda petik tiga berikut.\n\"\"\"\n"+o.bahan+"\n\"\"\""]);
+ const a=[];if(o.jumlah)a.push("- "+o.jumlah.replace(/\.$/,"")+".");if(o.batas)o.batas.split(/;\s*/).filter(Boolean).forEach(x=>a.push("- "+x.charAt(0).toUpperCase()+x.slice(1).replace(/\.$/,"")+"."));
+ if(a.length)s.push(["### ATURAN",a.join("\n")]);
+ if(o.contoh)s.push(["### CONTOH","Ikuti gaya dan tingkat kesulitan contoh berikut, tetapi jangan menyalin isinya.\n\"\"\"\n"+o.contoh+"\n\"\"\""]);
+ if(o.format)s.push(["### FORMAT",o.format.replace(/\.$/,"")+"."]);
+ const p=[];if(o.periksa)p.push("Sebelum menjawab, periksa bahwa "+lc(o.periksa).replace(/\.$/,"")+".");
+ if(document.getElementById("askback").checked)p.push("Jika ada informasi penting yang kurang, ajukan pertanyaan kepada saya lebih dulu, paling banyak 3 pertanyaan.");
+ if(document.getElementById("stepwise").checked)p.push("Kerjakan bertahap: tampilkan kerangkanya dulu dan tunggu persetujuan saya sebelum menulis isi lengkap.");
+ if(p.length)s.push(["### PERIKSA",p.join("\n")]);
+ return s;
+}
+const toText=s=>s.map(([h,b])=>h?h+"\n"+b:b).join("\n\n");
+function render(){
+ const s=build();
+ out.innerHTML=s.length?s.map(([h,b])=>(h?`<span class="h">${h}</span>\n`:"")+esc(b)).join("\n\n"):'<span style="color:var(--ink2)">Prompt akan tersusun di sini saat Anda mulai menjawab.</span>';
+ const ids=Q.filter(q=>q.id).map(q=>q.id), n=ids.filter(id=>v(id)).length;
+ document.getElementById("meter").textContent=n+" dari 10 terjawab";
+ document.getElementById("barfill").style.width=(n*10)+"%";
+ const tj=document.getElementById("tip-jumlah");const j=v("jumlah");
+ tj.textContent="Belum ada angka. Tuliskan jumlah atau batas panjang dengan angka agar hasilnya terukur.";tj.classList.toggle("show",!!j&&!/\d/.test(j));
+ const tp=document.getElementById("tip-peran");const pr=v("peran");
+ tp.textContent="Peran masih terlalu umum. Tambahkan bidang, jenjang, atau pengalaman.";tp.classList.toggle("show",!!pr&&pr.split(/\s+/).length<3);
+ const save={};ids.forEach(id=>save[id]=document.getElementById(id).value);["askback","stepwise","interview"].forEach(id=>save["_"+id]=document.getElementById(id).checked);
+ localStorage.setItem(KEY,JSON.stringify(save));
+}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+document.getElementById("fill").onclick=()=>{const p=P[document.getElementById("preset").value];if(!p){toast("Pilih jenis pekerjaan dulu");return;}Object.entries(p).forEach(([k,x])=>document.getElementById(k).value=x);render();toast("Contoh jawaban terisi; silakan sesuaikan");};
+document.getElementById("clear").onclick=()=>{Q.filter(q=>q.id).forEach(q=>document.getElementById(q.id).value="");render();};
+document.getElementById("copy").onclick=async()=>{const t=toText(build());if(!t){toast("Isi minimal satu pertanyaan");return;}
+ try{await navigator.clipboard.writeText(t);toast("Prompt tersalin");}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Prompt tersalin");}};
+document.getElementById("dl").onclick=()=>{const t=toText(build());const b=new Blob([t],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="prompt.txt";a.click();URL.revokeObjectURL(a.href);};
+render();
+</script>
+</body>
+</html>
