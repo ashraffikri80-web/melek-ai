@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Literasi Digital: Cara Kerja, Manfaat, dan Risiko AI dalam Pembelajaran</title>
+<title>Cara Kerja, Manfaat, dan Risiko AI dalam Pembelajaran</title>
 <style>@font-face {
   font-family: 'Fraunces';
   font-style: italic;
@@ -84,161 +84,202 @@
 <link rel="stylesheet" href="deck.css">
 <style>
 /* cover */
-#s-cover{display:none;padding:0}
-#s-cover.on{display:grid;grid-template-columns:1.25fr 1fr}
-.cv-l{padding:110px 0 90px 120px;display:flex;flex-direction:column;justify-content:space-between}
-.cv-l h1{font-size:112px}
-.cv-l h1 em{color:var(--cyan)}
-.cv-tag{display:flex;gap:14px;margin-top:34px}
-.cv-tag span{padding:10px 22px;border:1px solid var(--line);border-radius:99px;font-size:24px;color:#cfe3ef;background:#0d2436}
-.cv-who{font-size:30px;line-height:1.45}
-.cv-who b{font-size:38px;display:block}
-.cv-who span{color:var(--mute);font-size:24px}
-.cv-r{position:relative;overflow:hidden}
-.orbit{position:absolute;border:1px solid #23506e;border-radius:50%}
-.cv-r .q{position:absolute;padding:18px 24px;border-radius:18px;background:#10293ccc;border:1px solid var(--line);font-size:24px;line-height:1.35;max-width:430px;backdrop-filter:blur(4px)}
+#s-cover{padding:0}
+#s-cover.on{display:grid;grid-template-columns:1.12fr 1fr}
+.cv-l{padding:96px 40px 84px 120px;display:flex;flex-direction:column;justify-content:space-between}
+.cv-ev{font-size:25px;color:var(--mute);line-height:1.5}
+.cv-ev b{color:var(--ink);font-weight:700}
+.cv-l h1{font-size:104px;margin-top:34px}
+.cv-l h1 em{font-style:italic;color:var(--org)}
+.cv-tag{display:flex;gap:12px;margin-top:38px}
+.cv-tag span{padding:10px 22px;border-radius:99px;font-size:23px;font-weight:600;background:var(--pale);color:var(--blue)}
+.cv-who b{font-family:var(--serif);font-weight:600;font-size:40px;display:block}
+.cv-who span{display:block;color:var(--mute);font-size:23px;margin-top:6px}
+.cv-r{position:relative;background:linear-gradient(160deg,#eef3f9,#f6efe7);overflow:hidden}
+.cv-r .ph{position:absolute;width:640px;border-radius:20px;overflow:hidden;border:8px solid #fff;box-shadow:0 40px 70px -40px #14233a88}
+.cv-r .ph img{display:block;width:100%}
+.cv-r .cap{position:absolute;font:600 18px var(--sans);color:var(--blue);background:#fff;padding:8px 14px;border-radius:10px;box-shadow:0 10px 24px -14px #14233a66}
 /* tantangan */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
-.grid4 .card{min-height:560px;display:flex;flex-direction:column}
-.grid4 .n{font-family:var(--serif);font-size:72px;color:#2f6283;line-height:1}
-.grid4 h3{font-size:34px;line-height:1.2;margin:18px 0 14px}
-.grid4 p{font-size:26px;line-height:1.5;color:#c4d6e3}
-.strip{margin-top:28px;display:flex;gap:26px;align-items:center;padding:26px 34px;border-radius:22px;background:#2a1f10;border:1px solid #6b5020}
-.strip b{color:var(--gold);font-size:26px;flex:none}
-.strip span{font-size:25px;line-height:1.45;color:#f3e4c4}
-/* tabel positif negatif */
-table.pn{width:100%;border-collapse:separate;border-spacing:0 12px;margin-top:30px}
-.pn th{font-size:23px;text-align:left;color:var(--mute);font-weight:600;padding:0 22px}
-.pn td{background:#10283b;padding:30px 24px;font-size:26px;line-height:1.4;vertical-align:top}
-.pn td:first-child{border-radius:16px 0 0 16px;font-weight:700;font-size:28px;width:220px}
-.pn td:last-child{border-radius:0 16px 16px 0;background:#0f3346;color:#eafaff;border-left:4px solid var(--cyan)}
-.pn td.pos{color:#bfe8b6} .pn td.neg{color:#ffc3b8}
-/* video slides */
-.vwrap{display:grid;grid-template-columns:1fr 330px;gap:30px;margin-top:26px}
-.vbox{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.t4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.t4 .card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.t4 .top{padding:30px 30px 24px}
+.t4 .ic{width:64px;height:64px;border-radius:18px;background:var(--pale);display:flex;align-items:center;justify-content:center}
+.t4 h3{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.12;margin:22px 0 14px}
+.t4 p{font-size:26px;line-height:1.5;color:var(--body)}
+.t4 .act{margin-top:auto;background:var(--leafpale);padding:22px 30px 26px;border-top:1px solid #d4eadc}
+.t4 .act b{display:block;font-size:18px;letter-spacing:.02em;color:var(--leaf);margin-bottom:6px}
+.t4 .act span{font-size:24px;line-height:1.45;color:#1f4d35}
+/* positif negatif */
+.pn{display:grid;grid-template-columns:560px 1fr;gap:34px;margin-top:30px}
+.study h3{font-size:25px;line-height:1.3}
+.study .src{margin-top:12px}
+table.mx{width:100%;border-collapse:separate;border-spacing:0 12px;margin-top:-12px}
+.mx th{font-size:19px;text-align:left;color:var(--mute);font-weight:700;padding:0 18px 0}
+.mx td{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 18px;font-size:21px;line-height:1.4;vertical-align:top;color:var(--body)}
+.mx td:first-child{border-left:1px solid var(--line);border-radius:16px 0 0 16px;font-weight:800;color:var(--ink);font-size:22px;width:150px}
+.mx td:last-child{border-right:1px solid var(--line);border-radius:0 16px 16px 0}
+.mx td.p{color:#1f6b45} .mx td.n{color:#a3401a}
+.mx td.a{background:var(--pale);color:#173a66;font-weight:600}
+.mx .s{display:block;font-family:var(--mono);font-size:13.5px;color:#8a909b;margin-top:8px;font-weight:400}
+/* video */
+.vrow{display:grid;grid-template-columns:1fr 330px;gap:34px;margin-top:26px;align-items:start}
+.vbox{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:16/9;box-shadow:0 30px 60px -40px #14233a66}
 .vbox video{width:100%;height:100%;display:block}
-.chap{display:flex;flex-direction:column;gap:10px}
-.chap button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#0f2638;border:1px solid var(--line);font-size:21px;color:#d5e5f0}
-.chap button i{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--cyan);min-width:52px}
-.chap button.cur{background:#123c52;border-color:var(--cyan)}
-.vh{display:flex;align-items:baseline;justify-content:space-between}
-/* assistant ladder */
-.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px;align-items:end}
-.lv{border-radius:24px;padding:28px 28px;background:#10283b;border:1px solid var(--line);position:relative}
-.lv .k{font-family:var(--mono);font-size:18px;color:var(--cyan)}
-.lv h3{font-family:var(--serif);font-size:40px;font-weight:600;margin:8px 0 12px}
-.lv p{font-size:22px;line-height:1.45;color:#c8d9e5}
-.lv .ex{margin-top:16px;padding:14px 16px;border-radius:12px;background:#0a1d2c;font-size:19px;line-height:1.4;color:#a9c6d8;font-family:var(--mono)}
-.behind{margin-top:34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:24px}
-.behind b{color:var(--gold);margin-right:8px}
-.behind span{padding:10px 18px;border-radius:12px;background:#0f2a3e;border:1px solid var(--line)}
-.behind i{color:#4f7c99;font-style:normal}
+.vside{display:flex;flex-direction:column;gap:12px}
+.vside div{padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:21px;line-height:1.35}
+.vside div b{display:block;font-size:17px;color:var(--org);margin-bottom:3px}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.vhead .src{text-align:right}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:auto;align-items:end}
+.lv{border-radius:24px;padding:28px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -38px #14233a55}
+.lv .k{font-family:var(--mono);font-size:17px;color:var(--sky)}
+.lv h3{font-family:var(--serif);font-size:42px;font-weight:600;margin:6px 0 12px}
+.lv p{font-size:22px;line-height:1.45;color:var(--body)}
+.lv .ex{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:18.5px;line-height:1.45;color:#384658;font-family:var(--mono)}
+.lv.top{background:var(--blue);border-color:var(--blue)} .lv.top *{color:#fff!important} .lv.top .ex{background:#ffffff1f}
+.behind{margin-top:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:23px}
+.behind b{margin-right:6px}
+.behind span{padding:10px 18px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.behind i{color:#9aa3af;font-style:normal}
 /* agent */
-.ag{display:grid;grid-template-columns:760px 1fr;gap:50px;margin-top:30px}
-.diag{position:relative;height:760px}
-.dn{position:absolute;width:230px;padding:18px;border-radius:18px;background:#12304a;border:2px solid var(--line);text-align:center;font-size:23px;font-weight:700}
+.ag{display:grid;grid-template-columns:760px 1fr;gap:50px;margin-top:24px}
+.diag{position:relative;height:780px}
+.dn{position:absolute;width:230px;padding:18px;border-radius:18px;background:#fff;border:2px solid var(--line);text-align:center;font-size:23px;font-weight:700}
 .dn small{display:block;font-size:17px;color:var(--mute);font-weight:500;margin-top:4px}
-.dn.o{background:#0e3b4f;border-color:var(--cyan);width:270px}
-.dn.h{background:#2a1f10;border-color:#8a6420}
-.tool{position:absolute;font-family:var(--mono);font-size:16px;padding:6px 12px;border-radius:8px;background:#0a1d2c;border:1px dashed #2f5878;color:#8fb6cc}
-.qa{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.qa div{background:#10283b;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
-.qa b{display:block;font-size:24px;color:var(--cyan);margin-bottom:8px}
-.qa span{font-size:21px;line-height:1.45;color:#d2e1ec}
+.dn.o{background:var(--blue);border-color:var(--blue);color:#fff;width:270px}.dn.o small{color:#cfe0f3}
+.dn.h{background:var(--orgpale);border-color:var(--org)}
+.tool{position:absolute;font-family:var(--mono);font-size:16px;padding:6px 12px;border-radius:8px;background:var(--soft);border:1px dashed #c9c3b5;color:#5b6472}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+.qa div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.qa b{display:block;font-size:24px;color:var(--blue);margin-bottom:8px}
+.qa span{font-size:21px;line-height:1.45;color:var(--body)}
 /* graph */
 .gwrap{display:grid;grid-template-columns:1180px 1fr;gap:40px;margin-top:20px}
-.gbox{position:relative;height:800px;background:#0c2030;border:1px solid var(--line);border-radius:24px}
-.gbox .ax{position:absolute;background:#d7e6f0}
-.gbox .lab{position:absolute;font-family:var(--serif);font-size:28px;color:#dbe9f2}
+.gbox{position:relative;height:800px;background:#fff;border:1px solid var(--line);border-radius:24px}
+.gbox .ax{position:absolute;background:var(--ink)}
+.gbox .lab{position:absolute;font-family:var(--serif);font-size:28px;color:var(--ink)}
 .gq{position:absolute;width:41%;height:40%;border-radius:18px;transition:background .4s}
-.gq:hover{background:#48d3e812}
+.gq:hover{background:#3b82c40d}
 .pt{position:absolute;transform:translate(-50%,-50%);font-size:25px;line-height:1.3;text-align:center;transition:opacity .5s,transform .5s;font-style:italic;font-family:var(--serif)}
-.pt.mit{color:#8fb0e0}
-.pt.kita{color:var(--gold);font-style:normal;font-family:var(--sans);font-weight:600;font-size:23px}
+.pt.mit{color:var(--blue)}
+.pt.kita{color:#b4532f;font-style:normal;font-family:var(--sans);font-weight:600;font-size:23px}
 .gbox.mode-mit .pt.kita,.gbox.mode-kita .pt.mit{opacity:0;transform:translate(-50%,-30%)}
 .tog{display:flex;gap:10px;margin-bottom:20px}
-.tog button{all:unset;cursor:pointer;padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-size:21px;color:#cfe0ec;background:#0f2638}
-.tog button.on{background:#123c52;border-color:var(--cyan);color:#fff}
+.tog button{all:unset;cursor:pointer;padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-size:21px;color:var(--body);background:#fff}
+.tog button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .gread{display:flex;flex-direction:column;gap:18px}
 .gread .card{padding:24px 26px}
 .gread h3{font-size:26px;margin-bottom:8px}
-.gread p{font-size:21px;line-height:1.5;color:#c8d9e5}
-/* workflow */
-.wf{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:34px}
-.wf .shot{height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.gread p{font-size:21px;line-height:1.5;color:var(--body)}
+/* workflow MIT */
+.wf{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:30px}
+.wf .shot{height:290px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
 .wf .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .wf h3{font-size:26px;margin:18px 0 8px}
-.wf p{font-size:20.5px;line-height:1.5;color:#c8d9e5}
-.wf .k{font-family:var(--mono);font-size:17px;color:var(--cyan);margin-top:14px}
-.flow{display:flex;gap:0;margin-top:34px;align-items:stretch}
-.flow div{flex:1;padding:20px 22px;font-size:23px;font-weight:600;background:#10283b;border:1px solid var(--line);position:relative;text-align:center}
+.wf p{font-size:20.5px;line-height:1.5;color:var(--body)}
+.wf .k{font-size:18px;color:#b4532f;margin-top:12px;font-weight:600}
+.flow{display:flex;margin-top:auto;align-items:stretch}
+.flow div{flex:1;padding:20px 22px;font-size:23px;font-weight:700;background:#fff;border:1px solid var(--line);text-align:center}
 .flow div:first-child{border-radius:16px 0 0 16px}.flow div:last-child{border-radius:0 16px 16px 0}
-.flow div.hum{background:#2a1f10;border-color:#6b5020;color:var(--gold)}
+.flow div.hum{background:var(--orgpale);border-color:#f0c9b6;color:#a3401a}
 .flow small{display:block;font-weight:400;font-size:17px;color:var(--mute);margin-top:4px}
 /* reels */
-.reels{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:30px}
-.reel{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#173d58,#0b1e2e 60%,#2b1f3d);display:block;text-decoration:none}
+.reels{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin:auto 0}
+.reel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;display:block;text-decoration:none;box-shadow:0 30px 60px -36px #14233a88}
 .reel .thumb{position:absolute;inset:0;background-size:cover;background-position:center}
-.reel .ov{position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 45%)}
-.reel .play{position:absolute;left:50%;top:44%;width:92px;height:92px;margin:-46px;border-radius:50%;background:#fff2;border:2px solid #fffa;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;backdrop-filter:blur(6px)}
-.reel .meta{position:absolute;left:18px;right:18px;bottom:16px}
-.reel .meta b{display:block;font-size:24px;color:#fff}
-.reel .meta span{font-family:var(--mono);font-size:14px;color:#cfe0ec}
-.reel .ig{position:absolute;left:16px;top:14px;font-size:16px;color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}
-.reel .drop{position:absolute;right:12px;top:12px;font-size:13px;color:#cfe0ec;opacity:0;transition:.2s;background:#0009;padding:4px 8px;border-radius:6px}
-.reel:hover .drop{opacity:1}
-.reel.dragover{outline:3px dashed var(--cyan)}
-.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
-.ref{min-height:116px;border-radius:18px;border:1.5px dashed #2f5878;display:flex;flex-direction:column;justify-content:center;padding:18px 22px;color:#86a8bd;font-size:20px;position:relative;text-decoration:none}
-.ref.full{border-style:solid;background:#10283b;color:#e6f1f8}
-.ref.full b{font-size:22px} .ref.full span{font-family:var(--mono);font-size:14px;color:#86a8bd;margin-top:6px;word-break:break-all}
-.ref .x{position:absolute;right:10px;top:8px;cursor:pointer;color:#6f8fa5;font-size:18px}
-.refform{display:none;gap:10px;margin-top:14px}
-.refform.on{display:flex}
-.refform input{flex:1;background:#0c2030;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#fff;font:20px var(--sans)}
-.refform button,.btn{all:unset;cursor:pointer;padding:12px 18px;border-radius:10px;background:#123c52;border:1px solid var(--cyan);color:#fff;font-size:19px}
+.reel .ov{position:absolute;inset:0;background:linear-gradient(0deg,#0009,#0000 45%)}
+.reel .num{position:absolute;left:22px;top:60px;font:600 120px/1 var(--serif);color:#ffffffd9}
+.reel .play{position:absolute;left:50%;top:52%;width:96px;height:96px;margin:-48px;border-radius:50%;background:#ffffff33;border:2px solid #fffc;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;backdrop-filter:blur(6px)}
+.reel .meta{position:absolute;left:20px;right:18px;bottom:18px}
+.reel .meta b{display:block;font-size:23px;color:#fff}
+.reel .meta span{font-family:var(--mono);font-size:13.5px;color:#f1f1f1}
+.reel .ig{position:absolute;left:18px;top:16px;font-size:16px;color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;background:#0000004d}
+.reel.has .num{display:none}
+.reel.dragover{outline:4px dashed var(--sky)}
 /* prompts */
-.pgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:28px}
-.pb{background:#0c1f2f;border:1px solid var(--line);border-radius:20px;padding:24px 28px;position:relative}
-.pb h3{font-size:22px;color:var(--cyan);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.pb pre{white-space:pre-wrap;font-family:var(--mono);font-size:18.5px;line-height:1.55;color:#dbe8f1}
-.pb .cp{all:unset;cursor:pointer;font:600 15px var(--sans);color:#cfe0ec;padding:6px 12px;border-radius:8px;border:1px solid var(--line)}
-.pcol{display:flex;flex-direction:column;gap:20px}
-.tipline{margin-top:20px;font-size:22px;color:#f3e4c4;background:#2a1f10;border:1px solid #6b5020;border-radius:16px;padding:16px 22px}
+.pgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:26px}
+.pb{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.pb h3{font-size:21px;color:var(--blue);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.pb pre{white-space:pre-wrap;font-family:var(--mono);font-size:18.5px;line-height:1.55;color:#2b3645}
+.pb .cp{all:unset;cursor:pointer;font:600 15px var(--sans);color:var(--body);padding:6px 12px;border-radius:8px;border:1px solid var(--line)}
+.pcol{display:flex;flex-direction:column;gap:18px}
+.tipline{margin-top:18px;font-size:22px;color:#7a3413;background:var(--orgpale);border:1px solid #f0c9b6;border-radius:16px;padding:16px 22px}
 /* problems */
-.pr{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;margin-top:30px}
-.steps{display:flex;flex-direction:column;gap:14px}
-.steps div{display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:16px;background:#10283b;border:1px solid var(--line);font-size:24px;line-height:1.35}
-.steps i{font-style:normal;flex:none;width:48px;height:48px;border-radius:12px;background:#0e3b4f;border:1px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;color:var(--cyan)}
-table.ex{width:100%;border-collapse:separate;border-spacing:0 10px}
-.ex th{font-size:19px;text-align:left;color:var(--mute);font-weight:600;padding:0 18px}
-.ex td{background:#10283b;padding:16px 18px;font-size:21px;line-height:1.38;vertical-align:top}
-.ex td:first-child{border-radius:14px 0 0 14px;color:#ffc3b8}
-.ex td:nth-child(2){color:#eafaff;font-weight:600}
-.ex td:last-child{border-radius:0 14px 14px 0;font-family:var(--mono);font-size:16.5px;color:#9cc4d8}
-/* usage */
-.us{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;margin-top:26px}
-.chartbox{background:#0c2030;border:1px solid var(--line);border-radius:24px;padding:26px 30px}
-.chartbox h3{font-size:25px}
-.legend{display:flex;gap:26px;font-size:19px;color:#c8d9e5;margin-top:6px}
-.legend i{display:inline-block;width:26px;height:5px;border-radius:3px;margin-right:8px;vertical-align:middle}
-.eat{display:flex;flex-direction:column;gap:12px}
-.eat div{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;padding:20px 22px;border-radius:14px;background:#10283b;border:1px solid var(--line)}
-.eat b{font-size:24px}
-.eat span{font-size:21px;line-height:1.4;color:#c8d9e5}
-.eat em{font-style:normal;color:var(--gold);font-weight:700}
+.pr{display:grid;grid-template-columns:.78fr 1.22fr;gap:36px;margin-top:28px}
+.steps{display:flex;flex-direction:column;gap:13px}
+.steps div{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:26px;line-height:1.35}
+.steps i{font-style:normal;flex:none;width:48px;height:48px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;color:#fff}
+table.ex{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:-10px}
+.ex th{font-size:19px;text-align:left;color:var(--mute);font-weight:700;padding:0 18px}
+.ex td{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 20px;font-size:23px;line-height:1.38;vertical-align:top}
+.ex td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px;color:#a3401a}
+.ex td:nth-child(2){color:var(--ink);font-weight:700}
+.ex td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0;font-family:var(--mono);font-size:17.5px;color:#4a5668}
+/* token */
+.tk{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-family:var(--mono);font-size:27px;padding:7px 5px;border-radius:7px;white-space:pre}
+.c0{background:#dbe8f7}.c1{background:#fde3d6}.c2{background:#dcf0e3}.c3{background:#f6ecc9}.c4{background:#e7e1f7}
+.tkhead{display:flex;justify-content:space-between;align-items:baseline}
+.tkhead b{font-size:24px}
+.tkhead span{font:700 30px var(--sans);color:var(--blue)}
+.tkhead span small{font-size:18px;color:var(--mute);font-weight:500}
+.words{display:flex;flex-direction:column;gap:14px}
+.words .card{padding:20px 24px}
+.words .w{font-size:22px;font-weight:700}
+.kv{display:flex;flex-direction:column;gap:14px}
+.kv div{flex:1;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.kv b{font:700 34px var(--sans);color:var(--blue)}
+.kv span{font-size:23px;line-height:1.4;color:var(--body)}
+/* probabilitas */
+.pbx{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}
+.prompt{font-family:var(--serif);font-size:34px;line-height:1.3}
+.prompt i{display:inline-block;min-width:150px;border-bottom:4px solid var(--org);color:var(--org);font-style:italic}
+.bars{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.bars div{display:grid;grid-template-columns:200px 1fr 80px;gap:14px;align-items:center;font-size:26px}
+.bars .tr{height:40px;border-radius:8px;background:var(--soft);overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:8px;background:var(--sky);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bars div:first-child .tr i{background:var(--blue)}
+.bars em{font-style:normal;font-family:var(--mono);font-size:20px;color:var(--mute);text-align:right}
+.bars.flat .tr i{background:#c7a58f}
+.loop{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.loop span{padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:20px;font-weight:600}
+.loop i{color:#9aa3af;font-style:normal;font-size:22px}
+.temp{display:flex;gap:10px;margin-top:18px}
+.temp button{all:unset;cursor:pointer;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:19px}
+.temp button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* kuota */
+.qt{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}
+.layers{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.layers div{display:flex;justify-content:space-between;padding:12px 18px;border-radius:10px;font-size:20px;font-weight:600}
+.layers small{font-weight:400;color:#4a5668}
+.hb{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.hb>div{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:center}
+.hb .l{font-size:20px;line-height:1.3}
+.hb .l small{display:block;font-family:var(--mono);font-size:13.5px;color:#8a909b;margin-top:2px}
+.hb .b{height:38px;border-radius:8px;background:var(--sky);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font:700 18px var(--sans);color:#fff;min-width:fit-content;white-space:nowrap}
+.hb .b.o{background:var(--org)}
+/* hemat */
 .tips{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px}
-.tg h3{font-family:var(--serif);font-size:38px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
-.tg div{padding:24px 22px;min-height:190px;border-radius:14px;background:#10283b;border:1px solid var(--line);margin-bottom:12px}
-.tg b{display:block;font-size:26px;margin-bottom:5px}
-.tg span{font-size:22px;line-height:1.45;color:#c4d6e3}
-.tg code{font-family:var(--mono);font-size:19px;color:var(--cyan)}
+.tg{display:flex;flex-direction:column}.tg h3{font-family:var(--serif);font-size:42px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:3px solid var(--org)}
+.tg div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 26px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:12px}
+.tg b{display:block;font-size:29px;margin-bottom:5px}
+.tg span{font-size:23px;line-height:1.45;color:var(--body)}
+.tg code{font-family:var(--mono);font-size:19px;color:var(--blue);background:var(--pale);padding:2px 6px;border-radius:6px}
+/* kuis */
+.kz{display:grid;grid-template-columns:1fr 520px;gap:70px;align-items:center;margin-top:auto;margin-bottom:auto}
+.kz ol{margin-top:30px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.kz li{font-size:26px;line-height:1.4;padding:18px 24px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.kz li b{color:var(--blue)}
+.qr{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;text-align:center;box-shadow:0 30px 60px -40px #14233a66}
+.qr img{width:100%;display:block}
+.qr span{display:block;font-family:var(--mono);font-size:19px;color:var(--blue);margin-top:16px;word-break:break-all}
 /* penutup */
-#s-end.on{display:flex;flex-direction:column;justify-content:center}
-.end3{display:flex;gap:28px;margin-top:56px}
-.end3 div{flex:1;padding:40px;border-radius:26px;background:#10283b;border:1px solid var(--line)}
-.end3 b{font-family:var(--serif);font-size:52px;font-weight:600;display:block}
-.end3 span{font-size:24px;color:#c4d6e3;line-height:1.45;display:block;margin-top:12px}
+.end3{display:flex;gap:26px;margin-top:56px}
+.end3 div{flex:1;padding:36px;border-radius:26px;background:#fff;border:1px solid var(--line)}
+.end3 b{font-family:var(--serif);font-size:50px;font-weight:600;display:block;color:var(--blue)}
+.end3 span{font-size:24px;color:var(--body);line-height:1.45;display:block;margin-top:12px}
 </style></head><body>
 <div id="deck">
 
@@ -246,348 +287,518 @@ table.ex{width:100%;border-collapse:separate;border-spacing:0 10px}
 <section class="slide" id="s-cover">
   <div class="cv-l">
     <div>
-      <div style="font-size:24px;color:var(--mute)">Seminar Literasi Digital · Yayasan Pendidikan Islam (YAPIS)</div>
-      <h1 style="margin-top:40px">Cara kerja, manfaat,<br>dan risiko <em>AI</em><br>dalam pembelajaran</h1>
+      <div class="cv-ev"><b>Seminar Literasi Digital</b><br>Yayasan Pendidikan Islam (YAPIS)</div>
+      <h1>Cara kerja, manfaat, dan risiko <em>AI</em> dalam pembelajaran</h1>
       <div class="cv-tag"><span>Safety</span><span>Skill</span><span>Ethic</span><span>Culture</span></div>
     </div>
-    <div class="cv-who"><b>Ashraf Fikri Yathier, M.E.P.P.</b><span>Alumnus BINUS University · Kandidat Doktor Universitas Indonesia</span></div>
+    <div class="cv-who"><b>Ashraf Fikri Yathier, M.E.P.P.</b><span>Narasumber</span></div>
   </div>
   <div class="cv-r">
-    <div class="orbit" style="width:900px;height:900px;left:40px;top:90px"></div>
-    <div class="orbit" style="width:600px;height:600px;left:190px;top:240px"></div>
-    <div class="orbit" style="width:300px;height:300px;left:340px;top:390px;background:radial-gradient(#48d3e833,transparent 70%)"></div>
-    <div class="q" style="left:60px;top:150px">"Apa yang sudah bisa dikerjakan AI hari ini?"</div>
-    <div class="q" style="left:300px;top:420px">"Bagaimana AI membantu, bukan menggantikan, cara kita berpikir?"</div>
-    <div class="q" style="left:110px;top:720px">"Bagaimana pesan kebaikan sampai ke anak zaman sekarang?"</div>
+    <div class="ph" style="left:90px;top:80px;transform:rotate(-3deg)"><img src="assets/c1.jpg"></div>
+    <div class="ph" style="left:250px;top:390px;transform:rotate(2.5deg)"><img src="assets/c2.jpg"></div>
+    <div class="ph" style="left:70px;top:690px;transform:rotate(-1.5deg)"><img src="assets/c3.jpg"></div>
+    <span class="cap" style="left:600px;top:96px">AI di sains</span>
+    <span class="cap" style="left:270px;top:372px">AI membuat animasi</span>
+    <span class="cap" style="left:640px;top:690px">AI membantu kerja guru</span>
   </div>
+  <aside class="notes">Salam pembuka dan perkenalan singkat.
+Gambar di kanan diambil dari tiga video yang akan kita tonton hari ini: AI di dunia sains, AI yang membuat animasi, dan AI yang membantu pekerjaan guru.
+Empat kata di bawah judul (Safety, Skill, Ethic, Culture) adalah tema seminar; kita akan kembali ke empat kata ini di akhir.</aside>
 </section>
 
 <!-- 2 TANTANGAN -->
 <section class="slide">
-  <h2>Masalahnya bukan kurang teknologi</h2>
-  <p class="lead">Teknologinya sudah ada di saku dan di kelas. Yang tertinggal adalah cara memakainya.</p>
-  <div class="grid4">
-    <div class="card"><span class="n">01</span><h3>AI dipakai sebatas tanya-jawab</h3><p>Banyak guru membuka ChatGPT untuk bertanya, lalu menyalin jawabannya. Analisis, pemeriksaan, dan penyesuaian ke kelas sendiri sering terlewat.</p></div>
-    <div class="card"><span class="n">02</span><h3>Alat ada, metode tetap</h3><p>Smart TV terpasang, tetapi hanya untuk menampilkan slide atau dibiarkan mati. Perangkat baru tidak otomatis mengubah cara mengajar.</p></div>
-    <div class="card"><span class="n">03</span><h3>Pusat informasi bergeser</h3><p>Peserta didik lebih dulu mendapat jawaban dari media sosial dan AI daripada dari sekolah atau masjid. Jika lembaga pendidikan tidak hadir di sana, perannya pelan-pelan digantikan.</p></div>
-    <div class="card"><span class="n">04</span><h3>Berpikir kritis generasi muda</h3><p>Jawaban yang cepat dan rapi mudah dipercaya. Kebiasaan bertanya balik, membandingkan, dan memeriksa sumber perlu dilatih dengan sengaja.</p></div>
+  <h2>Tantangan kita hari ini</h2>
+  <p class="lead">Empat kebiasaan yang perlu kita ubah, masing-masing dengan langkah yang bisa dimulai minggu ini.</p>
+  <div class="t4 grow">
+    <div class="card"><div class="top"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+      <h3>AI dipakai sebatas tanya-jawab</h3><p>Banyak guru memakai ChatGPT untuk bertanya lalu menyalin jawabannya. Tahap menganalisis, memeriksa, dan menyesuaikan dengan kelas sendiri sering terlewat.</p></div>
+      <div class="act"><b>LANGKAH</b><span>Minta AI menjelaskan alasannya, bandingkan dengan buku, lalu sesuaikan dengan kondisi kelas.</span></div></div>
+    <div class="card"><div class="top"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+      <h3>Perangkat ada, cara mengajar tetap</h3><p>Smart TV sudah terpasang, tetapi hanya menampilkan slide atau dibiarkan mati. Perangkat baru tidak dengan sendirinya mengubah metode.</p></div>
+      <div class="act"><b>LANGKAH</b><span>Gunakan layar untuk kuis langsung, simulasi, dan menampilkan karya peserta didik.</span></div></div>
+    <div class="card"><div class="top"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+      <h3>Pusat informasi berpindah</h3><p>Peserta didik lebih dulu mendapat jawaban dari media sosial dan AI. Sekolah berisiko hanya menjadi tempat mengumpulkan tugas.</p></div>
+      <div class="act"><b>LANGKAH</b><span>Jadikan kelas tempat memeriksa dan mendiskusikan informasi yang dibawa anak dari luar.</span></div></div>
+    <div class="card"><div class="top"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+      <h3>Berpikir kritis generasi muda</h3><p>Jawaban yang cepat dan rapi mudah dipercaya. Kebiasaan bertanya balik dan memeriksa sumber harus dilatih dengan sengaja.</p></div>
+      <div class="act"><b>LANGKAH</b><span>Biasakan tiga pertanyaan: dari mana ini, apa buktinya, siapa yang diuntungkan.</span></div></div>
   </div>
-  <div class="strip"><b>Bagi penyuluh agama</b><span>Dakwah kini bersaing di linimasa yang sama dengan hiburan. Pertanyaannya bukan hanya konten apa yang perlu disampaikan, tetapi dalam bentuk apa agar sampai.</span></div>
+  <aside class="notes">Mulai dari pengalaman sehari-hari: siapa yang sudah memakai ChatGPT minggu ini? Untuk apa?
+Smart TV: tanyakan berapa kelas yang punya, dan berapa yang benar-benar dipakai untuk kegiatan selain menampilkan slide.
+Pusat informasi: anak datang ke kelas sudah membawa jawaban dari TikTok, YouTube, atau AI. Peran guru bergeser menjadi pemeriksa dan pengarah diskusi.
+Kotak hijau di bawah setiap kartu adalah langkah konkret, bukan teori.</aside>
 </section>
 
 <!-- 3 POSITIF NEGATIF -->
 <section class="slide">
-  <h2>Positif, negatif, lalu bertindak apa</h2>
-  <table class="pn">
-    <tr><th></th><th>Peluang</th><th>Risiko</th><th>Yang bisa dilakukan</th></tr>
-    <tr><td>Belajar</td><td class="pos">Penjelasan sesuai tingkat anak, kapan saja</td><td class="neg">Jawaban disalin tanpa dipahami</td><td>Tugas menilai proses: draf, refleksi, penjelasan lisan</td></tr>
-    <tr><td>Informasi</td><td class="pos">Akses cepat ke banyak sumber</td><td class="neg">Jawaban keliru yang meyakinkan, hoaks, deepfake</td><td>Biasakan uji silang dua sumber dan tanya "dari mana ini?"</td></tr>
-    <tr><td>Konten dakwah</td><td class="pos">Produksi cepat, bentuk menarik bagi anak muda</td><td class="neg">Dalil keliru, sosok yang tidak boleh digambar</td><td>Cek dalil ke ustaz, beri label AI, tidak memvisualkan Nabi dan sahabat</td></tr>
-    <tr><td>Kerja guru</td><td class="pos">Administrasi lebih ringan, materi lebih variatif</td><td class="neg">Data pribadi peserta didik terunggah</td><td>Samarkan nama dan nilai sebelum diunggah ke AI</td></tr>
-    <tr><td>Kebiasaan</td><td class="pos">Kreativitas terbantu</td><td class="neg">Ketergantungan, enggan berpikir sendiri</td><td>Mulai dari pikiran sendiri, AI sebagai pembanding</td></tr>
-  </table>
+  <h2>Manfaat dan risiko, dengan buktinya</h2>
+  <div class="pn grow">
+    <div class="card study">
+      <h3>Hampir 1.000 siswa SMA belajar matematika dengan AI, lalu diuji tanpa AI</h3>
+      <svg viewBox="0 0 500 485" style="width:100%;margin-top:14px" font-family="Plus Jakarta Sans">
+        <line x1="40" x2="490" y1="300" y2="300" stroke="#14233a" stroke-width="2"/>
+        <text x="40" y="24" font-size="17" fill="#6b7585">perubahan dibanding kelompok tanpa AI</text>
+        <!-- latihan -->
+        <rect x="70" y="241" width="80" height="59" rx="6" fill="#3b82c4"/><text x="110" y="231" font-size="24" font-weight="800" fill="#1d4e89" text-anchor="middle">+48%</text>
+        <rect x="170" y="144" width="80" height="156" rx="6" fill="#1d4e89"/><text x="210" y="134" font-size="24" font-weight="800" fill="#1d4e89" text-anchor="middle">+127%</text>
+        <text x="160" y="335" font-size="20" font-weight="700" fill="#14233a" text-anchor="middle">Saat latihan</text>
+        <text x="160" y="358" font-size="16" fill="#6b7585" text-anchor="middle">AI boleh dipakai</text>
+        <!-- ujian -->
+        <rect x="300" y="300" width="80" height="21" rx="6" fill="#d97757"/><text x="340" y="346" font-size="24" font-weight="800" fill="#a3401a" text-anchor="middle">−17%</text>
+        <rect x="400" y="296" width="80" height="8" rx="4" fill="#c9c3b5"/><text x="440" y="285" font-size="15" fill="#6b7585" text-anchor="middle">sebagian besar</text><text x="440" y="268" font-size="15" fill="#6b7585" text-anchor="middle">penurunan</text><text x="440" y="251" font-size="15" fill="#6b7585" text-anchor="middle">teratasi</text>
+        <text x="390" y="390" font-size="20" font-weight="700" fill="#14233a" text-anchor="middle">Saat ujian</text>
+        <text x="390" y="413" font-size="16" fill="#6b7585" text-anchor="middle">tanpa AI</text>
+        <rect x="40" y="432" width="18" height="18" rx="4" fill="#3b82c4"/><text x="66" y="447" font-size="18" fill="#3d4a5c">AI biasa: langsung memberi jawaban</text>
+        <rect x="40" y="460" width="18" height="18" rx="4" fill="#1d4e89"/><text x="66" y="475" font-size="18" fill="#3d4a5c">AI tutor: memberi petunjuk bertahap</text>
+      </svg>
+      <p style="font-size:21px;line-height:1.45;color:var(--body);margin-top:10px">AI yang langsung memberi jawaban membuat latihan terasa lancar, tetapi kemampuan saat ujian justru turun. AI yang diatur sebagai tutor tidak menimbulkan penurunan sebesar itu.</p>
+      <p class="src">Bastani dkk., "Generative AI without guardrails can harm learning", PNAS 122(26), 2025</p>
+    </div>
+    <table class="mx">
+      <tr><th></th><th>Manfaat</th><th>Risiko</th><th>Yang dilakukan</th></tr>
+      <tr><td>Belajar</td><td class="p">Penjelasan dan latihan tersedia kapan saja</td><td class="n">Jawaban disalin; nilai turun saat AI tidak ada<span class="s">Bastani dkk., PNAS 2025</span></td><td class="a">Atur AI sebagai tutor: beri petunjuk, jangan beri jawaban akhir</td></tr>
+      <tr><td>Informasi</td><td class="p">Ringkasan cepat dari banyak bahan</td><td class="n">Fakta karangan yang terdengar yakin. ChatGPT pernah menuduh warga Norwegia membunuh anaknya<span class="s">pengaduan noyb, Maret 2025</span></td><td class="a">Buka sumber aslinya; satu klaim penting, dua sumber</td></tr>
+      <tr><td>Penilaian</td><td class="p">Koreksi dan umpan balik lebih cepat</td><td class="n">Detektor AI keliru: 61% esai TOEFL penutur non-Inggris ditandai buatan AI<span class="s">Liang dkk., Stanford HAI, Mei 2023</span></td><td class="a">Nilai prosesnya: draf, wawancara singkat, presentasi</td></tr>
+      <tr><td>Data</td><td class="p">Administrasi lebih ringan</td><td class="n">Nama, nilai, dan foto peserta didik terunggah ke layanan luar<span class="s">UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi</span></td><td class="a">Samarkan nama dan NISN sebelum diunggah; minta izin untuk foto</td></tr>
+    </table>
+  </div>
+  <aside class="notes">Grafik kiri: studi lapangan di Turki, hampir 1.000 siswa SMA. Kelompok "AI biasa" memakai antarmuka mirip ChatGPT; kelompok "AI tutor" memakai AI yang diberi instruksi guru agar memberi petunjuk bertahap.
+Saat latihan, keduanya lebih baik (+48% dan +127%). Saat ujian tanpa AI, kelompok AI biasa turun 17% dibanding kelompok tanpa AI. Pada kelompok tutor, penurunan itu sebagian besar teratasi.
+Pesan utamanya: cara AI dipakai menentukan hasilnya.
+Tabel kanan: setiap risiko disertai kejadian atau dasar yang bisa dicek. Kolom biru adalah tindakan.
+Catatan Norwegia: ChatGPT menyebut seorang ayah membunuh dua anaknya, padahal tidak pernah terjadi. Lembaga noyb mengadukannya ke otoritas data Norwegia.
+Detektor: peneliti Stanford menguji 7 detektor; lebih dari separuh esai TOEFL dari penutur non-Inggris dianggap buatan AI. Jangan menghukum hanya berdasarkan detektor.</aside>
 </section>
 
 <!-- 4 VIDEO 1 -->
 <section class="slide" data-video="v1">
-  <div class="vh"><h2>What AI already done</h2><span class="src">video 3:16 · bersuara · klik bab untuk melompat</span></div>
-  <div class="vwrap">
+  <div class="vhead"><h2>Yang sudah dikerjakan AI</h2><span class="src">video 1:46 · tanpa narasi, dengan musik</span></div>
+  <div class="vrow">
     <div class="vbox"><video id="v1" src="assets/v1.mp4" poster="assets/v1.jpg" controls playsinline preload="auto"></video></div>
-    <div class="chap" data-for="v1"></div>
+    <div class="vside"><div><b>Sains</b>AlphaFold dan Nobel Kimia 2024</div><div><b>Matematika</b>Setara medali emas IMO 2025</div><div><b>Belajar sendiri</b>AlphaGo Zero, 100–0</div><div><b>Konten</b>video, lagu, siaran langsung</div><div><b>Hiburan</b>dunia 3D, mod, game satu orang</div><div><b>Kerja</b>tim AI agent</div><div><b>Arah berikutnya</b>kecerdasan super</div></div>
   </div>
+  <aside class="notes">Video berjalan sendiri. Bicara di atas video, atau jeda di bagian yang ingin dibahas.
+0:07 AlphaFold: memprediksi bentuk lebih dari 200 juta protein; pembuatnya (Demis Hassabis dan John Jumper) mendapat separuh Nobel Kimia 2024.
+0:19 IMO: Juli 2025, Gemini Deep Think meraih 35 dari 42 poin, setara medali emas, menulis pembuktian dalam bahasa biasa dalam batas waktu yang sama dengan peserta.
+0:30 AlphaGo Zero (2017): belajar hanya dari bermain melawan dirinya sendiri, lalu mengalahkan versi yang mengalahkan Lee Sedol 100–0.
+0:42 Konten: HeyGen (video bicara dari foto), Suno (lagu dari satu kalimat), Neuro-sama (streamer AI).
+0:56 Hiburan: Genie 3 membuat dunia 3D yang bisa dijelajahi; mod Mantella membuat tokoh Skyrim bisa diajak bicara; game simulator terbang satu orang (angka pendapatan adalah klaim pembuatnya).
+1:13 AI agent: satu orkestrator membagi tugas ke beberapa agent, dan pemeriksa mengembalikan bagian yang keliru.
+1:27 Kecerdasan super: masih tujuan, belum kenyataan. Para ahli berbeda pendapat soal kapan dan apakah tercapai.
+Penutup video: tugas kita mengarahkan, memeriksa, dan bertanggung jawab.</aside>
 </section>
 
 <!-- 5 AI AS ASSISTANT -->
 <section class="slide">
-  <h2>AI as an assistant</h2>
-  <p class="lead">Dari mesin penjawab menjadi tim kerja. Setiap tingkat memberi AI lebih banyak bahan, alat, dan tanggung jawab, sehingga pengawasan kita pun harus naik.</p>
+  <h2>AI sebagai asisten: empat tingkat</h2>
+  <p class="lead">Semakin tinggi tingkatnya, semakin banyak bahan, alat, dan tanggung jawab yang kita serahkan. Pengawasan kita juga harus naik.</p>
   <div class="ladder">
-    <div class="lv" style="min-height:420px"><div class="k">Tingkat 1</div><h3>Penjawab</h3><p>Menjawab dari pengetahuan umum. Kita menerima atau menolak.</p><div class="ex">"Jelaskan fotosintesis untuk kelas 7."</div></div>
-    <div class="lv" style="min-height:470px"><div class="k">Tingkat 2</div><h3>Asisten</h3><p>Bekerja dengan bahan kita: file, konteks kelas, gaya bahasa, contoh lama.</p><div class="ex">Unggah RPP lama → "Sesuaikan untuk kelas yang 30% belum lancar membaca."</div></div>
+    <div class="lv" style="min-height:400px"><div class="k">Tingkat 1</div><h3>Penjawab</h3><p>Menjawab dari pengetahuan umum. Kita menerima atau menolak jawabannya.</p><div class="ex">"Jelaskan fotosintesis untuk kelas 7."</div></div>
+    <div class="lv" style="min-height:460px"><div class="k">Tingkat 2</div><h3>Asisten</h3><p>Bekerja dengan bahan kita: file, kondisi kelas, gaya bahasa, contoh lama.</p><div class="ex">Unggah RPP lama → "Sesuaikan untuk kelas yang 30% belum lancar membaca."</div></div>
     <div class="lv" style="min-height:520px"><div class="k">Tingkat 3</div><h3>Agent</h3><p>Menentukan langkah sendiri dan memakai alat: peramban, Gmail, kalender, program.</p><div class="ex">"Setiap Senin, cari 5 berita pendidikan, ringkas, kirim ke email saya."</div></div>
-    <div class="lv" style="min-height:570px;border-color:var(--cyan)"><div class="k">Tingkat 4</div><h3>Tim agent</h3><p>Beberapa agent dengan peran berbeda. Satu orkestrator membagi tugas, menggabungkan, dan mengembalikan yang belum layak.</p><div class="ex">Kantor produksi konten dakwah: riset, naskah, visual, pemeriksa dalil.</div></div>
+    <div class="lv top" style="min-height:580px"><div class="k">Tingkat 4</div><h3>Tim agent</h3><p>Beberapa agent dengan peran berbeda. Satu orkestrator membagi tugas, menggabungkan hasil, dan mengembalikan yang belum layak.</p><div class="ex">Kantor produksi konten: riset, naskah, visual, pemeriksa fakta.</div></div>
   </div>
-  <div class="behind"><b>Di balik layar:</b><span>membaca konteks</span><i>→</i><span>memecah tugas</span><i>→</i><span>memanggil alat</span><i>→</i><span>menyusun hasil</span><i>→</i><span>memeriksa ulang, jika diminta</span></div>
+  <div class="behind"><b>Di balik layar</b><span>membaca konteks</span><i>→</i><span>memecah tugas</span><i>→</i><span>memanggil alat</span><i>→</i><span>menyusun hasil</span><i>→</i><span>memeriksa ulang jika diminta</span></div>
+  <aside class="notes">Tanyakan ke peserta: kebanyakan dari kita berada di tingkat berapa? Umumnya tingkat 1.
+Lompatan terbesar ada di tingkat 2: memberi AI bahan kita sendiri. Hasilnya langsung lebih relevan.
+Tingkat 3 dan 4 memerlukan connector atau fitur agent; di tingkat ini, semua tindakan penting (mengirim, menghapus, membayar) harus menunggu persetujuan kita.</aside>
 </section>
 
-<!-- 6 AGENT & ORKESTRATOR -->
+<!-- 6 AGENT -->
 <section class="slide">
   <h2>Agent dan orkestrator</h2>
-  <div class="ag">
+  <div class="ag grow">
     <div class="diag">
-      <svg width="760" height="760" style="position:absolute;inset:0"><g stroke="#3a7fa3" stroke-width="2.5" fill="none">
+      <svg width="760" height="780" style="position:absolute;inset:0"><g stroke="#9db4cf" stroke-width="2.5" fill="none">
         <path d="M380 70 L380 240"/><path d="M380 300 L120 430"/><path d="M380 300 L380 430"/><path d="M380 300 L640 430"/>
         <path d="M120 500 L120 610"/><path d="M380 500 L380 610"/><path d="M640 500 L640 610"/>
-        <path d="M640 470 C720 380 600 300 520 285" stroke="#ef7a6a" stroke-dasharray="8 7"/></g>
-        <text x="650" y="370" fill="#ef7a6a" font-size="17" font-family="JetBrains Mono">dikembalikan</text></svg>
-      <div class="dn h" style="left:265px;top:0">Guru / penyuluh<small>memberi tujuan, menyetujui</small></div>
+        <path d="M640 470 C720 380 600 300 520 285" stroke="#d97757" stroke-dasharray="8 7"/></g>
+        <text x="605" y="370" fill="#d97757" font-size="17" font-family="JetBrains Mono">dikembalikan</text></svg>
+      <div class="dn h" style="left:265px;top:0">Guru<small>memberi tujuan, menyetujui</small></div>
       <div class="dn o" style="left:245px;top:225px">Orkestrator<small>membagi, menggabung, memeriksa</small></div>
       <div class="dn" style="left:5px;top:425px">Riset<small>mencari bahan</small></div>
       <div class="dn" style="left:265px;top:425px">Penulis<small>menyusun naskah</small></div>
-      <div class="dn" style="left:525px;top:425px">Pemeriksa<small>dalil, fakta, bahasa</small></div>
+      <div class="dn" style="left:525px;top:425px">Pemeriksa<small>fakta, bahasa, format</small></div>
       <span class="tool" style="left:55px;top:615px">peramban</span><span class="tool" style="left:305px;top:615px">Google Docs</span><span class="tool" style="left:585px;top:615px">daftar cek</span>
       <span class="tool" style="left:140px;top:690px">Gmail</span><span class="tool" style="left:320px;top:690px">kalender</span><span class="tool" style="left:500px;top:690px">grup WhatsApp</span>
     </div>
     <div class="qa">
       <div><b>Apa itu agent?</b><span>Model AI yang diberi tujuan dan alat. Ia memutuskan langkah berikutnya sendiri sampai tugas selesai.</span></div>
-      <div><b>Kenapa tidak satu AI saja?</b><span>Satu percakapan punya batas ingatan dan mudah kehilangan fokus. Peran yang sempit menghasilkan kerja yang lebih rapi dan mudah diperiksa.</span></div>
+      <div><b>Mengapa dibagi beberapa agent?</b><span>Satu percakapan punya batas ingatan dan mudah kehilangan fokus. Peran yang sempit menghasilkan kerja yang lebih rapi dan mudah diperiksa.</span></div>
       <div><b>Apa tugas orkestrator?</b><span>Memecah tugas, membagikan ke agent yang tepat, menggabungkan hasil, dan mengembalikan bagian yang belum layak.</span></div>
-      <div><b>Apa itu connector?</b><span>Jalur AI ke aplikasi lain: Gmail, Google Drive, kalender, peramban. Tanpa connector, agent hanya bisa berbicara.</span></div>
-      <div><b>Siapa yang bertanggung jawab?</b><span>Tetap manusia. Tindakan penting seperti mengirim, menghapus, atau membayar harus menunggu persetujuan kita.</span></div>
-      <div><b>Kapan tidak perlu agent?</b><span>Tugas sekali jalan yang cukup satu prompt. Sistem multi-agent bisa memakai sekitar 15 kali token percakapan biasa.<br><span class="src">Anthropic, Juni 2025</span></span></div>
+      <div><b>Apa itu connector?</b><span>Jalur AI ke aplikasi lain: Gmail, Google Drive, kalender, peramban. Tanpa connector, agent hanya bisa menulis.</span></div>
+      <div><b>Siapa yang bertanggung jawab?</b><span>Tetap manusia. Mengirim, menghapus, atau membayar harus menunggu persetujuan kita.</span></div>
+      <div><b>Kapan cukup satu prompt?</b><span>Tugas sekali jalan. Sistem multi-agent bisa memakai sekitar 15 kali token percakapan biasa.<br><span class="src">Anthropic, Juni 2025</span></span></div>
     </div>
   </div>
+  <aside class="notes">Analogi kantor: guru adalah pimpinan yang memberi tujuan. Orkestrator seperti sekretaris yang membagi pekerjaan. Setiap agent punya meja dan alatnya sendiri.
+Garis oranye putus-putus: pemeriksa boleh mengembalikan pekerjaan yang belum layak. Inilah yang membuat hasil tim agent lebih rapi daripada satu chat.
+Angka 15 kali: dari tulisan teknik Anthropic tentang sistem riset multi-agent (Juni 2025). Artinya agent cocok untuk pekerjaan besar, tidak untuk pertanyaan sederhana.</aside>
 </section>
 
 <!-- 7 GRAPH -->
 <section class="slide">
-  <h2>Graph: dua sumbu memilah pemakaian AI</h2>
-  <div class="gwrap">
+  <h2>Dua sumbu untuk memilah pemakaian AI</h2>
+  <div class="gwrap grow">
     <div class="gbox mode-mit" id="gbox">
       <div class="ax" style="left:130px;top:70px;width:3px;height:640px"></div>
       <div class="ax" style="left:130px;top:707px;width:1000px;height:3px"></div>
-      <svg style="position:absolute;left:119px;top:52px" width="26" height="26"><path d="M13 0 L26 22 L0 22Z" fill="#d7e6f0"/></svg>
-      <svg style="position:absolute;left:1124px;top:695px" width="26" height="26"><path d="M26 13 L4 0 L4 26Z" fill="#d7e6f0"/></svg>
+      <svg style="position:absolute;left:119px;top:52px" width="26" height="26"><path d="M13 0 L26 22 L0 22Z" fill="#14233a"/></svg>
+      <svg style="position:absolute;left:1124px;top:695px" width="26" height="26"><path d="M26 13 L4 0 L4 26Z" fill="#14233a"/></svg>
       <div class="lab" style="left:24px;top:40px">Kreatif</div><div class="lab" style="left:20px;top:690px">Rutin</div>
       <div class="lab" style="left:140px;top:728px">Untuk peserta didik</div><div class="lab" style="right:40px;top:728px">Untuk guru / staf</div>
-      <div class="gq" data-q="ks" style="left:150px;top:80px"></div><div class="gq" data-q="kg" style="left:600px;top:80px"></div>
-      <div class="gq" data-q="rs" style="left:150px;top:390px"></div><div class="gq" data-q="rg" style="left:600px;top:390px"></div>
+      <div class="gq" style="left:150px;top:80px"></div><div class="gq" style="left:600px;top:80px"></div>
+      <div class="gq" style="left:150px;top:390px"></div><div class="gq" style="left:600px;top:390px"></div>
       <div class="pt mit" style="left:370px;top:200px">open-ended projects</div>
       <div class="pt mit" style="left:850px;top:200px">course design, explanation,<br>narrative</div>
       <div class="pt mit" style="left:370px;top:600px">syntax drills</div>
       <div class="pt mit" style="left:850px;top:600px">grading, logistics</div>
-      <div class="pt kita" style="left:370px;top:200px">proyek video dakwah siswa<br>cerita bergambar buatan anak</div>
-      <div class="pt kita" style="left:850px;top:200px">rancangan modul, cerita pembuka<br>kajian, naskah animasi</div>
+      <div class="pt kita" style="left:370px;top:200px">proyek video buatan siswa<br>cerita bergambar buatan anak</div>
+      <div class="pt kita" style="left:850px;top:200px">rancangan modul, cerita pembuka,<br>naskah animasi pembelajaran</div>
       <div class="pt kita" style="left:370px;top:600px">latihan soal, kuis hafalan,<br>umpan balik tata bahasa</div>
       <div class="pt kita" style="left:850px;top:600px">rekap nilai dan absensi, surat edaran,<br>balasan pesan orang tua</div>
     </div>
     <div>
-      <div class="tog"><button data-m="mit" class="on">Contoh MIT</button><button data-m="kita">Contoh guru &amp; penyuluh</button></div>
+      <div class="tog"><button data-m="mit" class="on">Contoh MIT</button><button data-m="kita">Contoh di sekolah kita</button></div>
       <div class="gread">
-        <div class="card"><h3 style="color:#8fb0e0">Kanan bawah: percepat</h3><p>Rutin dan untuk staf. AI paling aman dipakai di sini, asalkan hasilnya tetap dicek sebelum dikirim.</p></div>
-        <div class="card"><h3 style="color:var(--cyan)">Kanan atas: teman berpikir</h3><p>Kreatif dan untuk staf. AI memberi pilihan dan sudut pandang; keputusan isi tetap di tangan kita.</p></div>
-        <div class="card"><h3 style="color:var(--gold)">Kiri: jaga proses anak</h3><p>Untuk peserta didik. Latihan rutin boleh dibantu AI, tetapi proyek terbuka harus menyisakan ruang anak untuk berpikir sendiri.</p></div>
-        <p class="src">Kerangka dari kuliah Shen Shen, MIT EECS (rekaman YouTube). Contoh lokal dan tafsir kuadran adalah susunan kami.</p>
+        <div class="card"><h3 style="color:var(--blue)">Kanan bawah: percepat</h3><p>Rutin dan untuk staf. Wilayah paling aman untuk AI, asalkan hasilnya dicek sebelum dikirim.</p></div>
+        <div class="card"><h3 style="color:var(--sky)">Kanan atas: teman berpikir</h3><p>Kreatif dan untuk staf. AI memberi pilihan dan sudut pandang; keputusan isi tetap di tangan guru.</p></div>
+        <div class="card"><h3 style="color:#b4532f">Kiri: jaga proses anak</h3><p>Untuk peserta didik. Latihan rutin boleh dibantu AI; proyek terbuka harus menyisakan ruang bagi anak untuk berpikir sendiri.</p></div>
+        <p class="src">Kerangka dari kuliah Shen Shen, MIT EECS (rekaman YouTube). Contoh di sekolah kita adalah susunan narasumber.</p>
       </div>
     </div>
   </div>
+  <aside class="notes">Klik tombol "Contoh di sekolah kita" untuk mengganti isi kuadran.
+Sumbu tegak: rutin sampai kreatif. Sumbu mendatar: siapa yang memakai, peserta didik atau guru.
+Ajak peserta menyebut satu pekerjaan mereka dan menaruhnya di kuadran yang tepat.
+Kuadran kiri atas paling sensitif: jika AI mengerjakan proyek kreatif anak, proses belajarnya hilang (kaitkan dengan grafik Bastani di slide 3).</aside>
 </section>
 
-<!-- 8 WORKFLOW -->
+<!-- 8 WORKFLOW MIT -->
 <section class="slide">
   <h2>Workflow: rapikan datanya dulu, baru libatkan AI</h2>
-  <p class="lead">Empat kebiasaan dari ruang kuliah MIT yang bisa ditiru di sekolah dan majelis taklim.</p>
+  <p class="lead">Empat kebiasaan dari ruang kuliah MIT yang bisa ditiru di sekolah.</p>
   <div class="wf">
-    <div><div class="shot"><img src="assets/mit_office.jpg"></div><h3>Jam konsultasi</h3><p>Mahasiswa membawa penjelasan dosen ke ChatGPT dan membahasnya lagi. AI menjadi pendamping belajar setelah tatap muka, bukan pengganti.</p><div class="k">di kita: ringkasan kajian untuk dibahas ulang di rumah</div></div>
-    <div><div class="shot"><img src="assets/mit_exam.jpg"></div><h3>Statistik dan arsip soal</h3><p>Nilai per butir soal dan arsip ujian 2018–2025 disimpan rapi. Dari situ AI bisa menemukan soal yang sulit dan menyusun latihan baru.</p><div class="k">di kita: rekap nilai per butir + bank soal per bab</div></div>
-    <div><div class="shot"><img src="assets/mit_email.jpg"></div><h3>Kumpulan email berguna</h3><p>Balasan untuk pertanyaan berulang (terlambat daftar, izin sakit, absen lab) dikumpulkan dalam satu dokumen sebagai contoh bagi AI.</p><div class="k">di kita: template balasan pesan wali murid</div></div>
-    <div><div class="shot"><img src="assets/mit_pr.jpg"></div><h3>Perubahan diringkas bot</h3><p>Asisten mengusulkan revisi materi lab; bot merangkum perubahannya, staf memeriksa lalu menyetujui.</p><div class="k">di kita: revisi modul dicatat dan dicek sebelum dipakai</div></div>
+    <div><div class="shot"><img src="assets/mit_office.jpg"></div><h3>Jam konsultasi</h3><p>Mahasiswa membawa penjelasan dosen ke ChatGPT dan membahasnya lagi. AI menjadi pendamping belajar setelah tatap muka.</p><div class="k">di sekolah: ringkasan materi untuk dibahas ulang di rumah</div></div>
+    <div><div class="shot"><img src="assets/mit_exam.jpg"></div><h3>Statistik dan arsip soal</h3><p>Nilai per butir soal dan arsip ujian 2018–2025 disimpan rapi. Dari situ AI bisa menemukan soal yang sulit dan menyusun latihan baru.</p><div class="k">di sekolah: rekap nilai per butir + bank soal per bab</div></div>
+    <div><div class="shot"><img src="assets/mit_email.jpg"></div><h3>Kumpulan email berguna</h3><p>Balasan untuk pertanyaan berulang dikumpulkan dalam satu dokumen sebagai contoh bagi AI.</p><div class="k">di sekolah: templat balasan pesan wali murid</div></div>
+    <div><div class="shot"><img src="assets/mit_pr.jpg"></div><h3>Perubahan diringkas bot</h3><p>Asisten mengusulkan revisi materi lab; bot merangkum perubahannya, staf memeriksa lalu menyetujui.</p><div class="k">di sekolah: revisi modul dicatat dan dicek sebelum dipakai</div></div>
   </div>
-  <div class="flow"><div>Kumpulkan<small>contoh, data, arsip</small></div><div>Rapikan<small>satu tempat, satu format</small></div><div>AI mengolah<small>draf, rekap, latihan</small></div><div class="hum">Manusia memeriksa<small>fakta, nada, dalil</small></div><div>Simpan lagi<small>jadi bahan berikutnya</small></div></div>
-  <p class="src" style="margin-top:12px">Tangkapan layar dari rekaman kuliah Shen Shen, MIT, dipakai untuk keperluan pendidikan.</p>
+  <div class="flow"><div>Kumpulkan<small>contoh, data, arsip</small></div><div>Rapikan<small>satu tempat, satu format</small></div><div>AI mengolah<small>draf, rekap, latihan</small></div><div class="hum">Guru memeriksa<small>fakta, nada, kesesuaian</small></div><div>Simpan lagi<small>menjadi bahan berikutnya</small></div></div>
+  <p class="src" style="margin-top:10px">Tangkapan layar dari rekaman kuliah Shen Shen, MIT, dipakai untuk keperluan pendidikan.</p>
+  <aside class="notes">Inti slide ini: AI hanya sebaik data yang kita berikan. MIT tidak memulai dari AI, tetapi dari kebiasaan menyimpan data dengan rapi.
+Contoh paling mudah ditiru: kumpulan balasan pesan wali murid. Simpan 10 balasan terbaik, lalu jadikan contoh untuk AI.
+Video berikutnya memperlihatkan alur ini di Claude.</aside>
 </section>
 
-<!-- 9 VIDEO 2 -->
-<section class="slide" data-video="v2">
-  <div class="vh"><h2>Creative way in using AI</h2><span class="src">video 2:48 · bersuara · klik bab untuk melompat</span></div>
-  <div class="vwrap">
-    <div class="vbox"><video id="v2" src="assets/v2.mp4" poster="assets/v2.jpg" controls playsinline preload="auto"></video></div>
-    <div class="chap" data-for="v2"></div>
+<!-- 9 VIDEO WORKFLOW -->
+<section class="slide" data-video="v3">
+  <div class="vhead"><h2>Workflow di Claude</h2><span class="src">video 1:48 · tanpa narasi</span></div>
+  <div class="vrow">
+    <div class="vbox"><video id="v3" src="assets/v3.mp4" poster="assets/v3.jpg" controls playsinline preload="auto"></video></div>
+    <div class="vside"><div><b>Project</b>instruksi tetap + 4 file kelas</div><div><b>Ringkasan</b>satu halaman, dengan peringatan fakta</div><div><b>Kuis HP</b>dibuka peserta didik di ponsel</div><div><b>Connector</b>kalender dan draf Gmail, belum terkirim</div><div><b>Rubrik</b>skor saran awal, guru yang menentukan</div><div><b>Analisis nilai</b>grafik dan tiga temuan</div></div>
   </div>
+  <aside class="notes">Ini rekonstruksi tampilan Claude, dipercepat. Alurnya bisa dilakukan di Claude versi web.
+1. Project: instruksi tetap (kelas, gaya bahasa) dan file (silabus, buku, daftar nilai yang sudah disamarkan) cukup diunggah sekali.
+2. Ringkasan materi: perhatikan tanda peringatan; AI menandai bagian yang perlu dicek.
+3. Kuis untuk ponsel peserta didik, dibuat sebagai artifact.
+4. Connector: membuat jadwal di Google Calendar dan draf email di Gmail. Email belum dikirim sebelum guru memeriksa.
+5. Rubrik: skor dari AI hanya saran awal.
+6. Analisis nilai: grafik sebaran dan temuan. Data nilai harus disamarkan dulu.</aside>
 </section>
 
 <!-- 10 REELS -->
 <section class="slide" id="s-reels">
-  <div class="vh"><h2>Animasi AI di Instagram</h2><span class="src">klik kartu untuk membuka reel</span></div>
+  <div class="vhead"><h2>Animasi AI di Instagram</h2><span class="src">klik kartu untuk membuka reel</span></div>
+  <p class="lead">Enam contoh konten animasi yang dibuat dengan bantuan AI.</p>
   <div class="reels" id="reels"></div>
-  <div class="vh" style="margin-top:34px"><h3 style="font-size:30px">Referensi tambahan</h3><button class="btn" id="addref">+ Tambah tautan</button></div>
-  <div class="refform" id="refform"><input id="rt" placeholder="Judul singkat, mis. Animasi kisah Luqman"><input id="ru" placeholder="https://..."><button id="rsave">Simpan</button></div>
-  <div class="refs" id="refs"></div>
+  <div class="behind" style="margin-top:0;margin-bottom:10px"><b>Saat menonton, perhatikan</b><span>tokoh yang tetap sama</span><span>gerak kamera</span><span>teks di layar</span><span>keputusan yang tetap dibuat manusia</span></div>
+  <aside class="notes">Buka satu atau dua reel langsung dari kartu ini (perlu internet).
+Saat menonton, minta peserta memperhatikan: tokoh yang konsisten dari adegan ke adegan, gerak kamera, dan teks di layar.
+Pertanyaan pemantik: bagian mana yang dibuat AI, dan bagian mana yang tetap memerlukan keputusan manusia (cerita, pesan, penyuntingan)?</aside>
 </section>
 
-<!-- 11 PROMPTS -->
-<section class="slide">
-  <h2>Resep prompt animasi dakwah</h2>
-  <div class="pgrid">
-    <div class="pb"><h3>1 · Ke Claude: naskah dan prompt per adegan <button class="cp">Salin</button></h3><pre>Kamu penulis naskah animasi anak dan pendamping konten dakwah. Saya penyuluh agama yang membuat Reels untuk anak usia 9–12 tahun.
+<!-- 11 VIDEO DEMO ANIMASI -->
+<section class="slide" data-video="v2">
+  <div class="vhead"><h2>Produksi animasi bersama Claude</h2><span class="src">video 1:56 · tanpa narasi</span></div>
+  <div class="vrow">
+    <div class="vbox"><video id="v2" src="assets/v2.mp4" poster="assets/v2.jpg" controls playsinline preload="auto"></video></div>
+    <div class="vside"><div><b>1 · Prompt</b>tujuan, penonton, durasi, gaya</div><div><b>2 · Naskah</b>papan cerita per adegan</div><div><b>3 · Tokoh</b>lembar karakter dan palet warna</div><div><b>4 · Animatic</b>pratinjau gerak dan teks</div><div><b>5 · Prompt adegan</b>bahasa Inggris untuk gambar dan video</div><div><b>6 · Referensi</b>gaya dari Pinterest</div><div><b>7 · Serial</b>rencana episode dan cek fakta</div></div>
+  </div>
+  <aside class="notes">Contoh: animasi pendek "Ke mana air hujan pergi?" dengan tokoh Nara dan Tetes, untuk materi daur air.
+Perhatikan urutannya: cerita dan tokoh dulu, baru gambar dan video. Lembar karakter membuat tokoh tetap sama dari adegan ke adegan.
+Prompt adegan ditulis dalam bahasa Inggris karena alat pembuat gambar dan video umumnya lebih akurat dengan bahasa Inggris.
+Langkah 6: unggah gambar referensi dari Pinterest; Claude menyesuaikan prompt dengan gaya gambar itu.
+Langkah 7: rencana serial disertai daftar cek fakta; isi sains tetap diperiksa guru.</aside>
+</section>
 
-Buat naskah video 45 detik, 6 adegan, tentang nilai kejujuran. Tokoh utama: Raka, 10 tahun, kopiah putih, baju koko hijau, tas biru.
+<!-- 12 PROMPT ANIMASI -->
+<section class="slide">
+  <h2>Resep prompt animasi pembelajaran</h2>
+  <div class="pgrid grow">
+    <div class="pb"><h3>1 · Ke Claude: naskah dan prompt per adegan <button class="cp">Salin</button></h3><pre>Kamu penulis naskah animasi anak dan guru IPA. Saya guru kelas 7 yang membuat video pendek untuk membuka pelajaran daur air.
+
+Buat naskah video 45 detik, 6 adegan. Tokoh: Nara (anak perempuan 11 tahun, kerudung kuning, jas hujan biru) dan Tetes (setetes air yang bisa bicara).
 
 Untuk tiap adegan tuliskan:
 1) durasi, 2) narasi atau dialog (maks. 15 kata),
 3) prompt gambar dalam bahasa Inggris,
 4) prompt gerak kamera dalam bahasa Inggris.
 
-Aturan: 3 detik pertama memancing rasa ingin tahu. Jangan menggambarkan sosok Nabi atau sahabat. Tandai setiap ayat/hadis dengan [CEK USTAZ]. Gaya visual konsisten: animasi 3D lembut, cahaya hangat, format 9:16.
+Aturan: 3 detik pertama memancing rasa ingin tahu. Istilah sains harus benar untuk kelas 7; tandai bagian yang perlu dicek dengan [CEK]. Gaya visual konsisten: animasi 3D lembut, cahaya hangat, format 9:16.
 
-Tampilkan sebagai tabel, lalu tambahkan satu prompt "character sheet" untuk Raka.</pre></div>
+Tampilkan sebagai tabel, lalu tambahkan satu prompt lembar karakter untuk Nara dan Tetes.</pre></div>
     <div class="pcol">
-      <div class="pb"><h3>2 · Tokoh acuan (sekali saja) <button class="cp">Salin</button></h3><pre>Character reference sheet, stylized 3D animated film style, a 10-year-old Indonesian boy named Raka, round face, warm brown skin, white kufi cap, green koko shirt, dark trousers, blue backpack, friendly expression, front, side and back view, plain light grey background, consistent proportions</pre></div>
-      <div class="pb"><h3>3 · Adegan: gambar <button class="cp">Salin</button></h3><pre>Stylized 3D animated film still, the same boy from the reference kneeling on a red mosque carpet, finding a brown leather wallet, surprised expression, warm morning light through arched windows, shallow depth of field, vertical 9:16, no text</pre></div>
-      <div class="pb"><h3>4 · Adegan: gerak <button class="cp">Salin</button></h3><pre>Slow push-in toward his face; he looks left and right, then holds the wallet to his chest. Gentle ambient mosque sounds, no music, no on-screen text. 6 seconds.</pre></div>
+      <div class="pb"><h3>2 · Lembar karakter (sekali saja) <button class="cp">Salin</button></h3><pre>Character reference sheet, stylized 3D animated film style, an 11-year-old Indonesian girl named Nara, yellow hijab, blue raincoat, red boots, curious expression, next to a small friendly water droplet character with big eyes, front, side and back view, plain light grey background, consistent proportions</pre></div>
+      <div class="pb"><h3>3 · Adegan: gambar <button class="cp">Salin</button></h3><pre>Stylized 3D animated film still, the same girl from the reference standing by a village river after rain, the water droplet character sitting on her palm, soft mist rising from the water surface, warm morning light, vertical 9:16, no text</pre></div>
+      <div class="pb"><h3>4 · Adegan: gerak <button class="cp">Salin</button></h3><pre>Slow push-in toward the droplet; it waves, then begins to float upward as vapor. Gentle river and bird sounds, no music, no on-screen text. 6 seconds.</pre></div>
     </div>
   </div>
-  <div class="tipline">Unggah gambar tokoh acuan di setiap adegan (image-to-video) agar wajah Raka tidak berubah dari klip ke klip. Gabungkan klip, suara, dan teks di CapCut.</div>
+  <div class="tipline">Unggah lembar karakter di setiap adegan (image-to-video) agar wajah tokoh tidak berubah dari klip ke klip. Gabungkan klip, suara, dan teks di CapCut.</div>
+  <aside class="notes">Prompt nomor 1 ditulis dalam bahasa Indonesia ke Claude. Hasilnya berupa tabel adegan, dan setiap baris sudah berisi prompt bahasa Inggris.
+Prompt 2 sampai 4 disalin ke alat pembuat gambar atau video (misalnya Gemini/Veo, ChatGPT/Sora, atau alat lain yang tersedia).
+Tombol "Salin" di setiap kotak menyalin prompt langsung.
+Ganti topik dan tokoh sesuai mata pelajaran masing-masing.</aside>
 </section>
 
-<!-- 12 START WITH PROBLEMS -->
+<!-- 13 START WITH PROBLEMS -->
 <section class="slide">
   <h2>Start with problems</h2>
-  <p class="lead">Produk yang berguna, baik di pendidikan, hiburan, maupun dakwah, lahir dari masalah nyata di sekitar kita, bukan dari alat yang sedang ramai.</p>
-  <div class="pr">
+  <p class="lead">Produk yang berguna lahir dari masalah nyata di sekitar kita. Alat yang sedang ramai baru dipilih setelah masalahnya jelas.</p>
+  <div class="pr grow">
     <div class="steps">
       <div><i>1</i>Masalah apa yang terjadi berulang kali?</div>
       <div><i>2</i>Siapa yang paling merasakannya?</div>
       <div><i>3</i>Solusi terkecil apa yang bisa dicoba minggu ini?</div>
       <div><i>4</i>Di bagian mana AI benar-benar membantu?</div>
       <div><i>5</i>Bagaimana kita tahu berhasil?</div>
-      <div class="pb" style="display:block;margin-top:6px"><h3>Prompt pembuka <button class="cp">Salin</button></h3><pre style="font-size:16.5px">Saya [peran] di [tempat]. Masalah yang berulang: [...]. Yang paling terdampak: [...]. Bantu saya merancang solusi paling sederhana yang bisa dicoba minggu ini, alat yang dibutuhkan, dan cara mengukur keberhasilannya. Tanyakan dulu 3 hal yang belum jelas sebelum menjawab.</pre></div>
+      <div class="pb" style="display:block;margin-top:4px"><h3>Prompt pembuka <button class="cp">Salin</button></h3><pre style="font-size:16px">Saya [peran] di [tempat]. Masalah yang berulang: [...]. Yang paling terdampak: [...]. Bantu saya merancang solusi paling sederhana yang bisa dicoba minggu ini, alat yang dibutuhkan, dan cara mengukur keberhasilannya. Tanyakan dulu 3 hal yang belum jelas sebelum menjawab.</pre></div>
     </div>
     <table class="ex">
       <tr><th>Masalah</th><th>Produk</th><th>Alat</th></tr>
       <tr><td>Absensi pagi lama dan membosankan</td><td>Absensi QR dengan satu pertanyaan pemantik harian</td><td>Claude (artifact) atau Google Form + Sheets</td></tr>
-      <tr><td>Guru lupa tenggat dan jadwal rapat</td><td>Agent pengingat di grup WhatsApp atau Gmail</td><td>tugas terjadwal di ChatGPT/Gemini, Claude + connector</td></tr>
-      <tr><td>Anak tidak tertarik mengikuti kajian</td><td>Serial animasi 45 detik dengan tokoh tetap</td><td>Claude + Veo/Sora + CapCut</td></tr>
+      <tr><td>Guru lupa tenggat dan jadwal rapat</td><td>Pengingat otomatis lewat Gmail atau kalender</td><td>tugas terjadwal di ChatGPT/Gemini, Claude + connector</td></tr>
+      <tr><td>Peserta didik bosan di awal pelajaran</td><td>Serial animasi 45 detik dengan tokoh tetap</td><td>Claude + Veo/Sora + CapCut</td></tr>
       <tr><td>Peserta didik malas mengulang materi</td><td>Game kuis dari satu bab buku</td><td>Claude (artifact), dibuka di ponsel</td></tr>
-      <tr><td>Orang tua tidak tahu perkembangan anak</td><td>Ringkasan mingguan otomatis per anak</td><td>Sheets + AI, dicek wali kelas</td></tr>
-      <tr><td>Remaja masjid ingin konten tetapi tidak ada editor</td><td>Kantor konten mini: riset, naskah, desain, pemeriksa</td><td>tim agent + jadwal unggah</td></tr>
+      <tr><td>Orang tua tidak tahu perkembangan anak</td><td>Ringkasan mingguan per anak</td><td>Sheets + AI, dicek wali kelas</td></tr>
+      <tr><td>Sekolah ingin aktif di media sosial tanpa editor</td><td>Kantor konten mini: riset, naskah, desain, pemeriksa</td><td>tim agent + jadwal unggah</td></tr>
     </table>
   </div>
+  <aside class="notes">Latihan singkat (3 menit): setiap peserta menulis satu masalah yang berulang di sekolahnya, lalu menjawab lima pertanyaan di kiri.
+Tabel kanan adalah contoh. Perhatikan urutan kolomnya: masalah dulu, produk, baru alat.
+Prompt pembuka bisa disalin dan dipakai di AI apa pun. Kalimat terakhir ("Tanyakan dulu 3 hal") membuat AI menggali konteks sebelum menjawab.</aside>
 </section>
 
-<!-- 13 USAGE 1 -->
+<!-- 14 TOKEN -->
 <section class="slide">
-  <h2>How to save usage: kenapa kuota cepat habis</h2>
-  <div class="us">
-    <div class="chartbox">
-      <h3>Setiap pesan baru membuat AI membaca ulang seluruh percakapan</h3>
-      <div class="legend"><span><i style="background:var(--rose)"></i>satu chat panjang untuk semua tugas</span><span><i style="background:var(--cyan)"></i>chat baru setiap 5 pesan</span></div>
-      <svg id="tokchart" viewBox="0 0 860 560" style="width:100%;height:auto"></svg>
-      <p class="src">Ilustrasi: tiap pesan dan jawaban ±800 token. Angka sebenarnya berbeda per model dan aplikasi.</p>
+  <h2>Cara AI membaca: semua teks dipotong menjadi token</h2>
+  <div class="tk grow">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="card"><div class="tkhead"><b>Bahasa Indonesia</b><span id="nid"></span></div><div class="chips" id="tid"></div></div>
+      <div class="card"><div class="tkhead"><b>Bahasa Inggris, isi yang sama</b><span id="nen"></span></div><div class="chips" id="ten"></div></div>
+      <div class="card" style="padding:22px 28px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px" id="tw"></div></div>
+      <p class="src">Potongan token asli dari tokenizer GPT-4o (o200k_base). Tokenizer Claude dan Gemini berbeda, tetapi prinsipnya sama.</p>
     </div>
-    <div class="eat">
-      <div><b>Riwayat chat</b><span>Dibaca ulang di setiap pesan. Percakapan ke-30 jauh lebih mahal dari yang pertama.</span></div>
-      <div><b>File PDF</b><span>Sekitar <em>1.500–3.000 token per halaman</em>; PDF hasil pindaian dibaca sebagai gambar.</span></div>
-      <div><b>Gambar</b><span>Kira-kira <em>(lebar × tinggi) ÷ 750</em> token; gambar 1.000×1.000 piksel ≈ 1.300 token.</span></div>
-      <div><b>Mode berpikir</b><span>Extended thinking, deep research: menulis "catatan" panjang sebelum menjawab.</span></div>
-      <div><b>Connector & alat</b><span>Daftar alat dan hasil pencarian web ikut masuk ke ingatan percakapan.</span></div>
-      <div><b>Agent</b><span>Banyak langkah, banyak pemanggilan model; bisa belasan kali lipat chat biasa.</span></div>
-      <p class="src">Angka token: dokumentasi Anthropic (PDF support, Vision). Perlu dicek ulang untuk aplikasi lain.</p>
+    <div class="kv">
+      <div><b>Token</b><span>potongan kata, tanda baca, atau spasi. Model tidak membaca huruf, tetapi nomor token.</span></div>
+      <div><b>±1,5×</b><span>dalam contoh ini, kalimat bahasa Indonesia memerlukan 33 token; versi Inggrisnya 22 token.</span></div>
+      <div><b>Kuota</b><span>dihitung dalam token: yang kita kirim, yang dibaca ulang, dan yang ditulis AI.</span></div>
+      <div><b>Konteks</b><span>batas token yang bisa "diingat" dalam satu percakapan. Lewat dari batas, bagian awal diringkas atau terlupa.</span></div>
     </div>
   </div>
+  <aside class="notes">Setiap kotak berwarna adalah satu token. Kata yang umum dalam bahasa Inggris (water, cycle, students) cukup satu token. Kata bahasa Indonesia sering terpecah: "didik" menjadi "did" + "ik", "pembahasan" menjadi tiga potong.
+Akibatnya, teks bahasa Indonesia yang sama panjangnya memakai lebih banyak token. Ini salah satu alasan prompt bahasa Inggris sedikit lebih hemat, walaupun bahasa Indonesia tetap boleh dipakai.
+Angka di slide diukur langsung dengan tokenizer GPT-4o; model lain akan sedikit berbeda.</aside>
 </section>
 
-<!-- 14 USAGE 2 -->
+<!-- 15 PROBABILITAS -->
 <section class="slide">
-  <h2>How to save usage: dua belas kebiasaan</h2>
-  <div class="tips">
+  <h2>Cara AI menjawab: menebak token berikutnya</h2>
+  <div class="pbx grow">
+    <div class="card">
+      <div class="prompt">Daur air dimulai ketika air laut <i>&nbsp;?&nbsp;</i></div>
+      <div class="bars" id="pb1"></div>
+      <div class="temp" id="temp"><button data-t="0.3">Suhu rendah</button><button data-t="1" class="on">Suhu sedang</button><button data-t="2">Suhu tinggi</button></div>
+      <p style="font-size:20px;line-height:1.45;color:var(--body);margin-top:14px">Suhu (<i>temperature</i>) rendah membuat AI hampir selalu memilih yang teratas. Suhu tinggi memberi peluang pada pilihan lain: lebih kreatif, tetapi lebih mudah melenceng.</p>
+    </div>
+    <div class="card">
+      <div class="prompt">Kepala sekolah pertama MTs kami bernama <i>&nbsp;?&nbsp;</i></div>
+      <div class="bars flat" id="pb2"></div>
+      <p style="font-size:21px;line-height:1.45;color:var(--body);margin-top:18px">Jika jawabannya tidak ada dalam data latihan, peluangnya tersebar rata. Model tetap memilih salah satu dan menulisnya dengan yakin. <b style="color:#a3401a">Inilah asal halusinasi.</b></p>
+      <div class="loop"><span>teks</span><i>→</i><span>token</span><i>→</i><span>peluang tiap token</span><i>→</i><span>pilih satu</span><i>→</i><span>ulangi</span></div>
+    </div>
+  </div>
+  <p class="src" style="margin-top:12px">Angka peluang adalah ilustrasi untuk menjelaskan mekanisme, bukan keluaran model tertentu.</p>
+  <aside class="notes">Model bahasa bekerja satu token demi satu token: dari semua kemungkinan lanjutan, ia menghitung peluangnya, memilih satu, menambahkannya ke teks, lalu mengulang.
+Klik tombol suhu untuk melihat bagaimana distribusi berubah.
+Kotak kanan menjelaskan halusinasi: model tidak punya tombol "saya tidak tahu" bawaan. Jika fakta itu tidak pernah ia pelajari, ia tetap memilih nama yang terdengar masuk akal.
+Pesan praktis: untuk fakta lokal (nama, tanggal, nomor peraturan), berikan dokumennya ke AI atau periksa sendiri.</aside>
+</section>
+
+<!-- 16 KUOTA -->
+<section class="slide">
+  <h2>Kenapa kuota cepat habis</h2>
+  <div class="qt grow">
+    <div class="card">
+      <h3 style="font-size:25px">Setiap pesan baru, AI membaca ulang semua lapisan ini</h3>
+      <div class="layers">
+        <div style="background:#e7e1f7">Instruksi sistem<small>aturan aplikasi</small></div>
+        <div style="background:#dbe8f7">Project dan file<small>silabus, PDF, gambar</small></div>
+        <div style="background:#dcf0e3">Alat dan connector<small>daftar alat, hasil pencarian</small></div>
+        <div style="background:#f6ecc9;padding:26px 18px">Riwayat percakapan<small>makin panjang setiap pesan</small></div>
+        <div style="background:#fde3d6">Pesan baru<small>yang kita ketik</small></div>
+      </div>
+      <svg id="tokchart" viewBox="0 0 860 330" style="width:100%;height:auto;margin-top:16px"></svg>
+      <p class="src">Ilustrasi: tiap pesan dan jawaban ±800 token.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:25px">Berapa token yang dipakai?</h3>
+      <div class="hb" id="hb"></div>
+      <p class="src" style="margin-top:18px">Prompt: diukur dengan tokenizer GPT-4o. Gambar dan PDF: dokumentasi Anthropic (Vision; PDF support). Multi-agent: Anthropic Engineering, Juni 2025. Skala logaritmik.</p>
+    </div>
+  </div>
+  <aside class="notes">Lapisan kiri: setiap kali kita menekan kirim, seluruh lapisan dibaca ulang dari atas. Riwayat percakapan adalah lapisan yang terus menebal.
+Grafik garis: satu chat panjang untuk 30 pesan memakai sekitar 372 ribu token kumulatif, sedangkan memulai chat baru setiap 5 pesan hanya sekitar 72 ribu.
+Grafik batang kanan memakai skala logaritmik agar angka kecil dan besar muat bersama. Perhatikan: satu halaman PDF bisa setara 50 sampai 90 kali prompt pendek.</aside>
+</section>
+
+<!-- 17 HEMAT -->
+<section class="slide">
+  <h2>Dua belas kebiasaan hemat kuota</h2>
+  <div class="tips grow">
     <div class="tg"><h3>Percakapan</h3>
       <div><b>Satu tugas, satu chat</b><span>Mulai chat baru saat topik berganti.</span></div>
-      <div><b>Sunting, jangan menambah</b><span>Jika jawaban meleset, ubah pesan awal. Pesan "bukan begitu" menambah riwayat.</span></div>
-      <div><b>Ringkas lalu pindah</b><span>Minta ringkasan, salin ke chat baru, lanjutkan dari sana.</span></div></div>
+      <div><b>Sunting pesan awal</b><span>Jika jawaban meleset, ubah prompt pertama. Pesan koreksi menambah riwayat.</span></div>
+      <div><b>Ringkas lalu pindah</b><span><code>ringkas percakapan ini dalam 10 poin</code>, salin ke chat baru.</span></div></div>
     <div class="tg"><h3>Prompt</h3>
-      <div><b>Satu pesan lengkap</b><span>Gabungkan pertanyaan dan semua aturan dalam satu kali kirim.</span></div>
-      <div><b>Batasi panjang jawaban</b><span><code>maksimal 150 kata, tanpa pengantar</code></span></div>
-      <div><b>Ubah bagian saja</b><span><code>ubah bagian 3 saja, sisanya tetap</code> daripada menulis ulang semuanya.</span></div></div>
+      <div><b>Satu pesan lengkap</b><span>Tugas, konteks, aturan, dan format dalam satu kali kirim.</span></div>
+      <div><b>Batasi panjang</b><span><code>maksimal 150 kata, tanpa pengantar</code></span></div>
+      <div><b>Ubah bagian saja</b><span><code>ubah bagian 3 saja, sisanya tetap</code></span></div></div>
     <div class="tg"><h3>File</h3>
       <div><b>Potong PDF</b><span>Kirim halaman yang diperlukan, bukan buku utuh.</span></div>
-      <div><b>Teks lebih hemat dari foto</b><span>Tempel teks; hindari foto halaman atau PDF pindaian.</span></div>
-      <div><b>Simpan di Project</b><span>Bahan tetap (silabus, gaya bahasa) diletakkan di Project, tidak diunggah berulang.</span></div></div>
-    <div class="tg"><h3>Model &amp; batas</h3>
+      <div><b>Teks lebih hemat</b><span>Tempel teks; hindari foto halaman dan PDF hasil pindaian.</span></div>
+      <div><b>Simpan di Project</b><span>Bahan tetap diletakkan di Project, tidak diunggah berulang.</span></div></div>
+    <div class="tg"><h3>Model dan fitur</h3>
       <div><b>Model sesuai tugas</b><span>Model ringan untuk merapikan teks; model besar untuk analisis.</span></div>
-      <div><b>Matikan yang tidak dipakai</b><span>Thinking, riset mendalam, pencarian web, connector.</span></div>
-      <div><b>Pantau batas</b><span>Claude: batas per 5 jam dan mingguan (<code>Settings › Usage</code>). Kerjakan yang berat setelah reset.</span></div></div>
+      <div><b>Matikan yang tidak dipakai</b><span>Mode berpikir, riset mendalam, pencarian web, connector.</span></div>
+      <div><b>Pantau batas</b><span>Claude: batas per 5 jam dan mingguan, lihat <code>Settings › Usage</code>.</span></div></div>
   </div>
+  <aside class="notes">Pilih tiga kebiasaan yang paling mudah: satu tugas satu chat, sunting pesan awal, dan potong PDF.
+"Sunting pesan awal": di Claude dan ChatGPT ada ikon pensil pada pesan kita. Mengedit pesan membuat cabang baru tanpa menumpuk riwayat koreksi.
+Batas pemakaian Claude (per 5 jam dan mingguan) berlaku sejak 2025; angka pastinya bisa berubah, jadi cek halaman Usage di akun masing-masing.</aside>
 </section>
 
-<!-- 15 PENUTUP -->
-<section class="slide" id="s-end">
-  <h2 style="font-size:96px">Mulai dari masalah.<br><span style="color:var(--cyan)">Arahkan, lalu periksa.</span></h2>
-  <div class="end3">
-    <div><b>Safety</b><span>Data peserta didik tidak diunggah sembarangan; dalil diperiksa.</span></div>
-    <div><b>Skill</b><span>Prompt yang jelas, workflow yang rapi, kuota yang hemat.</span></div>
-    <div><b>Ethic &amp; Culture</b><span>AI sebagai asisten. Proses berpikir tetap milik kita dan anak-anak.</span></div>
+<!-- 18 KUIS -->
+<section class="slide">
+  <div class="kz">
+    <div>
+      <h2>Kuis: prompt mana yang paling tepat?</h2>
+      <p class="lead">Buka di ponsel. Setiap soal berisi beberapa prompt yang mirip; hanya satu yang paling tepat.</p>
+      <ol>
+        <li><b>12 soal</b>, setiap soal punya pembahasan setelah dijawab</li>
+        <li>Perbedaannya halus: konteks, batasan, format, data pribadi, cara memeriksa</li>
+        <li>Skor akhir muncul di layar ponsel masing-masing</li>
+      </ol>
+    </div>
+    <div class="qr"><img src="assets/qr-kuis.png" alt="QR kuis"><span>ashraffikri80-web.github.io/melek-ai/seminar-yapis/kuis/</span></div>
   </div>
-  <p style="margin-top:60px;font-size:30px;color:var(--mute)">Terima kasih · Ashraf Fikri Yathier, M.E.P.P.</p>
+  <aside class="notes">Beri waktu 8 sampai 10 menit. Peserta tidak perlu masuk akun apa pun.
+Setelah selesai, bahas dua soal yang paling banyak salah (tanyakan langsung ke peserta).
+Halaman kuis bisa dibuka lagi setelah seminar.</aside>
+</section>
+
+<!-- 19 PENUTUP -->
+<section class="slide" style="justify-content:center">
+  <h2 style="font-size:92px">Mulai dari masalah.<br><span style="color:var(--blue)">Arahkan AI, lalu periksa hasilnya.</span></h2>
+  <div class="end3">
+    <div><b>Safety</b><span>Data peserta didik disamarkan. Fakta penting diperiksa ke sumber aslinya.</span></div>
+    <div><b>Skill</b><span>Prompt yang jelas, workflow yang rapi, kuota yang hemat.</span></div>
+    <div><b>Ethic</b><span>Penilaian tidak hanya bersandar pada detektor. Karya AI diberi keterangan.</span></div>
+    <div><b>Culture</b><span>Proses berpikir tetap milik guru dan peserta didik.</span></div>
+  </div>
+  <p style="margin-top:56px;font-size:30px;color:var(--mute)">Terima kasih · Ashraf Fikri Yathier, M.E.P.P.</p>
+  <aside class="notes">Kembali ke empat kata tema seminar. Masing-masing dihubungkan dengan satu kebiasaan konkret dari materi hari ini.
+Tutup dengan mengajak peserta mencoba satu langkah minggu ini: memilih satu masalah berulang di sekolah, lalu mencoba satu alur kerja yang tadi diperlihatkan.</aside>
 </section>
 
 </div>
-<div id="hud"><span id="pg"></span><button id="bp">◀</button><button id="bn">▶</button><button id="bf">⛶</button></div>
+<div id="notesbox"></div>
+<div id="hud"><span id="pg"></span><button id="bn2" title="Catatan (N)">N</button><button id="bp">◀</button><button id="bn">▶</button><button id="bf">⛶</button></div>
 <script>
-const REELS=[
- ["DhHELfeSTYK","https://www.instagram.com/reel/DhHELfeSTYK/"],["DhCAnydyTDh","https://www.instagram.com/reel/DhCAnydyTDh/"],
- ["DgIdG_fzfAH","https://www.instagram.com/reel/DgIdG_fzfAH/"],["DesinHNxhxu","https://www.instagram.com/reel/DesinHNxhxu/"],
- ["DgibW3PJ7He","https://www.instagram.com/reel/DgibW3PJ7He/"],["DgfCu9UzoxW","https://www.instagram.com/reel/DgfCu9UzoxW/"]];
-const CHAP={"v1": [{"t": 0, "n": "Pembuka"}, {"t": 13.4, "n": "Nobel untuk AlphaFold"}, {"t": 32.0, "n": "Emas olimpiade matematika"}, {"t": 49.2, "n": "AI belajar sendiri"}, {"t": 65.9, "n": "Dunia konten"}, {"t": 93.2, "n": "Hiburan: mod dan game"}, {"t": 129.6, "n": "AI agent"}, {"t": 150.6, "n": "Kecerdasan super"}, {"t": 180.4, "n": "Penutup"}], "v2": [{"t": 0, "n": "Anak dan layar"}, {"t": 14.0, "n": "Veo 3 dan Sora 2"}, {"t": 45.2, "n": "Tiga kunci dakwah"}, {"t": 70.3, "n": "Batas yang dijaga"}, {"t": 87.9, "n": "Alur lima langkah"}, {"t": 117.4, "n": "Prompt ke Claude"}, {"t": 139.6, "n": "Papan cerita"}, {"t": 155.0, "n": "Penutup"}]};
+const REELS=["DhHELfeSTYK","DhCAnydyTDh","DgIdG_fzfAH","DesinHNxhxu","DgibW3PJ7He","DgfCu9UzoxW"];
+const GRAD=["#1d4e89,#3b82c4","#d97757,#e0a526","#2f8f5b,#3b82c4","#7b6ce0,#d97757","#14233a,#3b82c4","#c2410c,#7b6ce0"];
 const THUMBS={};
-const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('yapis_'+k)||'null');localStorage.setItem('yapis_'+k,JSON.stringify(v))}catch(e){}};
+const TOK={"id": {"n": 33, "w": 20, "c": 134, "toks": ["B", "uat", "kan", " lima", " soal", " pilihan", " g", "anda", " tentang", " da", "ur", " air", " untuk", " peserta", " did", "ik", " kelas", " tuj", "uh", ",", " lengkap", " dengan", " k", "unci", " jaw", "aban", " dan", " pemb", "ah", "asan", " sing", "kat", "."]}, "en": {"n": 22, "w": 19, "c": 137, "toks": ["Create", " five", " multiple", "-choice", " questions", " about", " the", " water", " cycle", " for", " seventh", " grade", " students", ",", " complete", " with", " answer", " keys", " and", " short", " explanations", "."]}, "w1": {"n": 6, "w": 2, "c": 28, "toks": ["Pemb", "elajaran", " berd", "ifer", "ens", "iasi"]}, "w2": {"n": 3, "w": 1, "c": 12, "toks": ["men", "yen", "angkan"]}, "w3": {"n": 4, "w": 1, "c": 15, "toks": ["Ass", "alam", "uala", "ikum"]}, "w4": {"n": 4, "w": 1, "c": 12, "toks": ["f", "otos", "int", "esis"]}};
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('yapis2_'+k)||'null');localStorage.setItem('yapis2_'+k,JSON.stringify(v))}catch(e){}};
 // reels
 const rbox=document.getElementById('reels');
-REELS.forEach(([id,url],i)=>{
-  const a=document.createElement('a');a.className='reel';a.href=url;a.target='_blank';a.rel='noopener';
+REELS.forEach((id,i)=>{
+  const a=document.createElement('a');a.className='reel';a.href=`https://www.instagram.com/reel/${id}/`;a.target='_blank';a.rel='noopener';
   const th=LS('thumb_'+id)||THUMBS[id]||'';
-  a.innerHTML=`<div class="thumb" style="${th?`background-image:url(${th})`:''}"></div><div class="ov"></div><span class="ig">Reel</span><span class="drop">seret gambar ke sini</span><div class="play">▶</div><div class="meta"><b>Contoh ${i+1}</b><span>instagram.com/reel/${id}</span></div>`;
+  a.style.background=`linear-gradient(160deg,${GRAD[i]})`;
+  a.innerHTML=`<div class="thumb"></div><div class="ov"></div><span class="ig">Instagram Reel</span><div class="num">${i+1}</div><div class="play">▶</div><div class="meta"><b>Contoh ${i+1}</b><span>instagram.com/reel/${id}</span></div>`;
+  const setT=d=>{a.querySelector('.thumb').style.backgroundImage=`url(${d})`;a.classList.add('has');};if(th)setT(th);
   a.addEventListener('dragover',e=>{e.preventDefault();a.classList.add('dragover')});
   a.addEventListener('dragleave',()=>a.classList.remove('dragover'));
   a.addEventListener('drop',e=>{e.preventDefault();a.classList.remove('dragover');const f=e.dataTransfer.files[0];if(!f)return;
     const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const w=360,h=640;c.width=w;c.height=h;const x=c.getContext('2d');
       const s=Math.max(w/img.width,h/img.height);x.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s);
-      const d=c.toDataURL('image/jpeg',.82);a.querySelector('.thumb').style.backgroundImage=`url(${d})`;LS('thumb_'+id,d);};
-    img.src=URL.createObjectURL(f);});
+      const d=c.toDataURL('image/jpeg',.82);setT(d);LS('thumb_'+id,d);};img.src=URL.createObjectURL(f);});
   rbox.appendChild(a);
 });
-// refs
-function drawRefs(){const box=document.getElementById('refs');const list=LS('refs')||[];box.innerHTML='';
-  for(let i=0;i<Math.max(4,list.length+(list.length%4?4-list.length%4:0));i++){const r=list[i];
-    if(r){const a=document.createElement('a');a.className='ref full';a.href=r.u;a.target='_blank';a.innerHTML=`<b></b><span></span><i class="x" title="hapus">✕</i>`;
-      a.querySelector('b').textContent=r.t;a.querySelector('span').textContent=r.u.replace(/^https?:\/\//,'');
-      a.querySelector('.x').onclick=e=>{e.preventDefault();list.splice(i,1);LS('refs',list);drawRefs();};box.appendChild(a);}
-    else{const d=document.createElement('div');d.className='ref';d.textContent='Slot kosong: tautan video referensi berikutnya';d.onclick=()=>openForm();box.appendChild(d);}}}
-function openForm(){document.getElementById('refform').classList.add('on');document.getElementById('rt').focus();}
-document.getElementById('addref').onclick=openForm;
-document.getElementById('rsave').onclick=()=>{const t=document.getElementById('rt').value.trim(),u=document.getElementById('ru').value.trim();if(!u)return;
-  const list=LS('refs')||[];list.push({t:t||'Referensi',u:/^https?:/.test(u)?u:'https://'+u});LS('refs',list);
-  document.getElementById('rt').value='';document.getElementById('ru').value='';document.getElementById('refform').classList.remove('on');drawRefs();};
-drawRefs();
-// copy buttons
+// tokens
+(function(){const put=(el,toks)=>{document.getElementById(el).innerHTML=toks.map((t,i)=>`<span class="c${i%5}">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('');};
+  if(!TOK.id)return;put('tid',TOK.id.toks);put('ten',TOK.en.toks);
+  document.getElementById('nid').innerHTML=`${TOK.id.n} <small>token · ${TOK.id.w} kata</small>`;document.getElementById('nen').innerHTML=`${TOK.en.n} <small>token · ${TOK.en.w} kata</small>`;
+  document.getElementById('tw').innerHTML=['w1','w2','w3','w4'].map(k=>`<div><div class="w">${TOK[k].toks.join('')}</div><div class="chips" style="margin-top:8px">${TOK[k].toks.map((t,i)=>`<span class="c${i%5}" style="font-size:18px">${t}</span>`).join('')}</div><div class="src" style="margin-top:6px">${TOK[k].n} token</div></div>`).join('');})();
+// probability bars
+const P1=[["menguap",.58],["dipanaskan",.18],["terkena",.10],["mengalir",.06],["membeku",.03],["lainnya",.05]];
+const P2=[["Bapak H.",.09],["Ibu Hj.",.08],["Drs.",.08],["Bapak M.",.07],["Ustaz",.06],["lainnya",.62]];
+function bars(id,P,T){const w=P.map(([k,p])=>Math.pow(p,1/T));const s=w.reduce((a,b)=>a+b,0);
+  document.getElementById(id).innerHTML=P.map(([k],i)=>{const v=w[i]/s;return `<div><span>${k}</span><div class="tr"><i style="width:${(v*100).toFixed(1)}%"></i></div><em>${(v*100).toFixed(0)}%</em></div>`}).join('');}
+bars('pb1',P1,1);bars('pb2',P2,1);
+document.querySelectorAll('#temp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#temp button').forEach(x=>x.classList.toggle('on',x===b));bars('pb1',P1,+b.dataset.t);});
+// token chart
+(function(){const s=document.getElementById('tokchart');const W=860,H=330,L=80,B=50,T=14,R=20;const n=30,per=800;
+  const long=[],fresh=[];let a=0,b=0;for(let i=1;i<=n;i++){a+=i*per;b+=(((i-1)%5)+1)*per;long.push(a);fresh.push(b);}
+  const max=long[n-1];const X=i=>L+(W-L-R)*(i)/(n-1),Y=v=>H-B-(H-B-T)*v/max;let h='';
+  for(let k=0;k<=4;k++){const v=max*k/4;h+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ece9e1"/><text x="${L-12}" y="${Y(v)+6}" fill="#8a909b" font-size="15" text-anchor="end" font-family="JetBrains Mono">${Math.round(v/1000)}rb</text>`;}
+  [1,5,10,15,20,25,30].forEach(i=>h+=`<text x="${X(i-1)}" y="${H-B+24}" fill="#8a909b" font-size="15" text-anchor="middle" font-family="JetBrains Mono">${i}</text>`);
+  h+=`<text x="${(W+L)/2}" y="${H-4}" fill="#6b7585" font-size="16" text-anchor="middle">pesan ke-</text>`;
+  const p=arr=>arr.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+  h+=`<path d="${p(long)}" stroke="#d97757" stroke-width="5" fill="none"/><path d="${p(fresh)}" stroke="#1d4e89" stroke-width="5" fill="none"/>`;
+  h+=`<text x="${X(n-1)-20}" y="${Y(long[n-1])+28}" fill="#a3401a" font-size="20" font-weight="700" text-anchor="end">satu chat panjang: ${Math.round(long[n-1]/1000)} ribu token</text>`;
+  h+=`<text x="${X(n-1)-8}" y="${Y(fresh[n-1])-14}" fill="#1d4e89" font-size="20" font-weight="700" text-anchor="end">chat baru tiap 5 pesan: ${Math.round(fresh[n-1]/1000)} ribu</text>`;
+  s.innerHTML=h;})();
+// horizontal log bars
+(function(){const D=[["Prompt 20 kata, bahasa Indonesia","diukur",33,""],["Prompt yang sama, bahasa Inggris","diukur",22,""],["Gambar 1.000 × 1.000 piksel","(lebar×tinggi)÷750",1333,""],["Satu halaman PDF","1.500–3.000",3000,"o"],["Buku PDF 100 halaman","150–300 ribu",300000,"o"],["Chat 30 pesan, dibaca ulang","ilustrasi",372000,"o"],["Tugas multi-agent","±15× chat biasa",5580000,"o"]];
+  const lo=Math.log10(10),hi=Math.log10(6e6);const fmt=v=>v>=1e6?(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':v>=1e3?Math.round(v/1e3).toLocaleString('id-ID')+' rb':v;
+  document.getElementById('hb').innerHTML=D.map(([l,s,v,c])=>`<div><div class="l">${l}<small>${s}</small></div><div><div class="b ${c}" style="width:${((Math.log10(v)-lo)/(hi-lo)*100).toFixed(1)}%">${fmt(v)}</div></div></div>`).join('');})();
+// copy
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.closest('.pb').querySelector('pre').innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Tersalin';setTimeout(()=>b.textContent='Salin',1500)})});
 // graph toggle
 document.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tog button').forEach(x=>x.classList.toggle('on',x===b));
   const g=document.getElementById('gbox');g.classList.remove('mode-mit','mode-kita');g.classList.add('mode-'+b.dataset.m);});
-// token chart
-(function(){const s=document.getElementById('tokchart');const W=860,H=560,L=80,B=60,T=20,R=20;const n=30,per=800;
-  const long=[],fresh=[];let a=0,b=0;for(let i=1;i<=n;i++){a+=i*per;b+=(((i-1)%5)+1)*per;long.push(a);fresh.push(b);}
-  const max=long[n-1];const X=i=>L+(W-L-R)*(i)/(n-1),Y=v=>H-B-(H-B-T)*v/max;let h='';
-  for(let k=0;k<=4;k++){const v=max*k/4;h+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d3a52"/><text x="${L-12}" y="${Y(v)+6}" fill="#7f9bb0" font-size="16" text-anchor="end" font-family="JetBrains Mono">${Math.round(v/1000)}rb</text>`;}
-  [1,5,10,15,20,25,30].forEach(i=>h+=`<text x="${X(i-1)}" y="${H-B+28}" fill="#7f9bb0" font-size="16" text-anchor="middle" font-family="JetBrains Mono">${i}</text>`);
-  h+=`<text x="${(W+L)/2}" y="${H-8}" fill="#9db4c6" font-size="18" text-anchor="middle">pesan ke-</text>`;
-  const p=arr=>arr.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
-  h+=`<path d="${p(long)}" stroke="#ef7a6a" stroke-width="5" fill="none"/><path d="${p(fresh)}" stroke="#48d3e8" stroke-width="5" fill="none"/>`;
-  h+=`<text x="${X(n-1)-60}" y="${Y(long[n-1])+10}" fill="#ef7a6a" font-size="22" font-weight="700" text-anchor="end">${Math.round(long[n-1]/1000)} ribu token</text>`;
-  h+=`<text x="${X(n-1)-8}" y="${Y(fresh[n-1])-16}" fill="#48d3e8" font-size="22" font-weight="700" text-anchor="end">${Math.round(fresh[n-1]/1000)} ribu token · ±${(long[n-1]/fresh[n-1]).toFixed(0)}× lebih hemat</text>`;
-  s.innerHTML=h;})();
-// chapters
-document.querySelectorAll('.chap').forEach(box=>{const v=document.getElementById(box.dataset.for);(CHAP[box.dataset.for]||[]).forEach(c=>{
-  const b=document.createElement('button');const m=Math.floor(c.t/60),s=Math.floor(c.t%60);b.innerHTML=`<i>${m}:${String(s).padStart(2,'0')}</i>${c.n}`;
-  b.onclick=()=>{v.currentTime=c.t+0.05;v.play();};box.appendChild(b);c.b=b;});
-  v.addEventListener('timeupdate',()=>{const cs=CHAP[box.dataset.for]||[];let cur=null;cs.forEach(c=>{if(v.currentTime>=c.t-0.1)cur=c;});cs.forEach(c=>c.b.classList.toggle('cur',c===cur));});});
 // navigation
 const slides=[...document.querySelectorAll('.slide')];let cur=0;
-const qs=new URLSearchParams(location.search);
+const qs=new URLSearchParams(location.search);const nb=document.getElementById('notesbox');
 function fit(){if(document.body.classList.contains('print'))return;const k=Math.min(innerWidth/1920,innerHeight/1080);const d=document.getElementById('deck');d.style.transform=`translate(-50%,-50%) scale(${k})`;d.style.transformOrigin='center';}
 function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j===i));
   document.querySelectorAll('video').forEach(v=>{if(!slides[i].contains(v))v.pause();});
-  const v=slides[i].querySelector('video');if(v&&cur!==i&&!qs.has('print')){v.play().catch(()=>{});}
-  cur=i;document.getElementById('pg').textContent=(i+1)+' / '+slides.length;if(!qs.has('print'))history.replaceState(null,'','#'+(i+1));}
+  const v=slides[i].querySelector('video');if(v&&cur!==i&&!qs.has('print')){v.currentTime=0;v.play().catch(()=>{});}
+  cur=i;document.getElementById('pg').textContent=(i+1)+' / '+slides.length;const n=slides[i].querySelector('aside.notes');nb.textContent=n?n.textContent.trim():'';
+  if(!qs.has('print'))history.replaceState(null,'','#'+(i+1));}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
   if(['ArrowRight','PageDown',' '].includes(e.key)&&!(e.key===' '&&slides[cur].querySelector('video'))){e.preventDefault();go(cur+1);}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
   else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='n'||e.key==='N')nb.classList.toggle('on');
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
-document.getElementById('bp').onclick=()=>go(cur-1);document.getElementById('bn').onclick=()=>go(cur+1);
+document.getElementById('bp').onclick=()=>go(cur-1);document.getElementById('bn').onclick=()=>go(cur+1);document.getElementById('bn2').onclick=()=>nb.classList.toggle('on');
 document.getElementById('bf').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null;});
-if(qs.has('print')){document.body.classList.add('print');}
+if(qs.has('print')){document.body.classList.add('print');document.querySelectorAll('video').forEach(v=>{v.removeAttribute('controls');v.preload='none';});}
 addEventListener('resize',fit);fit();go(qs.has('s')?+qs.get('s')-1:(parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body></html>
