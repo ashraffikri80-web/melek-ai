@@ -198,6 +198,23 @@ table.mx{width:100%;border-collapse:separate;border-spacing:0 12px;margin-top:-1
 .reel.has .num{display:none}
 .reel.dragover{outline:4px dashed var(--sky)}
 /* prompts */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.pl h3{font-size:30px;color:var(--ink)}
+.pl .tr{flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:14px;padding:14px 18px;background:#f4f6f9;font-size:22px;line-height:1.42}
+.pl .tr.pay{background:#fdf1ea}
+.pl .tr b{display:flex;justify-content:space-between;font-size:24px;color:var(--blue);margin-bottom:3px}
+.pl .tr.pay b{color:#b4532f}
+.pl .tr b em{font-style:normal;font-family:var(--mono);font-size:19px}
+.pl small{margin-top:4px;font:13.5px var(--mono);color:#8a909b}
+.hz{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;font-size:23px;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hz th{text-align:left;background:var(--blue);color:#fff;padding:16px 20px;font-size:20px}
+.hz td{padding:19px 20px;border-top:1px solid var(--line);vertical-align:top}
+.hz td:nth-child(3){background:#f4f6f9}.hz td:nth-child(4){background:#fdf1ea}
+.hz td b{color:var(--ink)}
+.hzf{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px;font-size:21px}
+.hzf b{font-size:21px;color:#b4532f;margin-right:6px}
+.hzf span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .pgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:26px}
 .pb{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 26px}
 .pb h3{font-size:21px;color:var(--blue);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -308,7 +325,7 @@ Empat kata di bawah judul (Safety, Skill, Ethic, Culture) adalah tema seminar; k
 
 <!-- 2 TANTANGAN -->
 <section class="slide">
-  <h2>Tantangan kita hari ini</h2>
+  <h2>Tantangan</h2>
   <p class="lead">Empat kebiasaan yang perlu kita ubah, masing-masing dengan langkah yang bisa dimulai minggu ini.</p>
   <div class="t4 grow">
     <div class="card"><div class="top"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
@@ -332,7 +349,7 @@ Kotak hijau di bawah setiap kartu adalah langkah konkret, bukan teori.</aside>
 
 <!-- 3 POSITIF NEGATIF -->
 <section class="slide">
-  <h2>Manfaat dan risiko, dengan buktinya</h2>
+  <h2>Manfaat dan risiko</h2>
   <div class="pn grow">
     <div class="card study">
       <h3>Hampir 1.000 siswa SMA belajar matematika dengan AI, lalu diuji tanpa AI</h3>
@@ -373,25 +390,26 @@ Detektor: peneliti Stanford menguji 7 detektor; lebih dari separuh esai TOEFL da
 
 <!-- 4 VIDEO 1 -->
 <section class="slide" data-video="v1">
-  <div class="vhead"><h2>Yang sudah dikerjakan AI</h2><span class="src">video 1:46 · tanpa narasi, dengan musik</span></div>
+  <div class="vhead"><h2>Yang sudah dikerjakan AI</h2></div>
   <div class="vrow">
     <div class="vbox"><video id="v1" src="assets/v1.mp4" poster="assets/v1.jpg" controls playsinline preload="auto"></video></div>
-    <div class="vside"><div><b>Sains</b>AlphaFold dan Nobel Kimia 2024</div><div><b>Matematika</b>Setara medali emas IMO 2025</div><div><b>Belajar sendiri</b>AlphaGo Zero, 100–0</div><div><b>Konten</b>video, lagu, siaran langsung</div><div><b>Hiburan</b>dunia 3D, mod, game satu orang</div><div><b>Kerja</b>tim AI agent</div><div><b>Arah berikutnya</b>kecerdasan super</div></div>
+    <div class="vside"><div><b>Sains</b>AlphaFold dan Nobel Kimia 2024</div><div><b>Matematika</b>Setara medali emas IMO 2025</div><div><b>Belajar sendiri</b>AlphaGo Zero, 100–0</div><div><b>Konten</b>video, lagu, siaran langsung</div><div><b>Hiburan</b>dunia 3D dan mod game: FIFA Manager, Football Manager</div><div><b>Kerja</b>tim AI agent</div><div><b>Arah berikutnya</b>kecerdasan super</div></div>
   </div>
   <aside class="notes">Video berjalan sendiri. Bicara di atas video, atau jeda di bagian yang ingin dibahas.
 0:07 AlphaFold: memprediksi bentuk lebih dari 200 juta protein; pembuatnya (Demis Hassabis dan John Jumper) mendapat separuh Nobel Kimia 2024.
 0:19 IMO: Juli 2025, Gemini Deep Think meraih 35 dari 42 poin, setara medali emas, menulis pembuktian dalam bahasa biasa dalam batas waktu yang sama dengan peserta.
 0:30 AlphaGo Zero (2017): belajar hanya dari bermain melawan dirinya sendiri, lalu mengalahkan versi yang mengalahkan Lee Sedol 100–0.
 0:42 Konten: HeyGen (video bicara dari foto), Suno (lagu dari satu kalimat), Neuro-sama (streamer AI).
-0:56 Hiburan: Genie 3 membuat dunia 3D yang bisa dijelajahi; mod Mantella membuat tokoh Skyrim bisa diajak bicara; game simulator terbang satu orang (angka pendapatan adalah klaim pembuatnya).
-1:13 AI agent: satu orkestrator membagi tugas ke beberapa agent, dan pemeriksa mengembalikan bagian yang keliru.
-1:27 Kecerdasan super: masih tujuan, belum kenyataan. Para ahli berbeda pendapat soal kapan dan apakah tercapai.
+0:56 Hiburan dan modding: Genie 3 membuat dunia 3D dari satu kalimat. Mantella membuat tokoh Skyrim bisa diajak bicara. FIFA Manager 14 (rilis 25 Oktober 2013, seri terakhir dari EA) terus diperbarui penggemar sebagai "FIFA Manager 2025/2026" (Gamepressure). Mod AI Dialogue untuk Football Manager 26 (sortitoutsi, 2026) membuat konferensi pers dan obrolan tim ditulis AI saat bermain.
+Jika ditanya soal GTA 6: game ini rilis 19 November 2026 hanya untuk PS5 dan Xbox Series; kabar mod multipemain beredar dari versi PC tidak resmi hasil bocoran, jadi tidak ditampilkan di slide.
+1:15 AI agent: satu orkestrator membagi tugas ke beberapa agent, dan pemeriksa mengembalikan bagian yang keliru.
+1:29 Kecerdasan super: masih tujuan, belum kenyataan. Para ahli berbeda pendapat soal kapan dan apakah tercapai.
 Penutup video: tugas kita mengarahkan, memeriksa, dan bertanggung jawab.</aside>
 </section>
 
 <!-- 5 AI AS ASSISTANT -->
 <section class="slide">
-  <h2>AI sebagai asisten: empat tingkat</h2>
+  <h2>AI sebagai asisten</h2>
   <p class="lead">Semakin tinggi tingkatnya, semakin banyak bahan, alat, dan tanggung jawab yang kita serahkan. Pengawasan kita juga harus naik.</p>
   <div class="ladder">
     <div class="lv" style="min-height:400px"><div class="k">Tingkat 1</div><h3>Penjawab</h3><p>Menjawab dari pengetahuan umum. Kita menerima atau menolak jawabannya.</p><div class="ex">"Jelaskan fotosintesis untuk kelas 7."</div></div>
@@ -437,9 +455,22 @@ Garis oranye putus-putus: pemeriksa boleh mengembalikan pekerjaan yang belum lay
 Angka 15 kali: dari tulisan teknik Anthropic tentang sistem riset multi-agent (Juni 2025). Artinya agent cocok untuk pekerjaan besar, tidak untuk pertanyaan sederhana.</aside>
 </section>
 
+<!-- AGENT VIDEO -->
+<section class="slide" data-video="v4">
+  <div class="vhead"><h2>Kantor digital</h2></div>
+  <div class="vrow">
+    <div class="vbox"><video id="v4" src="assets/v4.mp4" poster="assets/v4.jpg" controls playsinline preload="auto"></video></div>
+    <div class="vside" style="gap:9px"><div><b>Koordinator</b>membagi tugas dari pesan guru</div><div><b>Absensi</b>QR pagi 30/32; pesan ke wali menunggu persetujuan</div><div><b>Materi + Penilaian</b>20 soal; 2 soal dikembalikan lalu diperbaiki</div><div><b>Media</b>poster dan kuis HP</div><div><b>Humas</b>tanggal keliru dikoreksi guru sebelum dikirim</div><div><b>Rekap 15.00</b>semua tugas selesai, guru tetap menyetujui</div></div>
+  </div>
+  <aside class="notes">Skenario rekonstruksi, dipercepat dari pukul 06.40 sampai 15.00. Satu guru (Bu Rina) memimpin enam agent lewat satu grup WhatsApp.
+Perhatikan tiga titik kendali manusia: pesan ke wali S27 baru dikirim setelah disetujui; Penilaian mengembalikan soal 7 dan 12; Humas salah menulis tanggal dan guru yang membetulkan.
+Absensi: QR dipindai di kelas, rekap otomatis, siswa tanpa keterangan ditandai.
+Sistem seperti ini bisa dibangun dengan agent yang tersambung ke WhatsApp, Google Sheets, dan Gmail. Semakin banyak agent, semakin besar pemakaian token (lihat slide kuota).</aside>
+</section>
+
 <!-- 7 GRAPH -->
 <section class="slide">
-  <h2>Dua sumbu untuk memilah pemakaian AI</h2>
+  <h2>Dua sumbu</h2>
   <div class="gwrap grow">
     <div class="gbox mode-mit" id="gbox">
       <div class="ax" style="left:130px;top:70px;width:3px;height:640px"></div>
@@ -477,7 +508,7 @@ Kuadran kiri atas paling sensitif: jika AI mengerjakan proyek kreatif anak, pros
 
 <!-- 8 WORKFLOW MIT -->
 <section class="slide">
-  <h2>Workflow: rapikan datanya dulu, baru libatkan AI</h2>
+  <h2>Rapikan data dulu</h2>
   <p class="lead">Empat kebiasaan dari ruang kuliah MIT yang bisa ditiru di sekolah.</p>
   <div class="wf">
     <div><div class="shot"><img src="assets/mit_office.jpg"></div><h3>Jam konsultasi</h3><p>Mahasiswa membawa penjelasan dosen ke ChatGPT dan membahasnya lagi. AI menjadi pendamping belajar setelah tatap muka.</p><div class="k">di sekolah: ringkasan materi untuk dibahas ulang di rumah</div></div>
@@ -494,23 +525,22 @@ Video berikutnya memperlihatkan alur ini di Claude.</aside>
 
 <!-- 9 VIDEO WORKFLOW -->
 <section class="slide" data-video="v3">
-  <div class="vhead"><h2>Workflow di Claude</h2><span class="src">video 1:48 · tanpa narasi</span></div>
+  <div class="vhead"><h2>Workflow</h2></div>
   <div class="vrow">
     <div class="vbox"><video id="v3" src="assets/v3.mp4" poster="assets/v3.jpg" controls playsinline preload="auto"></video></div>
-    <div class="vside"><div><b>Project</b>instruksi tetap + 4 file kelas</div><div><b>Ringkasan</b>satu halaman, dengan peringatan fakta</div><div><b>Kuis HP</b>dibuka peserta didik di ponsel</div><div><b>Connector</b>kalender dan draf Gmail, belum terkirim</div><div><b>Rubrik</b>skor saran awal, guru yang menentukan</div><div><b>Analisis nilai</b>grafik dan tiga temuan</div></div>
+    <div class="vside"><div><b>Two-way prompting</b>prompt disusun di ChatGPT, dijalankan di Claude</div><div><b>Referensi visual</b>Pinterest dan Behance, diunggah ke Claude</div><div><b>Brainstorm</b>Crazy 8 lalu matriks dampak × kemudahan</div><div><b>Scrum</b>backlog, sprint 2 minggu, stand-up 5 menit</div><div><b>Connector</b>Google Calendar dan draf Gmail, belum terkirim</div></div>
   </div>
-  <aside class="notes">Ini rekonstruksi tampilan Claude, dipercepat. Alurnya bisa dilakukan di Claude versi web.
-1. Project: instruksi tetap (kelas, gaya bahasa) dan file (silabus, buku, daftar nilai yang sudah disamarkan) cukup diunggah sekali.
-2. Ringkasan materi: perhatikan tanda peringatan; AI menandai bagian yang perlu dicek.
-3. Kuis untuk ponsel peserta didik, dibuat sebagai artifact.
-4. Connector: membuat jadwal di Google Calendar dan draf email di Gmail. Email belum dikirim sebelum guru memeriksa.
-5. Rubrik: skor dari AI hanya saran awal.
-6. Analisis nilai: grafik sebaran dan temuan. Data nilai harus disamarkan dulu.</aside>
+  <aside class="notes">Rekonstruksi tampilan aplikasi, dipercepat. Semua langkah bisa dilakukan di versi web.
+0:00 Two-way prompting: minta ChatGPT menyusun prompt terstruktur (PERAN, TUGAS, KONTEKS, ATURAN, FORMAT), salin, lalu jalankan di Claude. Satu AI menyusun, AI lain mengeksekusi.
+0:33 Referensi visual: cari di Pinterest ("lembar kerja anak ilustrasi pastel"), pelajari tata letak proyek di Behance, unggah dua gambar ke Claude. Isi LKPD tetap, tampilannya mengikuti referensi.
+1:10 Brainstorm Crazy 8: delapan ide cepat, lalu dipetakan menurut dampak dan kemudahan. Ide dengan dampak besar dan mudah dikerjakan dipilih.
+1:25 Scrum untuk proyek kelas: guru sebagai product owner, ketua kelompok sebagai scrum master, kartu bergerak dari To Do ke Done, stand-up tiga pertanyaan setiap pagi.
+1:42 Connector: jadwal sprint review masuk Google Calendar, email undangan orang tua tersimpan sebagai draf. Guru memeriksa sebelum mengirim.</aside>
 </section>
 
 <!-- 10 REELS -->
 <section class="slide" id="s-reels">
-  <div class="vhead"><h2>Animasi AI di Instagram</h2><span class="src">klik kartu untuk membuka reel</span></div>
+  <div class="vhead"><h2>Animasi AI di Instagram</h2></div>
   <p class="lead">Enam contoh konten animasi yang dibuat dengan bantuan AI.</p>
   <div class="reels" id="reels"></div>
   <div class="behind" style="margin-top:0;margin-bottom:10px"><b>Saat menonton, perhatikan</b><span>tokoh yang tetap sama</span><span>gerak kamera</span><span>teks di layar</span><span>keputusan yang tetap dibuat manusia</span></div>
@@ -521,44 +551,48 @@ Pertanyaan pemantik: bagian mana yang dibuat AI, dan bagian mana yang tetap meme
 
 <!-- 11 VIDEO DEMO ANIMASI -->
 <section class="slide" data-video="v2">
-  <div class="vhead"><h2>Produksi animasi bersama Claude</h2><span class="src">video 1:56 · tanpa narasi</span></div>
+  <div class="vhead"><h2>Produksi animasi AI</h2></div>
   <div class="vrow">
     <div class="vbox"><video id="v2" src="assets/v2.mp4" poster="assets/v2.jpg" controls playsinline preload="auto"></video></div>
-    <div class="vside"><div><b>1 · Prompt</b>tujuan, penonton, durasi, gaya</div><div><b>2 · Naskah</b>papan cerita per adegan</div><div><b>3 · Tokoh</b>lembar karakter dan palet warna</div><div><b>4 · Animatic</b>pratinjau gerak dan teks</div><div><b>5 · Prompt adegan</b>bahasa Inggris untuk gambar dan video</div><div><b>6 · Referensi</b>gaya dari Pinterest</div><div><b>7 · Serial</b>rencana episode dan cek fakta</div></div>
+    <div class="vside" style="gap:8px"><div><b>Claude</b>naskah, papan cerita, semua prompt</div><div><b>Generator gambar</b>lembar karakter, lalu keyframe per adegan</div><div><b>Generator video</b>keyframe menjadi klip 8 detik</div><div><b>Pemeriksaan</b>klip yang tokohnya berubah dibuat ulang</div><div><b>AI suara</b>narasi bahasa Indonesia</div><div><b>CapCut</b>klip, suara, musik, teks otomatis</div><div><b>Claude</b>caption, cek fakta, episode berikutnya</div></div>
   </div>
-  <aside class="notes">Contoh: animasi pendek "Ke mana air hujan pergi?" dengan tokoh Nara dan Tetes, untuk materi daur air.
-Perhatikan urutannya: cerita dan tokoh dulu, baru gambar dan video. Lembar karakter membuat tokoh tetap sama dari adegan ke adegan.
-Prompt adegan ditulis dalam bahasa Inggris karena alat pembuat gambar dan video umumnya lebih akurat dengan bahasa Inggris.
-Langkah 6: unggah gambar referensi dari Pinterest; Claude menyesuaikan prompt dengan gaya gambar itu.
-Langkah 7: rencana serial disertai daftar cek fakta; isi sains tetap diperiksa guru.</aside>
+  <aside class="notes">Contoh: serial "Nara &amp; Tetes", episode "Ke mana air hujan pergi?" untuk IPA kelas 5 (daur air). Rekonstruksi tampilan aplikasi, dipercepat.
+0:00 Prompt ke Claude: tujuan, penonton, durasi, jumlah adegan, ciri tokoh lengkap dengan warna.
+0:29 Claude menulis prompt bahasa Inggris: lembar karakter, keyframe tiap adegan, video 8 detik tiap adegan, dan teks narasi.
+0:44 Lembar karakter dibuat sekali di generator gambar (misalnya Gemini). Ini kunci agar tokoh konsisten.
+0:58 Keyframe: unggah lembar karakter setiap kali membuat gambar adegan. Pilih versi yang paling mirip.
+1:11 Generator video (misalnya Flow/Veo): keyframe dijadikan frame awal, prompt gerak menentukan kamera dan suara.
+1:27 Periksa semua klip. Klip 5 warna Tetes berubah, jadi dibuat ulang dengan menyebut kode warnanya.
+1:40 Narasi dibuat dengan AI suara bahasa Indonesia.
+1:51 CapCut: susun klip, narasi, musik bebas hak cipta, teks otomatis, ekspor 1080 × 1920.
+2:07 Claude memeriksa ulang fakta sains dan menyiapkan caption. Label "dibuat dengan bantuan AI" dicantumkan.</aside>
 </section>
 
 <!-- 12 PROMPT ANIMASI -->
 <section class="slide">
-  <h2>Resep prompt animasi pembelajaran</h2>
+  <h2>Prompt animasi</h2>
   <div class="pgrid grow">
-    <div class="pb"><h3>1 · Ke Claude: naskah dan prompt per adegan <button class="cp">Salin</button></h3><pre>Kamu penulis naskah animasi anak dan guru IPA. Saya guru kelas 7 yang membuat video pendek untuk membuka pelajaran daur air.
+    <div class="pb"><h3>1 · Ke Claude: naskah dan semua prompt <button class="cp">Salin</button></h3><pre style="font-size:20.5px">Kamu penulis naskah animasi anak dan guru IPA SD. Saya guru kelas 5 yang membuat serial animasi pendek untuk Instagram Reels. Episode 1: "Ke mana air hujan pergi?" (daur air).
 
-Buat naskah video 45 detik, 6 adegan. Tokoh: Nara (anak perempuan 11 tahun, kerudung kuning, jas hujan biru) dan Tetes (setetes air yang bisa bicara).
+Tokoh: Nara (10 tahun, rambut kuncir kanan, jepit merah, jas hujan kuning #F6C431, sepatu bot hijau #3E8E5A) dan Tetes (tetes air biru muda #5AB8F0, mata bulat besar, bisa bicara).
 
-Untuk tiap adegan tuliskan:
-1) durasi, 2) narasi atau dialog (maks. 15 kata),
-3) prompt gambar dalam bahasa Inggris,
-4) prompt gerak kamera dalam bahasa Inggris.
+Buat naskah ±45 detik, 7 adegan, format 9:16. Untuk tiap adegan tulis:
+1) visual, 2) narasi atau dialog bahasa Indonesia (maks. 12 kata),
+3) prompt keyframe bahasa Inggris,
+4) prompt video image-to-video 8 detik bahasa Inggris.
 
-Aturan: 3 detik pertama memancing rasa ingin tahu. Istilah sains harus benar untuk kelas 7; tandai bagian yang perlu dicek dengan [CEK]. Gaya visual konsisten: animasi 3D lembut, cahaya hangat, format 9:16.
-
-Tampilkan sebagai tabel, lalu tambahkan satu prompt lembar karakter untuk Nara dan Tetes.</pre></div>
+Aturan: 3 detik pertama memancing rasa ingin tahu. Istilah sains benar untuk kelas 5; tandai yang perlu dicek dengan [CEK]. Setiap prompt menyebut ciri tokoh dan kode warna yang sama. Tambahkan satu prompt lembar karakter.</pre></div>
     <div class="pcol">
-      <div class="pb"><h3>2 · Lembar karakter (sekali saja) <button class="cp">Salin</button></h3><pre>Character reference sheet, stylized 3D animated film style, an 11-year-old Indonesian girl named Nara, yellow hijab, blue raincoat, red boots, curious expression, next to a small friendly water droplet character with big eyes, front, side and back view, plain light grey background, consistent proportions</pre></div>
-      <div class="pb"><h3>3 · Adegan: gambar <button class="cp">Salin</button></h3><pre>Stylized 3D animated film still, the same girl from the reference standing by a village river after rain, the water droplet character sitting on her palm, soft mist rising from the water surface, warm morning light, vertical 9:16, no text</pre></div>
-      <div class="pb"><h3>4 · Adegan: gerak <button class="cp">Salin</button></h3><pre>Slow push-in toward the droplet; it waves, then begins to float upward as vapor. Gentle river and bird sounds, no music, no on-screen text. 6 seconds.</pre></div>
+      <div class="pb"><h3>2 · Generator gambar: lembar karakter <button class="cp">Salin</button></h3><pre style="font-size:16.5px">Character reference sheet, stylized 3D animation, a 10-year-old Indonesian girl named Nara, right-side ponytail with a red hair clip, yellow raincoat (#F6C431), green rubber boots (#3E8E5A), next to Tetes, a small light-blue water droplet character (#5AB8F0) with big round eyes; front, side and back views, three facial expressions, plain light grey background.</pre></div>
+      <div class="pb"><h3>3 · Generator gambar: keyframe adegan <button class="cp">Salin</button></h3><pre style="font-size:16.5px">Use the uploaded character sheet. Nara standing on a wooden porch during heavy rain, Tetes landing on her open palm, soft cool light, stylized 3D animation, vertical 9:16, no text.</pre></div>
+      <div class="pb"><h3>4 · Generator video: keyframe → klip <button class="cp">Salin</button></h3><pre style="font-size:16.5px">Start from the uploaded keyframe. Slow push-in on her open palm; the droplet bounces once and looks up at her; rain streaks in the background. Gentle rain sound, no music, no speech, no on-screen text. 8 seconds.</pre></div>
     </div>
   </div>
-  <div class="tipline">Unggah lembar karakter di setiap adegan (image-to-video) agar wajah tokoh tidak berubah dari klip ke klip. Gabungkan klip, suara, dan teks di CapCut.</div>
-  <aside class="notes">Prompt nomor 1 ditulis dalam bahasa Indonesia ke Claude. Hasilnya berupa tabel adegan, dan setiap baris sudah berisi prompt bahasa Inggris.
-Prompt 2 sampai 4 disalin ke alat pembuat gambar atau video (misalnya Gemini/Veo, ChatGPT/Sora, atau alat lain yang tersedia).
-Tombol "Salin" di setiap kotak menyalin prompt langsung.
+  <div class="tipline">Urutan kerja: lembar karakter → keyframe (unggah lembar karakter) → klip 8 detik dari keyframe → narasi dengan AI suara → gabung di CapCut, cantumkan "dibuat dengan bantuan AI".</div>
+  <aside class="notes">Prompt nomor 1 ditulis dalam bahasa Indonesia ke Claude. Hasilnya tabel 7 adegan; setiap baris sudah berisi prompt keyframe dan prompt video bahasa Inggris.
+Prompt 2 dan 3 dipakai di generator gambar (misalnya Gemini). Prompt 3 selalu disertai unggahan lembar karakter agar wajah dan warna tokoh sama.
+Prompt 4 dipakai di generator video yang menerima gambar sebagai frame awal (misalnya Flow dengan Veo). Klip Veo berdurasi 8 detik.
+Narasi tidak diminta ke generator video ("no speech"); suara dibuat terpisah agar lafal bahasa Indonesia bisa dikontrol, lalu digabung di CapCut.
 Ganti topik dan tokoh sesuai mata pelajaran masing-masing.</aside>
 </section>
 
@@ -592,7 +626,7 @@ Prompt pembuka bisa disalin dan dipakai di AI apa pun. Kalimat terakhir ("Tanyak
 
 <!-- 14 TOKEN -->
 <section class="slide">
-  <h2>Cara AI membaca: semua teks dipotong menjadi token</h2>
+  <h2>Token</h2>
   <div class="tk grow">
     <div style="display:flex;flex-direction:column;gap:22px">
       <div class="card"><div class="tkhead"><b>Bahasa Indonesia</b><span id="nid"></span></div><div class="chips" id="tid"></div></div>
@@ -614,7 +648,7 @@ Angka di slide diukur langsung dengan tokenizer GPT-4o; model lain akan sedikit 
 
 <!-- 15 PROBABILITAS -->
 <section class="slide">
-  <h2>Cara AI menjawab: menebak token berikutnya</h2>
+  <h2>Menebak token berikutnya</h2>
   <div class="pbx grow">
     <div class="card">
       <div class="prompt">Daur air dimulai ketika air laut <i>&nbsp;?&nbsp;</i></div>
@@ -663,9 +697,54 @@ Grafik garis: satu chat panjang untuk 30 pesan memakai sekitar 372 ribu token ku
 Grafik batang kanan memakai skala logaritmik agar angka kecil dan besar muat bersama. Perhatikan: satu halaman PDF bisa setara 50 sampai 90 kali prompt pendek.</aside>
 </section>
 
+<!-- PAKET -->
+<section class="slide">
+  <h2>Gratis atau berbayar</h2>
+  <div class="plans grow">
+    <div class="pl"><h3>Claude</h3>
+      <div class="tr"><b>Free<em>US$0</em></b><span>Batas per 5 jam dan mingguan · pencarian web · buat file · connector · Artifacts · Projects maks. 5</span></div>
+      <div class="tr pay"><b>Pro<em>US$20/bln</em></b><span>US$17/bln jika tahunan · pemakaian lebih banyak · Research · model Opus · Projects tanpa batas · Claude Code</span></div>
+      <div class="tr pay"><b>Max<em>mulai US$100/bln</em></b><span>5× pemakaian Pro · akses prioritas</span></div>
+      <small>claude.com/pricing, dicek 22 Des 2026</small></div>
+    <div class="pl"><h3>ChatGPT</h3>
+      <div class="tr"><b>Free<em>Rp0</em></b><span>Chat GPT-6 · unggah file, gambar, suara, deep research, dan memori terbatas</span></div>
+      <div class="tr pay"><b>Go<em>Rp75.000/bln</em></b><span>Kuota lebih banyak dari gratis · bisa menampilkan iklan</span></div>
+      <div class="tr pay"><b>Plus<em>Rp349.000/bln</em></b><span>Penalaran lanjutan GPT-6 · deep research diperluas · memori dan konteks lebih besar</span></div>
+      <div class="tr pay"><b>Pro<em>lihat situs</em></b><span>Gambar tanpa batas · deep research maksimum</span></div>
+      <small>chatgpt.com/id-ID/pricing, dicek 22 Des 2026 · harga Rupiah per 10 Des 2026</small></div>
+    <div class="pl"><h3>Gemini</h3>
+      <div class="tr"><b>Gratis<em>Rp0</em></b><span>Model otomatis · buat gambar · Deep Research · Canvas · Live · 15 GB</span></div>
+      <div class="tr pay"><b>Google AI Plus<em>Rp75.000/bln</em></b><span>Batas 2× · 200 kredit Flow · 400 GB</span></div>
+      <div class="tr pay"><b>Google AI Pro<em>Rp309.000/bln</em></b><span>Batas 4× · 1.000 kredit Flow (video) · 5 TB</span></div>
+      <div class="tr pay"><b>AI Ultra<em>mulai Rp1.579.000</em></b><span>5× atau 20× batas Pro · Project Genie</span></div>
+      <small>gemini.google/id/subscriptions, dicek 22 Des 2026</small></div>
+  </div>
+  <aside class="notes">Harga dan isi paket sering berubah; angka ini dicek 22 Desember 2026 dari halaman resmi masing-masing. Harga Rupiah ChatGPT terakhir dicek 10 Desember 2026.
+Untuk kebanyakan guru, paket gratis cukup untuk menulis, merangkum, dan membuat soal. Paket berbayar terasa bedanya saat bekerja dengan dokumen panjang, riset bersumber, atau video (kredit Flow).
+Pembayaran: gunakan kartu atau dompet digital resmi di aplikasi, dan jangan membeli akun "sharing" dari pihak ketiga.</aside>
+</section>
+
+<!-- HALUSINASI GRATIS VS BAYAR -->
+<section class="slide">
+  <h2>Paket dan halusinasi</h2>
+  <table class="hz">
+    <tr><th>Fitur</th><th>Pengaruhnya pada jawaban</th><th>Paket gratis</th><th>Paket berbayar</th></tr>
+    <tr><td><b>Pencarian web + tautan sumber</b></td><td>Klaim bisa dicek ke sumber aslinya</td><td>Ada di Claude, ChatGPT, dan Gemini</td><td>Sama, dengan batas pemakaian lebih longgar</td></tr>
+    <tr><td><b>Riset mendalam</b></td><td>Membaca banyak sumber, lalu menulis laporan bersitasi</td><td>Gemini: ada · ChatGPT: terbatas · Claude: tidak ada</td><td>Claude Pro: Research · ChatGPT Plus: diperluas · Gemini: batas lebih tinggi</td></tr>
+    <tr><td><b>Unggah dokumen dan Project</b></td><td>Jawaban bersandar pada buku dan silabus kita sendiri</td><td>Ada, terbatas · Claude Projects maks. 5</td><td>Unggahan lebih banyak · Claude Projects tanpa batas</td></tr>
+    <tr><td><b>Memori dan konteks</b></td><td>Dokumen panjang tidak terpotong di tengah jalan</td><td>ChatGPT: memori terbatas</td><td>ChatGPT Plus: memori dan konteks lebih besar</td></tr>
+    <tr><td><b>Model penalaran</b></td><td>Soal bertingkat dan hitungan diperiksa langkah demi langkah</td><td>Model standar atau otomatis</td><td>Claude Pro: Opus · ChatGPT Plus: penalaran lanjutan GPT-6</td></tr>
+    <tr><td><b>Batas pemakaian</b></td><td>Bahan tidak perlu dipotong agar muat kuota</td><td>Claude: per 5 jam dan mingguan</td><td>Claude Max 5× Pro · Gemini Pro 4×, Ultra 5×–20×</td></tr>
+  </table>
+  <div class="hzf"><b>Semua paket tetap bisa keliru.</b><span>Minta tautan sumber</span><span>Minta kutipan halaman dari dokumen yang diunggah</span><span>Bandingkan jawaban dua AI</span><span>Cek ulang angka, nama, dan tanggal</span></div>
+  <aside class="notes">Tabel ini membandingkan fitur, berdasarkan halaman harga resmi yang dicek 22 Desember 2026. Fitur yang tidak disebut di halaman resmi tidak dimasukkan.
+Kaitkan dengan slide manfaat dan risiko: kasus noyb (Maret 2025) terjadi saat ChatGPT menjawab tanpa sumber. Pencarian web dan riset mendalam membuat jawaban lebih mudah diperiksa, tetapi tidak menjamin benar.
+Saran untuk guru yang memakai paket gratis: gunakan pencarian web, unggah bahan sendiri, dan minta AI menyebut halaman sumbernya.</aside>
+</section>
+
 <!-- 17 HEMAT -->
 <section class="slide">
-  <h2>Dua belas kebiasaan hemat kuota</h2>
+  <h2>Hemat kuota</h2>
   <div class="tips grow">
     <div class="tg"><h3>Percakapan</h3>
       <div><b>Satu tugas, satu chat</b><span>Mulai chat baru saat topik berganti.</span></div>
@@ -690,20 +769,10 @@ Batas pemakaian Claude (per 5 jam dan mingguan) berlaku sejak 2025; angka pastin
 </section>
 
 <!-- 18 KUIS -->
-<section class="slide">
-  <div class="kz">
-    <div>
-      <h2>Kuis: prompt mana yang paling tepat?</h2>
-      <p class="lead">Buka di ponsel. Setiap soal berisi beberapa prompt yang mirip; hanya satu yang paling tepat.</p>
-      <ol>
-        <li><b>12 soal</b>, setiap soal punya pembahasan setelah dijawab</li>
-        <li>Perbedaannya halus: konteks, batasan, format, data pribadi, cara memeriksa</li>
-        <li>Skor akhir muncul di layar ponsel masing-masing</li>
-      </ol>
-    </div>
-    <div class="qr"><img src="assets/qr-kuis.png" alt="QR kuis"><span>ashraffikri80-web.github.io/melek-ai/seminar-yapis/kuis/</span></div>
-  </div>
-  <aside class="notes">Beri waktu 8 sampai 10 menit. Peserta tidak perlu masuk akun apa pun.
+<section class="slide" style="align-items:center;justify-content:center">
+  <h2 style="text-align:center">Kuis</h2>
+  <div class="qr" style="margin-top:30px;width:620px;padding:34px"><img src="assets/qr-kuis.png" alt="QR kuis" style="width:100%"><span style="font-size:22px">ashraffikri80-web.github.io/melek-ai/seminar-yapis/kuis/</span></div>
+  <aside class="notes">Kursus mikro tingkat lanjut: 4 modul, 22 soal berbasis kasus. Beri waktu 15 sampai 20 menit. Peserta tidak perlu masuk akun apa pun.
 Setelah selesai, bahas dua soal yang paling banyak salah (tanyakan langsung ke peserta).
 Halaman kuis bisa dibuka lagi setelah seminar.</aside>
 </section>
