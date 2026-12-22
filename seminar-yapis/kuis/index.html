@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kuis: Prompt Mana yang Paling Tepat?</title>
+<meta name="theme-color" content="#fbfaf7">
+<style>
+:root{--paper:#fbfaf7;--line:#e4e1d8;--ink:#14233a;--body:#3d4a5c;--mute:#6b7585;--blue:#1d4e89;--pale:#eaf1fa;--org:#d97757;--orgpale:#fdf0ea;--leaf:#2f8f5b;--leafpale:#e9f5ee;--red:#b3261e;--redpale:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 60px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.sub{color:var(--body);margin-top:10px;font-size:16px}
+.bar{height:8px;background:#ece9e1;border-radius:9px;overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.ctx{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ctx b{display:block;font-size:13px;letter-spacing:.04em;color:var(--org);margin-bottom:4px}
+.ctx p{font-size:17px}
+.q{font-family:Georgia,serif;font-size:21px;font-weight:700;margin:18px 0 12px;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 14px 14px 50px;margin-bottom:10px;position:relative;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2b3645;cursor:pointer;white-space:pre-wrap}
+.opt:before{content:attr(data-k);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:8px;background:var(--pale);color:var(--blue);font:700 15px/26px system-ui,sans-serif;text-align:center}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--leaf);background:var(--leafpale)}.opt.ok:before{background:var(--leaf);color:#fff;content:"✓"}
+.opt.no{border-color:var(--red);background:var(--redpale)}.opt.no:before{background:var(--red);color:#fff;content:"✕"}
+.opt[disabled]{cursor:default}
+.ex{margin-top:6px;border-radius:14px;padding:16px 18px;background:#fff;border:1px solid var(--line);display:none}
+.ex.on{display:block}
+.ex h3{font-size:17px;margin-bottom:6px}
+.ex p{font-size:16px;color:var(--body);margin-top:6px}
+.ex .why{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px;color:var(--body)}
+.ex .why b{color:var(--ink)}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.score{font-family:Georgia,serif;font-size:64px;font-weight:700;color:var(--blue);margin-top:18px}
+.rev{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.rev div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:10px}
+.rev i{font-style:normal;font-weight:700}
+.start li{margin:6px 0 6px 20px;color:var(--body)}
+.hide{display:none}
+</style></head><body><div class="wrap">
+
+<section id="intro">
+  <h1>Prompt mana yang paling tepat?</h1>
+  <p class="sub">Seminar Literasi Digital YAPIS. 12 soal. Setiap soal berisi empat prompt untuk situasi yang sama. Semuanya terlihat masuk akal; pilih satu yang paling tepat.</p>
+  <ul class="start" style="margin-top:14px">
+    <li>Perhatikan detail: konteks, batasan, format, data pribadi, dan cara memeriksa hasil.</li>
+    <li>Pembahasan muncul setelah menjawab.</li>
+    <li>Jawaban tidak dikirim ke mana pun; skor hanya tampil di ponsel ini.</li>
+  </ul>
+  <button class="btn" id="go">Mulai</button>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="num"></span><span id="pts"></span></div>
+  <div class="ctx"><b>SITUASI</b><p id="ctx"></p></div>
+  <div class="q" id="ask"></div>
+  <div id="opts"></div>
+  <div class="ex" id="ex"></div>
+  <button class="btn hide" id="next">Soal berikutnya</button>
+</section>
+
+<section id="end" class="hide">
+  <h1>Selesai</h1>
+  <div class="score" id="final"></div>
+  <p class="sub" id="verdict"></p>
+  <div class="rev" id="rev"></div>
+  <button class="btn" id="again">Ulangi kuis</button>
+</section>
+
+</div>
+<script>
+const Q=[
+{c:"Anda guru kelas 5 SD. Besok ada latihan penjumlahan pecahan berpenyebut beda. Kemampuan siswa di kelas sangat beragam.",
+ o:["Buatkan 10 soal penjumlahan pecahan yang sulit untuk kelas 5, lengkap dengan kunci jawaban.",
+    "Kamu ahli matematika kelas dunia. Buat 10 soal pecahan paling kreatif dan menarik yang pernah ada untuk kelas 5, lengkap dengan kunci.",
+    "Kamu guru matematika SD. Buat 10 soal penjumlahan pecahan berpenyebut beda untuk kelas 5: 4 mudah, 4 sedang, 2 menantang. Gunakan konteks sehari-hari di desa (kebun, pasar). Sertakan kunci dan langkah penyelesaian, lalu tandai soal yang kuncinya perlu saya periksa ulang.",
+    "Kamu guru matematika SD. Buat 10 soal penjumlahan pecahan berpenyebut beda untuk kelas 5 dengan tingkat kesulitan tinggi agar siswa tertantang. Gunakan konteks sehari-hari. Sertakan kunci jawaban akhir saja agar ringkas."],
+ a:2,t:"Konteks dan sebaran tingkat kesulitan",
+ e:"Prompt yang tepat menyebut materi yang spesifik (penyebut beda), sebaran tingkat kesulitan yang cocok untuk kelas yang beragam, konteks lokal, format keluaran, dan langkah pemeriksaan.",
+ w:"Prompt \"ahli matematika kelas dunia\" terlihat kuat karena memberi peran, tetapi pujian seperti \"kelas dunia\" dan \"paling kreatif\" tidak menjelaskan apa yang Anda butuhkan. Dua prompt lain meminta semua soal sulit, padahal kelasnya beragam; salah satunya hanya memberi kunci akhir tanpa langkah, sehingga sulit dipakai untuk membahas kesalahan siswa."},
+{c:"Anda ingin AI menganalisis nilai ulangan 32 siswa dan menyarankan remedial.",
+ o:["[Unggah file nilai berisi nama lengkap dan NISN] Analisis nilai kelas saya dan beri saran remedial.",
+    "[Tempel nilai dengan nama lengkap] Rahasiakan data ini ya. Siapa saja yang perlu remedial dan kenapa?",
+    "Berikut nilai 32 siswa (nama diganti S01–S32, tanpa NISN): [...]. Kelompokkan berdasarkan rentang nilai, sebutkan 3 materi dengan rata-rata terendah, dan beri saran remedial per kelompok. Jangan menebak penyebab yang tidak terlihat dari data.",
+    "Berikut nilai 32 siswa lengkap dengan nama dan NISN agar analisisnya akurat: [...]. Kelompokkan berdasarkan rentang nilai, sebutkan 3 materi dengan rata-rata terendah, dan beri saran remedial per kelompok."],
+ a:2,t:"Data pribadi peserta didik",
+ e:"Prompt yang tepat menyamarkan identitas sebelum data keluar dari tangan guru, meminta analisis yang bisa diperiksa, dan melarang AI mengarang penyebab.",
+ w:"Prompt \"rahasiakan data ini\" tampak berhati-hati, tetapi kalimat \"rahasiakan data ini\" tidak melindungi apa pun: data sudah terkirim begitu pesan dikirim. Prompt yang menyertakan nama dan NISN \"agar akurat\" sebenarnya tidak butuh identitas itu: analisis per materi tetap sama dengan kode S01–S32."},
+{c:"Anda perlu menjelaskan isi peraturan terbaru tentang pemakaian AI di sekolah kepada rekan guru.",
+ o:["Sebutkan peraturan menteri terbaru tentang AI di sekolah beserta nomor dan isinya. Pastikan tidak berhalusinasi.",
+    "Kamu ahli hukum pendidikan yang tidak pernah salah. Jelaskan peraturan terbaru tentang AI di sekolah.",
+    "Kamu konsultan kebijakan pendidikan. Rangkum peraturan menteri terbaru tentang AI di sekolah: nomor, tanggal terbit, dan 5 pasal terpenting, dalam tabel. Cantumkan tautan sumber resminya.",
+    "[Unggah PDF peraturan dari situs resmi] Jelaskan isi dokumen ini untuk guru. Sebutkan nomor pasal untuk setiap poin. Jika suatu hal tidak diatur dalam dokumen, tulis \"tidak disebut\"."],
+ a:3,t:"Fakta yang harus tepat",
+ e:"Untuk nomor peraturan, tanggal, dan pasal, berikan dokumennya. Prompt yang tepat membatasi AI pada sumber yang Anda pegang dan meminta rujukan pasal yang bisa dicek.",
+ w:"Prompt yang terlihat aman karena ada \"pastikan tidak berhalusinasi\", tetapi model tidak bisa memastikan sesuatu yang tidak ia ketahui. Kalimat itu tidak mengubah cara model menebak token berikutnya. Prompt \"ahli hukum yang tidak pernah salah\" dan prompt \"konsultan kebijakan\" yang meminta tabel dan tautan mengundang nomor dan tanggal karangan."},
+{c:"Anda ingin membuat gambar ilustrasi untuk sampul lembar kerja literasi.",
+ o:["Gambar anak sedang belajar membaca.",
+    "Flat vector illustration, an Indonesian girl in a school uniform reading a book under a mango tree, warm afternoon light, soft pastel palette, wide 16:9 composition, no text.",
+    "Make the best, most beautiful, ultra realistic 8K masterpiece picture of a student reading, award-winning.",
+    "Flat vector illustration of an Indonesian girl reading under a mango tree, with the words \"AYO MEMBACA!\" written perfectly in the sky, plus a school logo and today's date."],
+ a:1,t:"Prompt gambar",
+ e:"Prompt yang tepat menyebut gaya, subjek, latar, cahaya, palet, rasio, dan meminta tanpa teks. Teks dan logo lebih baik ditambahkan sendiri di Canva atau Word.",
+ w:"Prompt dengan tulisan \"AYO MEMBACA!\" hampir sama baiknya, tetapi meminta tulisan, logo, dan tanggal di dalam gambar; pembuat gambar sering salah mengeja dan tidak tahu logo sekolah Anda. Prompt \"8K masterpiece\" hanya berisi kata pujian tanpa detail."},
+{c:"Jawaban AI terlalu panjang dan memakai istilah yang terlalu sulit untuk kelas 7. Anda ingin hemat kuota.",
+ o:["Kirim pesan baru: \"bukan begitu, ulangi dengan lebih singkat\" sampai hasilnya pas.",
+    "Unggah ulang PDF materi yang sama dan tulis: \"baca ulang dengan teliti, lalu jawab lagi\".",
+    "Sunting prompt pertama: tambahkan \"maksimal 150 kata, bahasa untuk kelas 7, jelaskan istilah sulit dalam kurung\", lalu kirim ulang.",
+    "Buka chat baru agar riwayat bersih, lalu tempel prompt pertama yang sama persis dan kirim ulang tanpa perubahan."],
+ a:2,t:"Hemat kuota",
+ e:"Menyunting prompt pertama memperbaiki penyebabnya tanpa menumpuk riwayat. Setiap pesan koreksi di chat yang sama membuat AI membaca ulang seluruh percakapan.",
+ w:"Membuka chat baru memang membuang riwayat, tetapi prompt yang sama akan menghasilkan masalah yang sama. Mengunggah ulang PDF menambah ribuan token untuk dokumen yang sudah ada."},
+{c:"Anda menyiapkan AI untuk dipakai peserta didik saat latihan soal di rumah.",
+ o:["Jelaskan cara mengerjakan soal ini langkah demi langkah sampai jawaban akhir supaya saya paham.",
+    "Kamu tutor matematika. Jangan berikan jawaban akhir. Tanyakan dulu langkah yang sudah saya coba, beri satu petunjuk setiap kali, dan minta saya menjelaskan alasan saya sebelum lanjut.",
+    "Kamu tutor matematika yang sabar. Jelaskan konsep di balik soal ini dengan bahasa sederhana, lalu tunjukkan penyelesaian lengkap langkah demi langkah sampai jawaban akhir, dan beri satu soal serupa untuk latihan.",
+    "Berikan jawabannya saja, nanti saya pelajari sendiri."],
+ a:1,t:"AI sebagai tutor",
+ e:"Studi Bastani dkk. (PNAS, 2025) menemukan siswa yang memakai AI pemberi jawaban berkinerja lebih buruk saat ujian tanpa AI; AI yang diatur sebagai tutor sebagian besar menghindari penurunan itu. Prompt tutor membuat AI menuntun, tidak menggantikan.",
+ w:"Prompt \"langkah demi langkah sampai jawaban akhir\" dan prompt \"tutor yang sabar\" terdengar mendidik, tetapi keduanya tetap memberikan penyelesaian lengkap yang bisa langsung disalin. Kata \"tutor\" saja tidak cukup; aturannya yang menentukan."},
+{c:"Anda ingin membuat 10 soal dari Bab 3 (halaman 41–58) buku paket PDF setebal 250 halaman.",
+ o:["[Unggah seluruh PDF 250 halaman] Buat 10 soal dari Bab 3.",
+    "[Unggah seluruh PDF] Baca semuanya dengan teliti dan pahami, lalu buat 10 soal dari Bab 3.",
+    "[Kirim 18 foto halaman dari ponsel, satu per pesan] Buat 10 soal dari halaman-halaman ini.",
+    "[Unggah PDF halaman 41–58 saja] Buat 10 soal dari bagian ini. Untuk setiap soal, sebutkan halaman acuannya agar saya bisa mengecek."],
+ a:3,t:"File dan token",
+ e:"Satu halaman PDF bisa memakan 1.500–3.000 token. Mengirim halaman yang diperlukan saja jauh lebih hemat, dan rujukan halaman memudahkan pemeriksaan.",
+ w:"Mengirim 18 foto memecah materi menjadi 18 pesan dan mengubah teks menjadi gambar, sehingga lebih boros dan lebih rawan salah baca."},
+{c:"Anda ingin AI menulis umpan balik untuk 5 karangan siswa dengan gaya Anda sendiri.",
+ o:["Beri umpan balik yang baik, hangat, dan memotivasi untuk 5 karangan ini.",
+    "Berikut 2 contoh umpan balik yang pernah saya tulis: [...]. Tulis umpan balik untuk 5 karangan terlampir dengan panjang dan nada serupa: satu pujian spesifik, satu saran perbaikan, dan satu pertanyaan pemantik.",
+    "Beri umpan balik untuk 5 karangan ini dengan gaya saya.",
+    "Kamu guru Bahasa Indonesia berpengalaman. Untuk 5 karangan terlampir, tulis umpan balik dengan gaya hangat dan personal seperti yang biasa saya tulis: satu pujian spesifik, satu saran perbaikan, dan satu pertanyaan pemantik."],
+ a:1,t:"Memberi contoh",
+ e:"AI tidak tahu gaya Anda sampai Anda memberinya contoh. Dua contoh nyata ditambah struktur yang jelas menghasilkan umpan balik yang konsisten.",
+ w:"Prompt \"guru berpengalaman\" punya struktur yang baik, tetapi \"seperti yang biasa saya tulis\" tidak berarti apa-apa tanpa contoh. Prompt \"dengan gaya saya\" juga tidak memberi contoh. Prompt \"baik, hangat, dan memotivasi\" terdengar baik, tetapi \"baik dan hangat\" ditafsirkan AI dengan caranya sendiri."},
+{c:"Anda diminta kepala sekolah merancang program literasi satu semester untuk MTs.",
+ o:["Buat program literasi satu semester yang lengkap, detail, dan sempurna, minimal 3.000 kata.",
+    "Buat program literasi satu semester untuk MTs: 16 pertemuan, target, kegiatan mingguan, dan instrumen penilaian dalam tabel. Asumsikan sendiri kondisi sekolahnya agar tidak perlu bertanya.",
+    "Saya ingin merancang program literasi satu semester untuk MTs. Sebelum menyusun, ajukan 5 pertanyaan tentang kondisi sekolah saya yang paling memengaruhi rancangan. Tunggu jawaban saya.",
+    "Buat program literasi satu semester."],
+ a:2,t:"Meminta AI bertanya dulu",
+ e:"Untuk tugas besar, AI belum tahu jumlah siswa, jadwal, fasilitas, dan masalah utama di sekolah Anda. Prompt yang tepat membuat AI menggali konteks itu sebelum menulis.",
+ w:"Prompt \"minimal 3.000 kata\" meminta panjang, padahal panjang tidak sama dengan tepat. Rancangan 3.000 kata tanpa konteks sekolah biasanya generik dan memakan kuota. Prompt 16 pertemuan terstruktur rapi, tetapi menyuruh AI mengarang kondisi sekolah Anda."},
+{c:"AI baru saja membuat ringkasan materi IPA untuk dibagikan ke siswa. Anda ingin memeriksanya sebelum dibagikan.",
+ o:["Apakah jawabanmu tadi sudah benar?",
+    "Periksa ulang ringkasan di atas. Untuk setiap kalimat, tambahkan judul buku atau artikel ilmiah beserta tautan sumbernya, lalu beri skor keyakinan 1–10.",
+    "Yakinkan saya bahwa ringkasan ini benar.",
+    "Daftarkan setiap klaim faktual dalam ringkasan di atas sebagai poin bernomor. Tandai yang berupa angka, nama, atau tanggal agar saya cocokkan dengan buku paket."],
+ a:3,t:"Memeriksa hasil",
+ e:"Prompt yang tepat tidak meminta AI menilai dirinya sendiri. Ia memecah ringkasan menjadi klaim-klaim kecil yang mudah dicocokkan oleh guru, dimulai dari bagian yang paling rawan salah.",
+ w:"Meminta sumber dan tautan tampak teliti, tetapi tanpa akses pencarian AI bisa mengarang judul dan tautan sumber. Pertanyaan \"apakah sudah benar\" dan \"yakinkan saya\" hampir selalu dijawab \"sudah benar\"."},
+{c:"Anda curiga sebuah esai siswa ditulis dengan AI.",
+ o:["Apakah esai ini ditulis AI? Jawab ya atau tidak.",
+    "Berapa persen esai ini buatan AI? Beri angka pasti.",
+    "Buat 5 pertanyaan lisan singkat berdasarkan isi esai ini untuk mengecek apakah penulisnya memahami argumennya sendiri.",
+    "Bandingkan esai ini dengan tulisan AI pada umumnya dan putuskan apakah siswa ini curang."],
+ a:2,t:"Menilai dengan adil",
+ e:"Detektor AI, termasuk chatbot yang ditanya langsung, bisa keliru; penelitian Stanford (2023) menemukan lebih dari separuh esai TOEFL penutur non-Inggris ditandai sebagai buatan AI. Wawancara singkat tentang isi esai lebih adil dan sekaligus mendidik.",
+ w:"Prompt \"bandingkan dan putuskan\" terlihat analitis, tetapi tetap menyerahkan keputusan \"curang\" pada tebakan AI."},
+{c:"Anda memakai AI dengan connector Gmail untuk komunikasi rutin dengan orang tua.",
+ o:["Setiap Jumat, kirim otomatis email ke tiap orang tua berisi ringkasan kegiatan dan nilai anaknya.",
+    "Buat email untuk orang tua, lalu kirim jika menurutmu sudah bagus.",
+    "Kirim email ke semua orang tua tentang nilai anak-anak minggu ini.",
+    "Setiap Jumat, buat draf email untuk orang tua berisi ringkasan kegiatan kelas minggu ini (tanpa nilai per anak). Simpan sebagai draf di Gmail; jangan kirim sebelum saya setujui."],
+ a:3,t:"Agent dan persetujuan",
+ e:"Tindakan yang tidak bisa ditarik kembali, seperti mengirim email, harus menunggu persetujuan manusia. Prompt yang tepat juga menjauhkan nilai per anak dari email massal.",
+ w:"Pengiriman otomatis tampak efisien, tetapi satu kesalahan pencocokan nama bisa mengirim nilai seorang anak ke orang tua lain."}
+];
+const K="ABCD";let i=0,score=0,log=[];
+const $=id=>document.getElementById(id);
+function show(n){["intro","quiz","end"].forEach(s=>$(s).classList.toggle("hide",s!==n));scrollTo(0,0);}
+function render(){const q=Q[i];$("prog").style.width=(i/Q.length*100)+"%";$("num").textContent=`Soal ${i+1} dari ${Q.length}`;$("pts").textContent=`Skor ${score}`;
+  $("ctx").textContent=q.c;$("ask").textContent="Prompt mana yang paling tepat?";$("ex").className="ex";$("next").classList.add("hide");
+  $("opts").innerHTML="";const pm=[0,1,2,3].sort(()=>Math.random()-.5);q.pa=pm.indexOf(q.a);pm.forEach((o,j)=>{const b=document.createElement("button");b.className="opt";b.dataset.k=K[j];b.textContent=q.o[o];b.onclick=()=>pick(j);$("opts").appendChild(b);});}
+function pick(j){const q=Q[i];const bs=[...$("opts").children];bs.forEach(b=>b.disabled=true);bs[q.pa].classList.add("ok");const ok=j===q.pa;if(!ok)bs[j].classList.add("no");else score++;
+  log.push({t:q.t,ok});$("pts").textContent=`Skor ${score}`;
+  $("ex").innerHTML=`<h3 style="color:${ok?"var(--leaf)":"var(--red)"}">${ok?"Tepat.":"Belum tepat. Jawaban yang paling tepat: "+K[q.pa]+"."}</h3><p><b>${q.t}.</b> ${q.e}</p><div class="why"><b>Pengecoh:</b> ${q.w}</div>`;$("ex").classList.add("on");
+  $("next").textContent=i===Q.length-1?"Lihat skor":"Soal berikutnya";$("next").classList.remove("hide");$("ex").scrollIntoView({behavior:"smooth",block:"nearest"});}
+$("next").onclick=()=>{i++;if(i<Q.length){render();scrollTo(0,0);}else end();};
+function end(){show("end");$("final").textContent=`${score} / ${Q.length}`;
+  $("verdict").textContent=score>=10?"Sangat baik. Anda sudah memperhatikan detail yang sering terlewat.":score>=7?"Baik. Lihat kembali topik yang masih keliru di bawah.":"Masih banyak pengecoh yang lolos. Pelajari pembahasan pada topik di bawah, lalu ulangi kuis.";
+  $("rev").innerHTML=log.map((l,k)=>`<div><i style="color:${l.ok?"var(--leaf)":"var(--red)"}">${l.ok?"✓":"✕"}</i>${k+1}. ${l.t}</div>`).join("");}
+$("go").onclick=()=>{i=0;score=0;log=[];show("quiz");render();};
+$("again").onclick=()=>{i=0;score=0;log=[];show("quiz");render();};
+</script>
+</body></html>
